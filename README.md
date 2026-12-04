@@ -4,6 +4,8 @@
 > Diagnostic de la polyarthrite rhumatoïde (maladie auto-immune) par apprentissage fédéré, avec un registre
 > **à preuves** (chaîne de blocs locale **ou** réseau **Hyperledger Fabric**) qui rend tout le processus
 > **auditable et non répudiable**.
+>
+> Réalisé par **Dhia Rouag, Mariem Hachicha, Salma Bouarada et Yessmine Benhlima**.
 
 ⚠️ **Prototype pédagogique, pas une infrastructure hospitalière.** Les données sont **synthétiques** (aucun patient réel :
 le sujet l'interdit) : on parle d'un **« jeu de données synthétique réaliste »**. Ce projet démontre la **traçabilité**, pas la qualité d'un diagnostic.
@@ -39,7 +41,7 @@ Ne l'utilisez jamais sur des patients réels.
 ## 1. En bref
 
 ```powershell
-git clone https://github.com/VOTRE_COMPTE/fedtrace-blockchain.git && cd fedtrace-blockchain
+git clone https://github.com/VOTRE_COMPTE/NOM_DU_DEPOT.git ; cd NOM_DU_DEPOT      # à adapter à votre dépôt
 python -m venv .venv
 .venv\Scripts\Activate.ps1                        # Linux / macOS / WSL :  source .venv/bin/activate
 python -m pip install -r requirements-dev.txt     # numpy, cryptography, pytest
@@ -225,7 +227,12 @@ python -m server.aggregate --round 1                     # agrégation, round 1 
 
 **Synthétique** : 3 798 lignes (2 658 d'entraînement réparties en 3 × 886, 570 de validation, 570 de test), six variables (`Age`, `Gender`, `RF`, `Anti_CCP`, `CRP`, `ESR`), trois classes
 (`0` sain, `1` polyarthrite séropositive, `2` séronégative) ; 9 à 23 % de valeurs manquantes selon la variable et la clinique. Découpage **IID** (déclaré), classe 1 majoritaire à 74 %.
-Fiche complète, biais connus et consignes : [`data/DATA.md`](data/DATA.md). **Les biais du jeu rendent la précision d'environ 92 % flatteuse** (voir §17).
+Fiche complète, biais connus et consignes : [`data/DATA.md`](data/DATA.md).
+
+**Comment on sait que les données sont artificielles** (mesuré sur les 2 658 lignes d'entraînement) : la valeur de `RF` est écrite avec **14 à 16 décimales** chez les classes 0 et 2 (`7.510890367170926`,
+résultat d'un calcul de générateur) mais avec **une seule décimale** chez la classe 1 (`31.4`) ; `Anti_CCP` manque dans **28 %** des lignes de la classe 1 et **jamais** dans les classes 0 et 2. Dans une vraie base,
+ni l'écriture des valeurs ni les valeurs manquantes ne trahiraient la classe. Le sujet (§ limites) demande d'ailleurs de **déclarer** que les cliniques viennent d'une même cohorte découpée artificiellement.
+ **Les biais du jeu rendent la précision d'environ 92 % flatteuse** (voir §17).
 
 ## 10. L'apprentissage fédéré
 
@@ -352,16 +359,26 @@ Le `.gitattributes` force des fins de ligne **LF** pour les scripts (sinon `$'\r
 
 ## 18. Origine du projet : la fusion
 
-Ce dépôt **fusionne** deux versions du projet de l'équipe, en gardant le plus solide de chacune : le dépôt `fedtrace-blockchain` (jeu de données, pipeline fédéré, réseau Fabric Docker, chaincode v1) et la version « v2 » (registre local, contrat v2, agent d'ancrage, mesures, console) :
+Ce dépôt **fusionne deux travaux**, en gardant le plus solide de chacun :
 
-| vient du **dépôt de l'équipe** (réutilisé, étendu) | **ajouté** pour le projet complet |
+- le dépôt `fedtrace-blockchain` de **Mariem Hachicha et Salma Bouarada** : jeu de données, pipeline fédéré, réseau Fabric Docker, chaincode v1 (historique Git : Salma pour les données, le scaler, le modèle, l'entraînement, l'agrégation ; Mariem pour le réseau Fabric, le chaincode v1, la vérification des décisions et la provenance) ;
+- la version « v2 » de **Dhia Rouag** : registre local, contrat v2, agent d'ancrage, porte, audit, mesures, console, tests, rapport et présentation.
+
+| vient du **dépôt de Mariem et Salma** (réutilisé, étendu) | **ajouté** dans la version complète (Dhia) |
 |---|---|
 | jeu de données synthétique (5 CSV, 886 patients par clinique) et sa validation stricte | **contrat v2** (18 fonctions, signatures Ed25519, identités, règles d'omission, révocation) écrit en Python **et** JavaScript, avec 149 vecteurs de conformité |
 | scaler fédéré (4 agrégats par variable), modèle à 21 paramètres, entraînement local reproductible | **registre local chaîné** (blocs vérifiables, recoupement des accusés, panne simulée) |
 | agrégation `fedavg` et `robust` (médiane des mises à jour, seuil 3 × médiane), clinique malveillante | **agent d'ancrage** à file SQLite : mise en file, rejeu, déduplication |
-| diagnostic, explication par variable, pseudonymes HMAC, vérification d'une décision | **porte de certification** « échoue fermée », **audit de provenance** complet (arbre et contrôles) |
-| réseau Fabric Docker (4 organisations, orderer Raft), chaincode v1 (`AnchorContribution`) | **passerelle Node** avec bascule de pair, réseau **natif sans Docker** testé, 12 vérifications de bout en bout |
-| README et notes de travail de l'équipe | **5 scénarios**, **mesures du sujet (§10)**, **console web**, 203 tests, documentation |
+| diagnostic, explication par variable, pseudonymes HMAC, vérification d'une décision (version « fichiers ») | **porte de certification** qui lit le registre et « échoue fermée », **audit de provenance** complet (arbre et contrôles) |
+| réseau Fabric Docker (4 organisations, orderer Raft), chaincode v1 (3 fonctions : `WhoAmI`, `AnchorContribution`, `GetContribution`) | **chaincode v2** (3 → 18 fonctions), **passerelle Node** avec bascule de pair, réseau **natif sans Docker** testé, 12 vérifications de bout en bout |
+| README et notes de travail de l'équipe | **5 scénarios**, **mesures du sujet (§10)**, **console web**, 203 tests, documentation, rapport, présentation |
+
+**Tout ce que le README de Mariem marquait « à faire » (⏳) est livré** : chaincode v2, passerelle Node.js, agent d'ancrage avec file d'attente, branchement de `run_federation`, `diagnose` et `verify` sur le registre,
+mesures des trois configurations, interface d'audit, rapport et démonstration.
+
+**En chiffres** (comparaison fichier par fichier) : de 36 à 136 fichiers ; Python hors tests de 1 524 à 7 334 lignes, plus 2 441 lignes de tests (aucun test auparavant) ; 15 fichiers de l'équipe repris à l'identique
+(dont les 5 CSV, `model.py` et la configuration du réseau Docker), 20 modifiés pour brancher le registre. La fédération redonne exactement les chiffres du dépôt d'origine (round 5 : précision 0,928, perte 0,2163, F1 0,817),
+ce qui montre que le travail de départ n'a pas été altéré.
 
 Les données du dépôt d'origine sont **synthétiques** (son propre README le précise) : elles ne contiennent aucun patient réel, et le sujet interdit d'en utiliser.
 
@@ -384,11 +401,11 @@ Les données du dépôt d'origine sont **synthétiques** (son propre README le p
 
 ## 20. Équipe
 
-| membre | compte GitHub |
-|---|---|
-| Dhia Rouag | à compléter |
-| Mariem Hachicha | `mariem-hachicha` |
-| Salma Bouarada | `salma1804` |
-| Yessmine Benhlima | à compléter |
+| membre | compte GitHub | contribution |
+|---|---|---|
+| Dhia Rouag | à compléter | version complète : contrat v2, agent d'ancrage, registre local, porte de certification, audit de provenance, passerelle, mesures, console, tests, rapport, présentation |
+| Mariem Hachicha | `mariem-hachicha` | réseau Fabric (4 organisations, orderer), chaincode v1, vérification des décisions et reconstitution de la provenance, README initial |
+| Salma Bouarada | `salma1804` | jeu de données, scaler fédéré, modèle, entraînement local, agrégation `fedavg` / `robust`, fédération complète |
+| Yessmine Benhlima | à compléter | à compléter |
 
 ENIS — École Nationale d'Ingénieurs de Sfax, Génie Informatique, 2026-2027.
