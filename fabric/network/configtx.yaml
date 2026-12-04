@@ -1,0 +1,201 @@
+# FedTrace - configuration du canal "fedtrace"
+# configtxgen lit ce fichier et produit le bloc genesis du canal.
+
+# ---------------------------------------------------------------- organisations
+Organizations:
+
+  - &OrdererOrg
+    Name: OrdererOrg
+    ID: OrdererMSP
+    MSPDir: organizations/ordererOrganizations/fedtrace.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OrdererMSP.admin')"
+    OrdererEndpoints:
+      - orderer.fedtrace.com:7050
+
+  - &Aggregator
+    Name: AggregatorMSP
+    ID: AggregatorMSP
+    MSPDir: organizations/peerOrganizations/aggregator.fedtrace.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('AggregatorMSP.admin', 'AggregatorMSP.peer', 'AggregatorMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('AggregatorMSP.admin', 'AggregatorMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('AggregatorMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('AggregatorMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.aggregator.fedtrace.com
+        Port: 7051
+
+  - &Clinic1
+    Name: Clinic1MSP
+    ID: Clinic1MSP
+    MSPDir: organizations/peerOrganizations/clinic1.fedtrace.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Clinic1MSP.admin', 'Clinic1MSP.peer', 'Clinic1MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Clinic1MSP.admin', 'Clinic1MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Clinic1MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Clinic1MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.clinic1.fedtrace.com
+        Port: 8051
+
+  - &Clinic2
+    Name: Clinic2MSP
+    ID: Clinic2MSP
+    MSPDir: organizations/peerOrganizations/clinic2.fedtrace.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Clinic2MSP.admin', 'Clinic2MSP.peer', 'Clinic2MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Clinic2MSP.admin', 'Clinic2MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Clinic2MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Clinic2MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.clinic2.fedtrace.com
+        Port: 9051
+
+  - &Clinic3
+    Name: Clinic3MSP
+    ID: Clinic3MSP
+    MSPDir: organizations/peerOrganizations/clinic3.fedtrace.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Clinic3MSP.admin', 'Clinic3MSP.peer', 'Clinic3MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Clinic3MSP.admin', 'Clinic3MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Clinic3MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Clinic3MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.clinic3.fedtrace.com
+        Port: 10051
+
+# ---------------------------------------------------------------- capacites (version des regles)
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_5: true
+
+# ---------------------------------------------------------------- regles applicatives
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    # deploiement du chaincode : 3 organisations sur 4 doivent l'approuver
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    # chaque ecriture : 3 organisations sur 4 doivent la valider
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+# ---------------------------------------------------------------- orderer (Raft)
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  EtcdRaft:
+    Consenters:
+      - Host: orderer.fedtrace.com
+        Port: 7050
+        ClientTLSCert: organizations/ordererOrganizations/fedtrace.com/orderers/orderer.fedtrace.com/tls/server.crt
+        ServerTLSCert: organizations/ordererOrganizations/fedtrace.com/orderers/orderer.fedtrace.com/tls/server.crt
+  BatchTimeout: 2s          # un bloc est produit au plus tard toutes les 2 secondes
+  BatchSize:
+    MaxMessageCount: 10     # ou des qu'il contient 10 transactions
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+# ---------------------------------------------------------------- canal
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+# ---------------------------------------------------------------- profil utilise
+Profiles:
+  FedTraceChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *OrdererOrg
+      Capabilities: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *Aggregator
+        - *Clinic1
+        - *Clinic2
+        - *Clinic3
+      Capabilities: *ApplicationCapabilities

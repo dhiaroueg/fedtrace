@@ -1,12 +1,4 @@
-# Cœur du prototype (testé) :
-numpy
-pytest
-# Pile cible (voir docs, §7) — à installer pour la version Flower/PyTorch, versions à figer :
-# flwr
-# torch
-# opacus
-# captum
-# fastapi
-# uvicorn
-# minio
-# psycopg[binary]
+# Dependances d'execution de FedTrace (Python 3.10 ou plus).
+# Teste avec : Python 3.13, numpy 2.5, cryptography 50.
+numpy>=1.24
+cryptography>=42.0

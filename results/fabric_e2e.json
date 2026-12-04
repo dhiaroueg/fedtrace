@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "id": "setup",
+      "label": "federation de test ancree (rounds 0 et 1)",
+      "ok": true,
+      "detail": "federation fab-b5d16b-rules-85602, 2 rounds, 0 ancrage(s) en attente",
+      "seconds": 16.6
+    },
+    {
+      "id": "identities",
+      "label": "le contrat reconnait chaque organisation d'apres son certificat",
+      "ok": true,
+      "detail": "AggregatorMSP -> aggregator/None; Clinic1MSP -> clinic/clinic_1; Clinic2MSP -> clinic/clinic_2; Clinic3MSP -> clinic/clinic_3",
+      "seconds": 0.0
+    },
+    {
+      "id": "auditor_readonly",
+      "label": "l'auditeur (lecture seule) ne peut pas ecrire",
+      "ok": true,
+      "detail": "E_UNAUTHORIZED : identite inconnue : AuditorMSP",
+      "seconds": 0.0
+    },
+    {
+      "id": "clinic_cannot_revoke",
+      "label": "une clinique ne peut pas revoquer un modele (reserve a l'agregateur)",
+      "ok": true,
+      "detail": "E_UNAUTHORIZED : seul l'agregateur peut faire cela (identite de l'appelant : Clinic1MSP)",
+      "seconds": 0.0
+    },
+    {
+      "id": "anchor_once",
+      "label": "une contribution signee est ancree (bloc valide par la majorite)",
+      "ok": true,
+      "detail": "tx 043adc24a314ec41..., bloc 244",
+      "seconds": 2.0
+    },
+    {
+      "id": "no_overwrite",
+      "label": "une valeur DIFFERENTE sous la meme cle est refusee (pas d'ecrasement)",
+      "ok": true,
+      "detail": "E_ALREADY_ANCHORED : contribution de clinic_1 au round 2 deja ancree avec un autre contenu : aucun ecrasement possible",
+      "seconds": 0.0
+    },
+    {
+      "id": "idempotent",
+      "label": "la MEME ecriture rejouee est acceptee sans creer de bloc (idempotence)",
+      "ok": true,
+      "detail": "aucun nouveau bloc",
+      "seconds": 0.0
+    },
+    {
+      "id": "setup2",
+      "label": "federation de resilience ancree (rounds 0 et 1)",
+      "ok": true,
+      "detail": "hauteurs des pairs : {'aggregator': 253, 'clinic1': 253, 'clinic2': 253, 'clinic3': 253}",
+      "seconds": 16.9
+    },
+    {
+      "id": "one_peer_down",
+      "label": "1 pair arrete : 3 organisations sur 4 suffisent, le round 2 est entierement ancre",
+      "ok": true,
+      "detail": "3 rounds, 9 contributions ; 0 ancrage(s) differe(s) au premier passage, tout ancre 9.3s apres l'arret du pair",
+      "seconds": 9.3
+    },
+    {
+      "id": "two_peers_down",
+      "label": "2 pairs arretes : majorite impossible, RIEN n'est ecrit, les ancrages attendent en file",
+      "ok": true,
+      "detail": "4 ancrage(s) en attente (la federation, elle, a continue d'apprendre)",
+      "seconds": 1.2
+    },
+    {
+      "id": "replay",
+      "label": "pairs redemarres : la file est rejouee, sans perte ni doublon",
+      "ok": true,
+      "detail": "4 rounds, 12 contributions, 0 en attente",
+      "seconds": 18.2
+    },
+    {
+      "id": "catch_up",
+      "label": "les pairs redemarres ont rattrape les blocs manques (meme hauteur partout)",
+      "ok": true,
+      "detail": "hauteurs : {'aggregator': 261, 'clinic1': 261, 'clinic2': 261, 'clinic3': 261}",
+      "seconds": 0.3
+    }
+  ],
+  "seconds": 64.6,
+  "heights": {
+    "aggregator": 261,
+    "clinic1": 261,
+    "clinic2": 261,
+    "clinic3": 261
+  }
+}

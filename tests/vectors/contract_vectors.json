@@ -1,0 +1,5114 @@
+{
+ "clock": "2026-01-01T00:00:00Z + n secondes (n = numéro de l'appel)",
+ "federation": "fedtrace-ra",
+ "scenarios": [
+  {
+   "description": "Clés publiques des cliniques et identités",
+   "finalState": {
+    "CLINICKEY:clinic_1": {
+     "clinicId": "clinic_1",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:01.000Z",
+     "txId": "tx0001"
+    },
+    "CLINICKEY:clinic_2": {
+     "clinicId": "clinic_2",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:07.000Z",
+     "txId": "tx0007"
+    },
+    "CLINICKEY:clinic_4": {
+     "clinicId": "clinic_4",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+     "submitterMSP": "Clinic4MSP",
+     "timestamp": "2026-01-01T00:00:08.000Z",
+     "txId": "tx0008"
+    }
+   },
+   "name": "keys",
+   "steps": [
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "idempotent": true,
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "même clé : rien de nouveau",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_KEY_CONFLICT",
+      "ok": false
+     },
+     "fn": "RegisterClinicKey",
+     "note": "autre clé pour la même clinique",
+     "want": "E_KEY_CONFLICT"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "RegisterClinicKey",
+     "note": "l'agrégateur n'est pas une clinique",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "abcd"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "RegisterClinicKey",
+     "note": "clé mal formée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "RegisterClinicKey",
+     "note": "ce n'est pas une clé Ed25519 DER",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:07.000Z",
+       "txId": "tx0007"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c"
+     ],
+     "caller": "Clinic4MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_4",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+       "submitterMSP": "Clinic4MSP",
+       "timestamp": "2026-01-01T00:00:08.000Z",
+       "txId": "tx0008"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "n'importe quelle clinique N : Clinic4MSP -> clinic_4",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321006e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1"
+     ],
+     "caller": "MysteryMSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "RegisterClinicKey",
+     "note": "identité inconnue",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "clinic_1"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "GetClinicKey",
+     "note": "lecture ouverte à tous",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "clinic_3"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "GetClinicKey",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    },
+    {
+     "args": [
+      "clinic_x"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "GetClinicKey",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "msp": "Clinic2MSP",
+       "role": "clinic"
+      }
+     },
+     "fn": "WhoAmI",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": null,
+       "msp": "AggregatorMSP",
+       "role": "aggregator"
+      }
+     },
+     "fn": "WhoAmI",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [],
+     "caller": "MysteryMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": null,
+       "msp": "MysteryMSP",
+       "role": "unknown"
+      }
+     },
+     "fn": "WhoAmI",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "Nope",
+     "note": "fonction inexistante",
+     "want": "E_BAD_ARGUMENT"
+    }
+   ]
+  },
+  {
+   "description": "Ancrage d'une contribution : signature, chaînage, idempotence",
+   "finalState": {
+    "CLINICKEY:clinic_1": {
+     "clinicId": "clinic_1",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:01.000Z",
+     "txId": "tx0001"
+    },
+    "CLINICKEY:clinic_2": {
+     "clinicId": "clinic_2",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:02.000Z",
+     "txId": "tx0002"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_1": {
+     "baseModelHash": "",
+     "clinicId": "clinic_1",
+     "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 0,
+     "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:03.000Z",
+     "txId": "tx0003"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_2": {
+     "baseModelHash": "",
+     "clinicId": "clinic_2",
+     "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "dp:eps=1.0",
+     "round": 0,
+     "signature": "ac8faff066cc3e36ec8c18dc3e9904bbf33f1648f85bca3833be197118ac37ef4802f949728e95505c29cb71755d491c3bcf7bb84d8197e29af5bbe08b287d09",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:22.000Z",
+     "txId": "tx0022"
+    }
+   },
+   "name": "contributions",
+   "steps": [
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:02.000Z",
+       "txId": "tx0002"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "100",
+      "none",
+      "",
+      "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "100",
+      "none",
+      "",
+      "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "idempotent": true,
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "rejeu identique : accepté, rien de nouveau",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "100",
+      "none",
+      "",
+      "df41fa6e7a37c8ee9b7aa698c5b336f08fe0280a3433530d919bb705dfb5ac60777a809ef16068e82f46ff268550ab4b82b788ec6262d4f639e383dfebd2dd0e"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_ALREADY_ANCHORED",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "aucun écrasement : la clinique ne peut pas changer",
+     "want": "E_ALREADY_ANCHORED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "befeb23d9913684f8416181f87810f1e55e382a4d8abe1ec7c5617b8f6fed4a2fb24fd492bcd2718f344f41e883c51de35af3d9d2a203b87309e64e05fddd609"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_SIGNATURE_INVALID",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "signature d'une autre empreinte",
+     "want": "E_SIGNATURE_INVALID"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      ""
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_SIGNATURE_REQUIRED",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "signature obligatoire",
+     "want": "E_SIGNATURE_REQUIRED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "zz"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "signature mal formée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "90",
+      "none",
+      "",
+      "12daf8e7d9a6a2b0183533b1ff8b839b8f470e61e7d80fbbc4355e1f41b4a43c50f98e3b2924a603cd74163c7b60bd019470584f299d666e2c6c2c30e406760a"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_KEY_MISSING",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "clinique sans clé enregistrée",
+     "want": "E_KEY_MISSING"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "10",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "l'agrégateur ne contribue pas",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "120",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "a208c36dad8c465b90bc1cb25d278856704f07db76c7643be3e40b09fd48686ab7895d89d75d79e9880d482ea4ef1d7301cbdb5f162a4e53ef5464cc26f42f03"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_PARENT_MISSING",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "le round 0 n'est pas ancré",
+     "want": "E_PARENT_MISSING"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "089953e389fa301c51d3300e6f9f5e2d29eb3c4c0a2c6886e72d9c9644a1ac9ea8bf09378bccf36a80c664fd115a30c4dd1788f4ee9ae7d6e6199eb6fe4c290d"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "pas de modèle de départ au round 0",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "7876d5dba325ffe4ad5703b83db593574707720f0998fcf11d8f91047fcf738e3f781e6d4fb1082abbb15f28632d55f2799ce02383f316153081e0bf2077c401"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "modèle de départ obligatoire dès le round 1",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "00",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "round « 00 » refusé",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1e2",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "notation scientifique refusée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "0",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "effectif nul",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "abc",
+      "120",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "empreinte trop courte",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "<script>",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "texte libre interdit",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "a:b",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "« : » interdit dans l'identifiant de fédération",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "autre-federation",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "none",
+      "",
+      "403f6483029e183c4fedf0960d10fa516e2fe0ef8d044333fcbbf65a9ba9ac06a65d08b23c412aa7a2cd19d734d11182536a9fe836fdf013332b09ce35383a0b"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_SIGNATURE_INVALID",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "la signature est liée à la fédération",
+     "want": "E_SIGNATURE_INVALID"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "dp:eps=1.0",
+      "",
+      "403f6483029e183c4fedf0960d10fa516e2fe0ef8d044333fcbbf65a9ba9ac06a65d08b23c412aa7a2cd19d734d11182536a9fe836fdf013332b09ce35383a0b"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_SIGNATURE_INVALID",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "la signature est liée aux paramètres de confidentialité",
+     "want": "E_SIGNATURE_INVALID"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "120",
+      "dp:eps=1.0",
+      "",
+      "ac8faff066cc3e36ec8c18dc3e9904bbf33f1648f85bca3833be197118ac37ef4802f949728e95505c29cb71755d491c3bcf7bb84d8197e29af5bbe08b287d09"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_2",
+       "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "dp:eps=1.0",
+       "round": 0,
+       "signature": "ac8faff066cc3e36ec8c18dc3e9904bbf33f1648f85bca3833be197118ac37ef4802f949728e95505c29cb71755d491c3bcf7bb84d8197e29af5bbe08b287d09",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:22.000Z",
+       "txId": "tx0022"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "paramètres de confidentialité ancrés",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "clinic_1"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "GetContribution",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "clinic_3"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "GetContribution",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "5",
+      "clinic_1"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "GetContribution",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    }
+   ]
+  },
+  {
+   "description": "Ancrage d'un round : chaînage, omission, preuve d'exclusion, rejeu",
+   "finalState": {
+    "CLINICKEY:clinic_1": {
+     "clinicId": "clinic_1",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:01.000Z",
+     "txId": "tx0001"
+    },
+    "CLINICKEY:clinic_2": {
+     "clinicId": "clinic_2",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:02.000Z",
+     "txId": "tx0002"
+    },
+    "CLINICKEY:clinic_3": {
+     "clinicId": "clinic_3",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:03.000Z",
+     "txId": "tx0003"
+    },
+    "CLINICKEY:clinic_4": {
+     "clinicId": "clinic_4",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+     "submitterMSP": "Clinic4MSP",
+     "timestamp": "2026-01-01T00:00:04.000Z",
+     "txId": "tx0004"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_1": {
+     "baseModelHash": "",
+     "clinicId": "clinic_1",
+     "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 0,
+     "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:05.000Z",
+     "txId": "tx0005"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_2": {
+     "baseModelHash": "",
+     "clinicId": "clinic_2",
+     "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 0,
+     "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:06.000Z",
+     "txId": "tx0006"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_3": {
+     "baseModelHash": "",
+     "clinicId": "clinic_3",
+     "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 90,
+     "privacy": "none",
+     "round": 0,
+     "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:07.000Z",
+     "txId": "tx0007"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_1": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_1",
+     "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:21.000Z",
+     "txId": "tx0021"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_2": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_2",
+     "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:22.000Z",
+     "txId": "tx0022"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_3": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_3",
+     "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 90,
+     "privacy": "none",
+     "round": 1,
+     "signature": "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:24.000Z",
+     "txId": "tx0024"
+    },
+    "MODEL:fedtrace-ra:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 0,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:17.000Z",
+     "txId": "tx0017"
+    },
+    "MODEL:fedtrace-ra:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 1,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:28.000Z",
+     "txId": "tx0028"
+    },
+    "MODEL:fedtrace-ra:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 2,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:29.000Z",
+     "txId": "tx0029"
+    },
+    "ROUND:fedtrace-ra:000000": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2",
+      "clinic_3"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "nSamples": 100
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+       "nSamples": 120
+      },
+      {
+       "clinicId": "clinic_3",
+       "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+       "nSamples": 90
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.131579,
+      "evalSet": "val",
+      "logLoss": 1.098612
+     },
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentModelHash": null,
+     "parentRound": null,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 0,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "init_zero",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:17.000Z",
+     "txId": "tx0017"
+    },
+    "ROUND:fedtrace-ra:000001": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+       "nSamples": 100
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "nSamples": 120
+      },
+      {
+       "clinicId": "clinic_3",
+       "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+       "nSamples": 90
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.915789,
+      "evalSize": 285,
+      "f1Macro": 0.771246,
+      "logLoss": 0.37019
+     },
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentRound": 0,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [
+      {
+       "clinicId": "clinic_3",
+       "reason": "distance 8.9012 > 3.0 x mediane 0.4001"
+      }
+     ],
+     "round": 1,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "robust",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:28.000Z",
+     "txId": "tx0028"
+    },
+    "ROUND:fedtrace-ra:000002": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2",
+      "clinic_3"
+     ],
+     "contributions": [],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "parentRound": 1,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 2,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "fedavg",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:29.000Z",
+     "txId": "tx0029"
+    },
+    "ROUND:fedtrace-ra:000003": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2",
+      "clinic_3"
+     ],
+     "contributions": [],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentModelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "parentRound": 2,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 3,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "fedavg",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:30.000Z",
+     "txId": "tx0030"
+    }
+   },
+   "name": "rounds",
+   "steps": [
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:02.000Z",
+       "txId": "tx0002"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_3",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c"
+     ],
+     "caller": "Clinic4MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_4",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b6570032100ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+       "submitterMSP": "Clinic4MSP",
+       "timestamp": "2026-01-01T00:00:04.000Z",
+       "txId": "tx0004"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "100",
+      "none",
+      "",
+      "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:05.000Z",
+       "txId": "tx0005"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "120",
+      "none",
+      "",
+      "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 0,
+       "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:06.000Z",
+       "txId": "tx0006"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "90",
+      "none",
+      "",
+      "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_3",
+       "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 90,
+       "privacy": "none",
+       "round": 0,
+       "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:07.000Z",
+       "txId": "tx0007"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_3, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"nSamples\": 100}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"nSamples\": 120}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_CONTRIB_OMITTED",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "clinic_3 a ancré mais n'est pas citée : omission interdite",
+     "want": "E_CONTRIB_OMITTED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_CONTRIB_MISMATCH",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "empreinte citée différente de l'empreinte ancrée",
+     "want": "E_CONTRIB_MISMATCH"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"nSamples\": 999}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_CONTRIB_MISMATCH",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "effectif cité différent de l'effectif déclaré",
+     "want": "E_CONTRIB_MISMATCH"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\", \"clinic_4\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}, {\"clinicId\": \"clinic_4\", \"contributionHash\": \"7777777777777777777777777777777777777777777777777777777777777777\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_CONTRIB_MISSING",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "clinic_4 citée mais jamais ancrée",
+     "want": "E_CONTRIB_MISSING"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}, \"weights\": [0.1, 0.2]}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "champ hors schéma : on ne peut rien glisser dans une transaction",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "une clinique n'ancre pas un round",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": 0, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "le round 0 n'a pas de parent",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [{\"clinicId\": \"clinic_2\", \"reason\": \"x\"}], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "retenue ET écartée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "retenues + écartées doivent couvrir les contributions listées",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"nSamples\": 100}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"nSamples\": 120}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\", \"nSamples\": 90}], \"metrics\": {\"accuracy\": 0.131579, \"logLoss\": 1.098612, \"evalSet\": \"val\"}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+         "nSamples": 100
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+         "nSamples": 120
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+         "nSamples": 90
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.131579,
+        "evalSet": "val",
+        "logLoss": 1.098612
+       },
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentModelHash": null,
+       "parentRound": null,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 0,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "init_zero",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:17.000Z",
+       "txId": "tx0017"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 0 : scaler + modèle initial",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"nSamples\": 100}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"nSamples\": 120}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\", \"nSamples\": 90}], \"metrics\": {\"accuracy\": 0.131579, \"logLoss\": 1.098612, \"evalSet\": \"val\"}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+         "nSamples": 100
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+         "nSamples": 120
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+         "nSamples": 90
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "idempotent": true,
+       "metrics": {
+        "accuracy": 0.131579,
+        "evalSet": "val",
+        "logLoss": 1.098612
+       },
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentModelHash": null,
+       "parentRound": null,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 0,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "init_zero",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:17.000Z",
+       "txId": "tx0017"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "rejeu identique",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_ALREADY_ANCHORED",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "un round ancré ne se réécrit pas",
+     "want": "E_ALREADY_ANCHORED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "80",
+      "none",
+      "",
+      "723baf6005e8915b70b2c0bd72a6df8a0c6fd8cd20134ff2b9161caf7b0276c4c7313130b813b5378f7bd61c07311be6f5e8c2b1280c63d42ed4e9ac72fd8001"
+     ],
+     "caller": "Clinic4MSP",
+     "expect": {
+      "code": "E_ROUND_CLOSED",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "trop tard : le round 0 est agrégé",
+     "want": "E_ROUND_CLOSED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "100",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:21.000Z",
+       "txId": "tx0021"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "120",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:22.000Z",
+       "txId": "tx0022"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "90",
+      "none",
+      "9999999999999999999999999999999999999999999999999999999999999999",
+      "6290bf9d2d3fa44a429859caff2118549cb9ae0ae48d648bfe0f92f029032367a11a40516e7e56cc0ac8ddb451c33ffe706000ea22d04ab51c19134a5d655308"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "code": "E_PARENT_MISMATCH",
+      "ok": false
+     },
+     "fn": "AnchorContribution",
+     "note": "part d'un modèle qui n'est pas celui du round 0",
+     "want": "E_PARENT_MISMATCH"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "90",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_3",
+       "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 90,
+       "privacy": "none",
+       "round": 1,
+       "signature": "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:24.000Z",
+       "txId": "tx0024"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_3, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 1, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"parentRound\": 0, \"parentModelHash\": \"9999999999999999999999999999999999999999999999999999999999999999\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"4444444444444444444444444444444444444444444444444444444444444444\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"5555555555555555555555555555555555555555555555555555555555555555\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"6666666666666666666666666666666666666666666666666666666666666666\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_PARENT_MISMATCH",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "parent cité différent du modèle certifié au round 0",
+     "want": "E_PARENT_MISMATCH"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 2, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"parentRound\": 1, \"parentModelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [], \"contributions\": [], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_PARENT_MISSING",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "le round 1 n'est pas ancré",
+     "want": "E_PARENT_MISSING"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 1, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"parentRound\": 3, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"4444444444444444444444444444444444444444444444444444444444444444\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"5555555555555555555555555555555555555555555555555555555555555555\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"6666666666666666666666666666666666666666666666666666666666666666\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "parentRound doit valoir round - 1",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 1, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"parentRound\": 0, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [{\"clinicId\": \"clinic_3\", \"reason\": \"distance 8.9012 > 3.0 x mediane 0.4001\"}], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"4444444444444444444444444444444444444444444444444444444444444444\", \"nSamples\": 100}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"nSamples\": 120}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"6666666666666666666666666666666666666666666666666666666666666666\", \"nSamples\": 90}], \"metrics\": {\"accuracy\": 0.915789, \"logLoss\": 0.37019, \"f1Macro\": 0.771246, \"evalSize\": 285}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+         "nSamples": 100
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+         "nSamples": 120
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+         "nSamples": 90
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.915789,
+        "evalSize": 285,
+        "f1Macro": 0.771246,
+        "logLoss": 0.37019
+       },
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentRound": 0,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [
+        {
+         "clinicId": "clinic_3",
+         "reason": "distance 8.9012 > 3.0 x mediane 0.4001"
+        }
+       ],
+       "round": 1,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "robust",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:28.000Z",
+       "txId": "tx0028"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "preuve d'exclusion : le rejet de clinic_3 est ancré avec sa raison",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 2, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"parentRound\": 1, \"parentModelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"fedavg\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentRound": 1,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 2,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "fedavg",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:29.000Z",
+       "txId": "tx0029"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "configuration B : round ancré sans contributions",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 3, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": 2, \"parentModelHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"fedavg\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentModelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "parentRound": 2,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 3,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "fedavg",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:30.000Z",
+       "txId": "tx0030"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "même empreinte de modèle qu'au round 0 : l'index MODEL garde le premier round",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "certified": true,
+       "federationId": "fedtrace-ra",
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "revokedReason": null,
+       "round": 0,
+       "status": "certified",
+       "strategy": "init_zero"
+      }
+     },
+     "fn": "VerifyModel",
+     "note": "round 0 (le premier)",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": [
+       {
+        "accepted": [
+         "clinic_1",
+         "clinic_2",
+         "clinic_3"
+        ],
+        "contributions": [
+         {
+          "clinicId": "clinic_1",
+          "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+          "nSamples": 100
+         },
+         {
+          "clinicId": "clinic_2",
+          "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+          "nSamples": 120
+         },
+         {
+          "clinicId": "clinic_3",
+          "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+          "nSamples": 90
+         }
+        ],
+        "docType": "round",
+        "federationId": "fedtrace-ra",
+        "metrics": {
+         "accuracy": 0.131579,
+         "evalSet": "val",
+         "logLoss": 1.098612
+        },
+        "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "parentModelHash": null,
+        "parentRound": null,
+        "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "rejected": [],
+        "round": 0,
+        "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+        "strategy": "init_zero",
+        "submitterMSP": "AggregatorMSP",
+        "timestamp": "2026-01-01T00:00:17.000Z",
+        "txId": "tx0017"
+       },
+       {
+        "accepted": [
+         "clinic_1",
+         "clinic_2"
+        ],
+        "contributions": [
+         {
+          "clinicId": "clinic_1",
+          "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+          "nSamples": 100
+         },
+         {
+          "clinicId": "clinic_2",
+          "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+          "nSamples": 120
+         },
+         {
+          "clinicId": "clinic_3",
+          "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+          "nSamples": 90
+         }
+        ],
+        "docType": "round",
+        "federationId": "fedtrace-ra",
+        "metrics": {
+         "accuracy": 0.915789,
+         "evalSize": 285,
+         "f1Macro": 0.771246,
+         "logLoss": 0.37019
+        },
+        "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "parentRound": 0,
+        "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "rejected": [
+         {
+          "clinicId": "clinic_3",
+          "reason": "distance 8.9012 > 3.0 x mediane 0.4001"
+         }
+        ],
+        "round": 1,
+        "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+        "strategy": "robust",
+        "submitterMSP": "AggregatorMSP",
+        "timestamp": "2026-01-01T00:00:28.000Z",
+        "txId": "tx0028"
+       },
+       {
+        "accepted": [
+         "clinic_1",
+         "clinic_2",
+         "clinic_3"
+        ],
+        "contributions": [],
+        "docType": "round",
+        "federationId": "fedtrace-ra",
+        "metrics": {
+         "accuracy": 0.9,
+         "logLoss": 0.3
+        },
+        "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "parentRound": 1,
+        "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "rejected": [],
+        "round": 2,
+        "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+        "strategy": "fedavg",
+        "submitterMSP": "AggregatorMSP",
+        "timestamp": "2026-01-01T00:00:29.000Z",
+        "txId": "tx0029"
+       },
+       {
+        "accepted": [
+         "clinic_1",
+         "clinic_2",
+         "clinic_3"
+        ],
+        "contributions": [],
+        "docType": "round",
+        "federationId": "fedtrace-ra",
+        "metrics": {
+         "accuracy": 0.9,
+         "logLoss": 0.3
+        },
+        "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "parentModelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "parentRound": 2,
+        "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "rejected": [],
+        "round": 3,
+        "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+        "strategy": "fedavg",
+        "submitterMSP": "AggregatorMSP",
+        "timestamp": "2026-01-01T00:00:30.000Z",
+        "txId": "tx0030"
+       }
+      ]
+     },
+     "fn": "ListRounds",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "inconnue"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": []
+     },
+     "fn": "ListRounds",
+     "note": "fédération inconnue : liste vide",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+         "nSamples": 100
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+         "nSamples": 120
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+         "nSamples": 90
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.915789,
+        "evalSize": 285,
+        "f1Macro": 0.771246,
+        "logLoss": 0.37019
+       },
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentRound": 0,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [
+        {
+         "clinicId": "clinic_3",
+         "reason": "distance 8.9012 > 3.0 x mediane 0.4001"
+        }
+       ],
+       "round": 1,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "robust",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:28.000Z",
+       "txId": "tx0028"
+      }
+     },
+     "fn": "GetRound",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "7"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "GetRound",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 4, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"parentRound\": 3, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\"], \"rejected\": [], \"contributions\": [], \"metrics\": {\"bad key\": 1}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "nom de métrique invalide",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 4, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"parentRound\": 3, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\"], \"rejected\": [], \"contributions\": [], \"metrics\": {\"a\": {\"b\": 1}}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "métrique imbriquée refusée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 4, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"parentRound\": 3, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [], \"rejected\": [{\"clinicId\": \"clinic_1\", \"reason\": \"\\u00e9\"}], \"contributions\": [], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "raison non ASCII refusée",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{pas du json"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "[1,2]"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorRound",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    }
+   ]
+  },
+  {
+   "description": "Porte de certification, décisions, statuts, révocation, historique",
+   "finalState": {
+    "CLINICKEY:clinic_1": {
+     "clinicId": "clinic_1",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:01.000Z",
+     "txId": "tx0001"
+    },
+    "CLINICKEY:clinic_2": {
+     "clinicId": "clinic_2",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:02.000Z",
+     "txId": "tx0002"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_1": {
+     "baseModelHash": "",
+     "clinicId": "clinic_1",
+     "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 0,
+     "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:03.000Z",
+     "txId": "tx0003"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_2": {
+     "baseModelHash": "",
+     "clinicId": "clinic_2",
+     "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 0,
+     "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:04.000Z",
+     "txId": "tx0004"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_1": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_1",
+     "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:06.000Z",
+     "txId": "tx0006"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_2": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_2",
+     "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:07.000Z",
+     "txId": "tx0007"
+    },
+    "DECISION:DEC-0123456789abcdef": {
+     "casePseudonym": "CASE-fedcba9876543210",
+     "clinicId": "clinic_1",
+     "decisionId": "DEC-0123456789abcdef",
+     "docType": "decision",
+     "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+     "federationId": "fedtrace-ra",
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "modelRound": 1,
+     "predictedClass": 1,
+     "probability": 0.915,
+     "status": "validated",
+     "statusHistory": [
+      {
+       "note": "",
+       "status": "pending",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      },
+      {
+       "note": "confirme par le medecin referent",
+       "status": "validated",
+       "timestamp": "2026-01-01T00:00:28.000Z",
+       "txId": "tx0028"
+      }
+     ],
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:13.000Z",
+     "txId": "tx0013"
+    },
+    "MODEL:fedtrace-ra:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 0,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:05.000Z",
+     "txId": "tx0005"
+    },
+    "MODEL:fedtrace-ra:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "revokedAt": "2026-01-01T00:00:36.000Z",
+     "revokedReason": "poisoning detected after audit",
+     "revokedTx": "tx0036",
+     "round": 1,
+     "status": "revoked",
+     "timestamp": "2026-01-01T00:00:08.000Z",
+     "txId": "tx0008"
+    },
+    "ROUND:fedtrace-ra:000000": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentModelHash": null,
+     "parentRound": null,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 0,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "init_zero",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:05.000Z",
+     "txId": "tx0005"
+    },
+    "ROUND:fedtrace-ra:000001": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555"
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentRound": 0,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 1,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "robust",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:08.000Z",
+     "txId": "tx0008"
+    }
+   },
+   "name": "gate_and_decisions",
+   "steps": [
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:02.000Z",
+       "txId": "tx0002"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "100",
+      "none",
+      "",
+      "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "120",
+      "none",
+      "",
+      "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 0,
+       "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:04.000Z",
+       "txId": "tx0004"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentModelHash": null,
+       "parentRound": null,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 0,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "init_zero",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:05.000Z",
+       "txId": "tx0005"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "100",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:06.000Z",
+       "txId": "tx0006"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "120",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:07.000Z",
+       "txId": "tx0007"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 1, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"parentRound\": 0, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"4444444444444444444444444444444444444444444444444444444444444444\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"5555555555555555555555555555555555555555555555555555555555555555\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555"
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentRound": 0,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 1,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "robust",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:08.000Z",
+       "txId": "tx0008"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "certified": true,
+       "federationId": "fedtrace-ra",
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "revokedReason": null,
+       "round": 0,
+       "status": "certified",
+       "strategy": "init_zero"
+      }
+     },
+     "fn": "VerifyModel",
+     "note": "certifié, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "certified": true,
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "revokedReason": null,
+       "round": 1,
+       "status": "certified",
+       "strategy": "robust"
+      }
+     },
+     "fn": "VerifyModel",
+     "note": "certifié, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "certified": false,
+       "federationId": "fedtrace-ra",
+       "modelHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+       "recordHash": null,
+       "revokedReason": null,
+       "round": null,
+       "status": "unknown"
+      }
+     },
+     "fn": "VerifyModel",
+     "note": "inconnu : réponse « non certifié », sans erreur",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "zz"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "VerifyModel",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-0123456789abcdef",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.915",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "casePseudonym": "CASE-fedcba9876543210",
+       "clinicId": "clinic_1",
+       "decisionId": "DEC-0123456789abcdef",
+       "docType": "decision",
+       "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "modelRound": 1,
+       "predictedClass": 1,
+       "probability": 0.915,
+       "status": "pending",
+       "statusHistory": [
+        {
+         "note": "",
+         "status": "pending",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        }
+       ],
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "AnchorDecision",
+     "note": "diagnostic ancré",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-0123456789abcdef",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.915",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "casePseudonym": "CASE-fedcba9876543210",
+       "clinicId": "clinic_1",
+       "decisionId": "DEC-0123456789abcdef",
+       "docType": "decision",
+       "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "federationId": "fedtrace-ra",
+       "idempotent": true,
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "modelRound": 1,
+       "predictedClass": 1,
+       "probability": 0.915,
+       "status": "pending",
+       "statusHistory": [
+        {
+         "note": "",
+         "status": "pending",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        }
+       ],
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "AnchorDecision",
+     "note": "",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-0123456789abcdef",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "8888888888888888888888888888888888888888888888888888888888888888",
+      "1",
+      "0.915",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_ALREADY_ANCHORED",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "explication différente : refusé",
+     "want": "E_ALREADY_ANCHORED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_MODEL_UNKNOWN",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "modèle non certifié",
+     "want": "E_MODEL_UNKNOWN"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "Jean Dupont",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "jamais d'identité réelle",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "validated"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_STATUS",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "on ancre au statut pending",
+     "want": "E_BAD_STATUS"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "1.5",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "probabilité > 1",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "abc",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "x",
+      "0.9",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-12",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-1111111111111111",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "pending"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "l'agrégateur ne diagnostique pas",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "7777777777777777777777777777777777777777777777777777777777777777"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "decision": {
+        "casePseudonym": "CASE-fedcba9876543210",
+        "clinicId": "clinic_1",
+        "decisionId": "DEC-0123456789abcdef",
+        "docType": "decision",
+        "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "federationId": "fedtrace-ra",
+        "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "modelRound": 1,
+        "predictedClass": 1,
+        "probability": 0.915,
+        "status": "pending",
+        "statusHistory": [
+         {
+          "note": "",
+          "status": "pending",
+          "timestamp": "2026-01-01T00:00:13.000Z",
+          "txId": "tx0013"
+         }
+        ],
+        "submitterMSP": "Clinic1MSP",
+        "timestamp": "2026-01-01T00:00:13.000Z",
+        "txId": "tx0013"
+       },
+       "decisionId": "DEC-0123456789abcdef",
+       "explanationMatches": true,
+       "found": true,
+       "model": {
+        "revokedReason": null,
+        "round": 1,
+        "status": "certified"
+       }
+      }
+     },
+     "fn": "VerifyDecision",
+     "note": "l'explication correspond",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "8888888888888888888888888888888888888888888888888888888888888888"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "decision": {
+        "casePseudonym": "CASE-fedcba9876543210",
+        "clinicId": "clinic_1",
+        "decisionId": "DEC-0123456789abcdef",
+        "docType": "decision",
+        "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "federationId": "fedtrace-ra",
+        "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "modelRound": 1,
+        "predictedClass": 1,
+        "probability": 0.915,
+        "status": "pending",
+        "statusHistory": [
+         {
+          "note": "",
+          "status": "pending",
+          "timestamp": "2026-01-01T00:00:13.000Z",
+          "txId": "tx0013"
+         }
+        ],
+        "submitterMSP": "Clinic1MSP",
+        "timestamp": "2026-01-01T00:00:13.000Z",
+        "txId": "tx0013"
+       },
+       "decisionId": "DEC-0123456789abcdef",
+       "explanationMatches": false,
+       "found": true,
+       "model": {
+        "revokedReason": null,
+        "round": 1,
+        "status": "certified"
+       }
+      }
+     },
+     "fn": "VerifyDecision",
+     "note": "explication modifiée : ne correspond pas",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-2222222222222222",
+      "7777777777777777777777777777777777777777777777777777777777777777"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "decision": null,
+       "decisionId": "DEC-2222222222222222",
+       "explanationMatches": false,
+       "found": false,
+       "model": null
+      }
+     },
+     "fn": "VerifyDecision",
+     "note": "décision inconnue",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "validated",
+      ""
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "seule la clinique émettrice",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "validated",
+      "confirme par le medecin referent"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "casePseudonym": "CASE-fedcba9876543210",
+       "clinicId": "clinic_1",
+       "decisionId": "DEC-0123456789abcdef",
+       "docType": "decision",
+       "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "modelRound": 1,
+       "predictedClass": 1,
+       "probability": 0.915,
+       "status": "validated",
+       "statusHistory": [
+        {
+         "note": "",
+         "status": "pending",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        },
+        {
+         "note": "confirme par le medecin referent",
+         "status": "validated",
+         "timestamp": "2026-01-01T00:00:28.000Z",
+         "txId": "tx0028"
+        }
+       ],
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "validation médicale",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "validated",
+      "confirme par le medecin referent"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "casePseudonym": "CASE-fedcba9876543210",
+       "clinicId": "clinic_1",
+       "decisionId": "DEC-0123456789abcdef",
+       "docType": "decision",
+       "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "federationId": "fedtrace-ra",
+       "idempotent": true,
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "modelRound": 1,
+       "predictedClass": 1,
+       "probability": 0.915,
+       "status": "validated",
+       "statusHistory": [
+        {
+         "note": "",
+         "status": "pending",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        },
+        {
+         "note": "confirme par le medecin referent",
+         "status": "validated",
+         "timestamp": "2026-01-01T00:00:28.000Z",
+         "txId": "tx0028"
+        }
+       ],
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "rejected",
+      ""
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_STATUS",
+      "ok": false
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "statut définitif",
+     "want": "E_BAD_STATUS"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "pending",
+      ""
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_BAD_STATUS",
+      "ok": false
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "",
+     "want": "E_BAD_STATUS"
+    },
+    {
+     "args": [
+      "DEC-2222222222222222",
+      "validated",
+      ""
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "UpdateDecisionStatus",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "defaut"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_UNAUTHORIZED",
+      "ok": false
+     },
+     "fn": "RevokeModel",
+     "note": "seul l'agrégateur révoque",
+     "want": "E_UNAUTHORIZED"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "defaut"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_MODEL_UNKNOWN",
+      "ok": false
+     },
+     "fn": "RevokeModel",
+     "note": "",
+     "want": "E_MODEL_UNKNOWN"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "défaut"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "RevokeModel",
+     "note": "raison non ASCII",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "poisoning detected after audit"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "docType": "model",
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "revokedAt": "2026-01-01T00:00:36.000Z",
+       "revokedReason": "poisoning detected after audit",
+       "revokedTx": "tx0036",
+       "round": 1,
+       "status": "revoked",
+       "timestamp": "2026-01-01T00:00:08.000Z",
+       "txId": "tx0008"
+      }
+     },
+     "fn": "RevokeModel",
+     "note": "révocation tracée",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "poisoning detected after audit"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "docType": "model",
+       "federationId": "fedtrace-ra",
+       "idempotent": true,
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "revokedAt": "2026-01-01T00:00:36.000Z",
+       "revokedReason": "poisoning detected after audit",
+       "revokedTx": "tx0036",
+       "round": 1,
+       "status": "revoked",
+       "timestamp": "2026-01-01T00:00:08.000Z",
+       "txId": "tx0008"
+      }
+     },
+     "fn": "RevokeModel",
+     "note": "",
+     "want": "idempotent"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "certified": false,
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "revokedReason": "poisoning detected after audit",
+       "round": 1,
+       "status": "revoked",
+       "strategy": "robust"
+      }
+     },
+     "fn": "VerifyModel",
+     "note": "révoqué : plus certifié",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "DEC-3333333333333333",
+      "CASE-fedcba9876543210",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "1",
+      "0.9",
+      "pending"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_MODEL_REVOKED",
+      "ok": false
+     },
+     "fn": "AnchorDecision",
+     "note": "pas de nouvelle décision sur un modèle révoqué",
+     "want": "E_MODEL_REVOKED"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef",
+      "7777777777777777777777777777777777777777777777777777777777777777"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "decision": {
+        "casePseudonym": "CASE-fedcba9876543210",
+        "clinicId": "clinic_1",
+        "decisionId": "DEC-0123456789abcdef",
+        "docType": "decision",
+        "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "federationId": "fedtrace-ra",
+        "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "modelRound": 1,
+        "predictedClass": 1,
+        "probability": 0.915,
+        "status": "validated",
+        "statusHistory": [
+         {
+          "note": "",
+          "status": "pending",
+          "timestamp": "2026-01-01T00:00:13.000Z",
+          "txId": "tx0013"
+         },
+         {
+          "note": "confirme par le medecin referent",
+          "status": "validated",
+          "timestamp": "2026-01-01T00:00:28.000Z",
+          "txId": "tx0028"
+         }
+        ],
+        "submitterMSP": "Clinic1MSP",
+        "timestamp": "2026-01-01T00:00:13.000Z",
+        "txId": "tx0013"
+       },
+       "decisionId": "DEC-0123456789abcdef",
+       "explanationMatches": true,
+       "found": true,
+       "model": {
+        "revokedReason": "poisoning detected after audit",
+        "round": 1,
+        "status": "revoked"
+       }
+      }
+     },
+     "fn": "VerifyDecision",
+     "note": "l'ancienne décision reste, mais son modèle est révoqué",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-0123456789abcdef"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "casePseudonym": "CASE-fedcba9876543210",
+       "clinicId": "clinic_1",
+       "decisionId": "DEC-0123456789abcdef",
+       "docType": "decision",
+       "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "federationId": "fedtrace-ra",
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "modelRound": 1,
+       "predictedClass": 1,
+       "probability": 0.915,
+       "status": "validated",
+       "statusHistory": [
+        {
+         "note": "",
+         "status": "pending",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        },
+        {
+         "note": "confirme par le medecin referent",
+         "status": "validated",
+         "timestamp": "2026-01-01T00:00:28.000Z",
+         "txId": "tx0028"
+        }
+       ],
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "GetDecision",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DEC-2222222222222222"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_NOT_FOUND",
+      "ok": false
+     },
+     "fn": "GetDecision",
+     "note": "",
+     "want": "E_NOT_FOUND"
+    },
+    {
+     "args": [
+      "fedtrace-ra"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": [
+       {
+        "casePseudonym": "CASE-fedcba9876543210",
+        "clinicId": "clinic_1",
+        "decisionId": "DEC-0123456789abcdef",
+        "docType": "decision",
+        "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+        "federationId": "fedtrace-ra",
+        "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "modelRound": 1,
+        "predictedClass": 1,
+        "probability": 0.915,
+        "status": "validated",
+        "statusHistory": [
+         {
+          "note": "",
+          "status": "pending",
+          "timestamp": "2026-01-01T00:00:13.000Z",
+          "txId": "tx0013"
+         },
+         {
+          "note": "confirme par le medecin referent",
+          "status": "validated",
+          "timestamp": "2026-01-01T00:00:28.000Z",
+          "txId": "tx0028"
+         }
+        ],
+        "submitterMSP": "Clinic1MSP",
+        "timestamp": "2026-01-01T00:00:13.000Z",
+        "txId": "tx0013"
+       }
+      ]
+     },
+     "fn": "ListDecisions",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "autre"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": []
+     },
+     "fn": "ListDecisions",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "DECISION:DEC-0123456789abcdef"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": [
+       {
+        "isDelete": false,
+        "timestamp": "2026-01-01T00:00:13.000Z",
+        "txId": "tx0013",
+        "value": {
+         "casePseudonym": "CASE-fedcba9876543210",
+         "clinicId": "clinic_1",
+         "decisionId": "DEC-0123456789abcdef",
+         "docType": "decision",
+         "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+         "federationId": "fedtrace-ra",
+         "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+         "modelRound": 1,
+         "predictedClass": 1,
+         "probability": 0.915,
+         "status": "pending",
+         "statusHistory": [
+          {
+           "note": "",
+           "status": "pending",
+           "timestamp": "2026-01-01T00:00:13.000Z",
+           "txId": "tx0013"
+          }
+         ],
+         "submitterMSP": "Clinic1MSP",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        }
+       },
+       {
+        "isDelete": false,
+        "timestamp": "2026-01-01T00:00:28.000Z",
+        "txId": "tx0028",
+        "value": {
+         "casePseudonym": "CASE-fedcba9876543210",
+         "clinicId": "clinic_1",
+         "decisionId": "DEC-0123456789abcdef",
+         "docType": "decision",
+         "explanationHash": "7777777777777777777777777777777777777777777777777777777777777777",
+         "federationId": "fedtrace-ra",
+         "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+         "modelRound": 1,
+         "predictedClass": 1,
+         "probability": 0.915,
+         "status": "validated",
+         "statusHistory": [
+          {
+           "note": "",
+           "status": "pending",
+           "timestamp": "2026-01-01T00:00:13.000Z",
+           "txId": "tx0013"
+          },
+          {
+           "note": "confirme par le medecin referent",
+           "status": "validated",
+           "timestamp": "2026-01-01T00:00:28.000Z",
+           "txId": "tx0028"
+          }
+         ],
+         "submitterMSP": "Clinic1MSP",
+         "timestamp": "2026-01-01T00:00:13.000Z",
+         "txId": "tx0013"
+        }
+       }
+      ]
+     },
+     "fn": "GetHistory",
+     "note": "deux versions : pending puis validated",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "MODEL:fedtrace-ra:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": [
+       {
+        "isDelete": false,
+        "timestamp": "2026-01-01T00:00:08.000Z",
+        "txId": "tx0008",
+        "value": {
+         "docType": "model",
+         "federationId": "fedtrace-ra",
+         "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+         "revokedAt": null,
+         "revokedReason": null,
+         "revokedTx": null,
+         "round": 1,
+         "status": "certified",
+         "timestamp": "2026-01-01T00:00:08.000Z",
+         "txId": "tx0008"
+        }
+       },
+       {
+        "isDelete": false,
+        "timestamp": "2026-01-01T00:00:36.000Z",
+        "txId": "tx0036",
+        "value": {
+         "docType": "model",
+         "federationId": "fedtrace-ra",
+         "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+         "revokedAt": "2026-01-01T00:00:36.000Z",
+         "revokedReason": "poisoning detected after audit",
+         "revokedTx": "tx0036",
+         "round": 1,
+         "status": "revoked",
+         "timestamp": "2026-01-01T00:00:08.000Z",
+         "txId": "tx0008"
+        }
+       }
+      ]
+     },
+     "fn": "GetHistory",
+     "note": "deux versions : certified puis revoked",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "ROUND:fedtrace-ra:000000"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": [
+       {
+        "isDelete": false,
+        "timestamp": "2026-01-01T00:00:05.000Z",
+        "txId": "tx0005",
+        "value": {
+         "accepted": [
+          "clinic_1",
+          "clinic_2"
+         ],
+         "contributions": [
+          {
+           "clinicId": "clinic_1",
+           "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+           "clinicId": "clinic_2",
+           "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+         ],
+         "docType": "round",
+         "federationId": "fedtrace-ra",
+         "metrics": {
+          "accuracy": 0.9,
+          "logLoss": 0.3
+         },
+         "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+         "parentModelHash": null,
+         "parentRound": null,
+         "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+         "rejected": [],
+         "round": 0,
+         "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+         "strategy": "init_zero",
+         "submitterMSP": "AggregatorMSP",
+         "timestamp": "2026-01-01T00:00:05.000Z",
+         "txId": "tx0005"
+        }
+       }
+      ]
+     },
+     "fn": "GetHistory",
+     "note": "",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "WHATEVER:x"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "code": "E_BAD_ARGUMENT",
+      "ok": false
+     },
+     "fn": "GetHistory",
+     "note": "préfixe non autorisé",
+     "want": "E_BAD_ARGUMENT"
+    },
+    {
+     "args": [
+      "fedtrace-ra"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "contributions": 4,
+       "decisions": 1,
+       "federationId": "fedtrace-ra",
+       "latestRound": 1,
+       "models": 2,
+       "revokedModels": 1,
+       "rounds": 2
+      }
+     },
+     "fn": "GetSummary",
+     "note": "",
+     "want": "ok"
+    }
+   ]
+  },
+  {
+   "description": "Arbre de provenance du round 0 au round 2",
+   "finalState": {
+    "CLINICKEY:clinic_1": {
+     "clinicId": "clinic_1",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:01.000Z",
+     "txId": "tx0001"
+    },
+    "CLINICKEY:clinic_2": {
+     "clinicId": "clinic_2",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:02.000Z",
+     "txId": "tx0002"
+    },
+    "CLINICKEY:clinic_3": {
+     "clinicId": "clinic_3",
+     "docType": "clinicKey",
+     "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:03.000Z",
+     "txId": "tx0003"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_1": {
+     "baseModelHash": "",
+     "clinicId": "clinic_1",
+     "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 0,
+     "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:04.000Z",
+     "txId": "tx0004"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_2": {
+     "baseModelHash": "",
+     "clinicId": "clinic_2",
+     "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 0,
+     "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:05.000Z",
+     "txId": "tx0005"
+    },
+    "CONTRIB:fedtrace-ra:000000:clinic_3": {
+     "baseModelHash": "",
+     "clinicId": "clinic_3",
+     "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 90,
+     "privacy": "none",
+     "round": 0,
+     "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:06.000Z",
+     "txId": "tx0006"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_1": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_1",
+     "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:08.000Z",
+     "txId": "tx0008"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_2": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_2",
+     "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 1,
+     "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:09.000Z",
+     "txId": "tx0009"
+    },
+    "CONTRIB:fedtrace-ra:000001:clinic_3": {
+     "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "clinicId": "clinic_3",
+     "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 90,
+     "privacy": "none",
+     "round": 1,
+     "signature": "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:10.000Z",
+     "txId": "tx0010"
+    },
+    "CONTRIB:fedtrace-ra:000002:clinic_1": {
+     "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "clinicId": "clinic_1",
+     "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 100,
+     "privacy": "none",
+     "round": 2,
+     "signature": "c2f7d304c53e3056e76a23dfd21b083967cbca9933bc573efcf867937df8cde134632a7f6606e60a2031709e192028fccef1719cabe8720e4eb2d2b319483c0e",
+     "submitterMSP": "Clinic1MSP",
+     "timestamp": "2026-01-01T00:00:12.000Z",
+     "txId": "tx0012"
+    },
+    "CONTRIB:fedtrace-ra:000002:clinic_2": {
+     "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "clinicId": "clinic_2",
+     "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 120,
+     "privacy": "none",
+     "round": 2,
+     "signature": "608c87f37676fc76ec001e05bc6ac95199ae409c787cb3f0eeb795e169f14706bee942f3f0694baac3ba41be7aa0b97d640109e48a08bf6e1db45ef8ef95f602",
+     "submitterMSP": "Clinic2MSP",
+     "timestamp": "2026-01-01T00:00:13.000Z",
+     "txId": "tx0013"
+    },
+    "CONTRIB:fedtrace-ra:000002:clinic_3": {
+     "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "clinicId": "clinic_3",
+     "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999",
+     "docType": "contribution",
+     "federationId": "fedtrace-ra",
+     "nSamples": 90,
+     "privacy": "none",
+     "round": 2,
+     "signature": "3206386ae67300c1bdd18b15d571d2d5b3bde19e36e7181dbf153c3706ce7490c6815a4c080eac6be9b7098f42ce269dae5802ae5901fb12d0dede3deb2ce10e",
+     "submitterMSP": "Clinic3MSP",
+     "timestamp": "2026-01-01T00:00:14.000Z",
+     "txId": "tx0014"
+    },
+    "MODEL:fedtrace-ra:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 0,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:07.000Z",
+     "txId": "tx0007"
+    },
+    "MODEL:fedtrace-ra:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 1,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:11.000Z",
+     "txId": "tx0011"
+    },
+    "MODEL:fedtrace-ra:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+     "docType": "model",
+     "federationId": "fedtrace-ra",
+     "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "revokedAt": null,
+     "revokedReason": null,
+     "revokedTx": null,
+     "round": 2,
+     "status": "certified",
+     "timestamp": "2026-01-01T00:00:15.000Z",
+     "txId": "tx0015"
+    },
+    "ROUND:fedtrace-ra:000000": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2",
+      "clinic_3"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "nSamples": 100
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+       "nSamples": 120
+      },
+      {
+       "clinicId": "clinic_3",
+       "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+       "nSamples": 90
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentModelHash": null,
+     "parentRound": null,
+     "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "rejected": [],
+     "round": 0,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "init_zero",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:07.000Z",
+     "txId": "tx0007"
+    },
+    "ROUND:fedtrace-ra:000001": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2",
+      "clinic_3"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "clinicId": "clinic_3",
+       "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666"
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parentRound": 0,
+     "recordHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "rejected": [],
+     "round": 1,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "robust",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:11.000Z",
+     "txId": "tx0011"
+    },
+    "ROUND:fedtrace-ra:000002": {
+     "accepted": [
+      "clinic_1",
+      "clinic_2"
+     ],
+     "contributions": [
+      {
+       "clinicId": "clinic_1",
+       "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "clinicId": "clinic_2",
+       "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "clinicId": "clinic_3",
+       "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999"
+      }
+     ],
+     "docType": "round",
+     "federationId": "fedtrace-ra",
+     "metrics": {
+      "accuracy": 0.9,
+      "logLoss": 0.3
+     },
+     "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "parentRound": 1,
+     "recordHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "rejected": [
+      {
+       "clinicId": "clinic_3",
+       "reason": "distance 9.1 > 3.0 x mediane 0.3"
+      }
+     ],
+     "round": 2,
+     "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+     "strategy": "robust",
+     "submitterMSP": "AggregatorMSP",
+     "timestamp": "2026-01-01T00:00:15.000Z",
+     "txId": "tx0015"
+    }
+   },
+   "name": "provenance",
+   "steps": [
+    {
+     "args": [
+      "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_1",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:01.000Z",
+       "txId": "tx0001"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_2",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:02.000Z",
+       "txId": "tx0002"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "clinicId": "clinic_3",
+       "docType": "clinicKey",
+       "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:03.000Z",
+       "txId": "tx0003"
+      }
+     },
+     "fn": "RegisterClinicKey",
+     "note": "enregistrement de clé",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "100",
+      "none",
+      "",
+      "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_1",
+       "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 0,
+       "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:04.000Z",
+       "txId": "tx0004"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "2222222222222222222222222222222222222222222222222222222222222222",
+      "120",
+      "none",
+      "",
+      "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_2",
+       "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 0,
+       "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:05.000Z",
+       "txId": "tx0005"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "0",
+      "3333333333333333333333333333333333333333333333333333333333333333",
+      "90",
+      "none",
+      "",
+      "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "",
+       "clinicId": "clinic_3",
+       "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 90,
+       "privacy": "none",
+       "round": 0,
+       "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:06.000Z",
+       "txId": "tx0006"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_3, round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 0, \"recordHash\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"modelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"parentRound\": null, \"parentModelHash\": null, \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"init_zero\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"nSamples\": 100}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"nSamples\": 120}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"3333333333333333333333333333333333333333333333333333333333333333\", \"nSamples\": 90}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+         "nSamples": 100
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+         "nSamples": 120
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+         "nSamples": 90
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentModelHash": null,
+       "parentRound": null,
+       "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+       "rejected": [],
+       "round": 0,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "init_zero",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:07.000Z",
+       "txId": "tx0007"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "4444444444444444444444444444444444444444444444444444444444444444",
+      "100",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_1",
+       "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:08.000Z",
+       "txId": "tx0008"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "5555555555555555555555555555555555555555555555555555555555555555",
+      "120",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_2",
+       "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 1,
+       "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:09.000Z",
+       "txId": "tx0009"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "1",
+      "6666666666666666666666666666666666666666666666666666666666666666",
+      "90",
+      "none",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "clinicId": "clinic_3",
+       "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 90,
+       "privacy": "none",
+       "round": 1,
+       "signature": "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:10.000Z",
+       "txId": "tx0010"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_3, round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 1, \"recordHash\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\", \"modelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"parentRound\": 0, \"parentModelHash\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\", \"clinic_3\"], \"rejected\": [], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"4444444444444444444444444444444444444444444444444444444444444444\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"5555555555555555555555555555555555555555555555555555555555555555\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"6666666666666666666666666666666666666666666666666666666666666666\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2",
+        "clinic_3"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666"
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "parentRound": 0,
+       "recordHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+       "rejected": [],
+       "round": 1,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "robust",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:11.000Z",
+       "txId": "tx0011"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 1",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "2",
+      "7777777777777777777777777777777777777777777777777777777777777777",
+      "100",
+      "none",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "c2f7d304c53e3056e76a23dfd21b083967cbca9933bc573efcf867937df8cde134632a7f6606e60a2031709e192028fccef1719cabe8720e4eb2d2b319483c0e"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "clinicId": "clinic_1",
+       "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 100,
+       "privacy": "none",
+       "round": 2,
+       "signature": "c2f7d304c53e3056e76a23dfd21b083967cbca9933bc573efcf867937df8cde134632a7f6606e60a2031709e192028fccef1719cabe8720e4eb2d2b319483c0e",
+       "submitterMSP": "Clinic1MSP",
+       "timestamp": "2026-01-01T00:00:12.000Z",
+       "txId": "tx0012"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_1, round 2",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "2",
+      "8888888888888888888888888888888888888888888888888888888888888888",
+      "120",
+      "none",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "608c87f37676fc76ec001e05bc6ac95199ae409c787cb3f0eeb795e169f14706bee942f3f0694baac3ba41be7aa0b97d640109e48a08bf6e1db45ef8ef95f602"
+     ],
+     "caller": "Clinic2MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "clinicId": "clinic_2",
+       "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 120,
+       "privacy": "none",
+       "round": 2,
+       "signature": "608c87f37676fc76ec001e05bc6ac95199ae409c787cb3f0eeb795e169f14706bee942f3f0694baac3ba41be7aa0b97d640109e48a08bf6e1db45ef8ef95f602",
+       "submitterMSP": "Clinic2MSP",
+       "timestamp": "2026-01-01T00:00:13.000Z",
+       "txId": "tx0013"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_2, round 2",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "2",
+      "9999999999999999999999999999999999999999999999999999999999999999",
+      "90",
+      "none",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "3206386ae67300c1bdd18b15d571d2d5b3bde19e36e7181dbf153c3706ce7490c6815a4c080eac6be9b7098f42ce269dae5802ae5901fb12d0dede3deb2ce10e"
+     ],
+     "caller": "Clinic3MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "clinicId": "clinic_3",
+       "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999",
+       "docType": "contribution",
+       "federationId": "fedtrace-ra",
+       "nSamples": 90,
+       "privacy": "none",
+       "round": 2,
+       "signature": "3206386ae67300c1bdd18b15d571d2d5b3bde19e36e7181dbf153c3706ce7490c6815a4c080eac6be9b7098f42ce269dae5802ae5901fb12d0dede3deb2ce10e",
+       "submitterMSP": "Clinic3MSP",
+       "timestamp": "2026-01-01T00:00:14.000Z",
+       "txId": "tx0014"
+      }
+     },
+     "fn": "AnchorContribution",
+     "note": "contribution de clinic_3, round 2",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "{\"round\": 2, \"recordHash\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"modelHash\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\", \"parentRound\": 1, \"parentModelHash\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"scalerHash\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"strategy\": \"robust\", \"accepted\": [\"clinic_1\", \"clinic_2\"], \"rejected\": [{\"clinicId\": \"clinic_3\", \"reason\": \"distance 9.1 > 3.0 x mediane 0.3\"}], \"contributions\": [{\"clinicId\": \"clinic_1\", \"contributionHash\": \"7777777777777777777777777777777777777777777777777777777777777777\"}, {\"clinicId\": \"clinic_2\", \"contributionHash\": \"8888888888888888888888888888888888888888888888888888888888888888\"}, {\"clinicId\": \"clinic_3\", \"contributionHash\": \"9999999999999999999999999999999999999999999999999999999999999999\"}], \"metrics\": {\"accuracy\": 0.9, \"logLoss\": 0.3}}"
+     ],
+     "caller": "AggregatorMSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "accepted": [
+        "clinic_1",
+        "clinic_2"
+       ],
+       "contributions": [
+        {
+         "clinicId": "clinic_1",
+         "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777"
+        },
+        {
+         "clinicId": "clinic_2",
+         "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888"
+        },
+        {
+         "clinicId": "clinic_3",
+         "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+       ],
+       "docType": "round",
+       "federationId": "fedtrace-ra",
+       "metrics": {
+        "accuracy": 0.9,
+        "logLoss": 0.3
+       },
+       "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+       "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "parentRound": 1,
+       "recordHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+       "rejected": [
+        {
+         "clinicId": "clinic_3",
+         "reason": "distance 9.1 > 3.0 x mediane 0.3"
+        }
+       ],
+       "round": 2,
+       "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+       "strategy": "robust",
+       "submitterMSP": "AggregatorMSP",
+       "timestamp": "2026-01-01T00:00:15.000Z",
+       "txId": "tx0015"
+      }
+     },
+     "fn": "AnchorRound",
+     "note": "round 2",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "chain": [
+        {
+         "contributions": [
+          {
+           "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+           "clinicId": "clinic_1",
+           "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 100,
+           "privacy": "none",
+           "round": 2,
+           "signature": "c2f7d304c53e3056e76a23dfd21b083967cbca9933bc573efcf867937df8cde134632a7f6606e60a2031709e192028fccef1719cabe8720e4eb2d2b319483c0e",
+           "submitterMSP": "Clinic1MSP",
+           "timestamp": "2026-01-01T00:00:12.000Z",
+           "txId": "tx0012"
+          },
+          {
+           "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+           "clinicId": "clinic_2",
+           "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 120,
+           "privacy": "none",
+           "round": 2,
+           "signature": "608c87f37676fc76ec001e05bc6ac95199ae409c787cb3f0eeb795e169f14706bee942f3f0694baac3ba41be7aa0b97d640109e48a08bf6e1db45ef8ef95f602",
+           "submitterMSP": "Clinic2MSP",
+           "timestamp": "2026-01-01T00:00:13.000Z",
+           "txId": "tx0013"
+          },
+          {
+           "baseModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+           "clinicId": "clinic_3",
+           "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 90,
+           "privacy": "none",
+           "round": 2,
+           "signature": "3206386ae67300c1bdd18b15d571d2d5b3bde19e36e7181dbf153c3706ce7490c6815a4c080eac6be9b7098f42ce269dae5802ae5901fb12d0dede3deb2ce10e",
+           "submitterMSP": "Clinic3MSP",
+           "timestamp": "2026-01-01T00:00:14.000Z",
+           "txId": "tx0014"
+          }
+         ],
+         "round": {
+          "accepted": [
+           "clinic_1",
+           "clinic_2"
+          ],
+          "contributions": [
+           {
+            "clinicId": "clinic_1",
+            "contributionHash": "7777777777777777777777777777777777777777777777777777777777777777"
+           },
+           {
+            "clinicId": "clinic_2",
+            "contributionHash": "8888888888888888888888888888888888888888888888888888888888888888"
+           },
+           {
+            "clinicId": "clinic_3",
+            "contributionHash": "9999999999999999999999999999999999999999999999999999999999999999"
+           }
+          ],
+          "docType": "round",
+          "federationId": "fedtrace-ra",
+          "metrics": {
+           "accuracy": 0.9,
+           "logLoss": 0.3
+          },
+          "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "parentModelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parentRound": 1,
+          "recordHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "rejected": [
+           {
+            "clinicId": "clinic_3",
+            "reason": "distance 9.1 > 3.0 x mediane 0.3"
+           }
+          ],
+          "round": 2,
+          "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+          "strategy": "robust",
+          "submitterMSP": "AggregatorMSP",
+          "timestamp": "2026-01-01T00:00:15.000Z",
+          "txId": "tx0015"
+         }
+        },
+        {
+         "contributions": [
+          {
+           "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+           "clinicId": "clinic_1",
+           "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 100,
+           "privacy": "none",
+           "round": 1,
+           "signature": "fca4cb27bb2e9f074fd345edca603d7678250b85f8e79bca1cea915114746edc9530a0efccc56b9ea0485995f80fc3c5ddd8cfec8f15e04706ccd3032b6e4906",
+           "submitterMSP": "Clinic1MSP",
+           "timestamp": "2026-01-01T00:00:08.000Z",
+           "txId": "tx0008"
+          },
+          {
+           "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+           "clinicId": "clinic_2",
+           "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 120,
+           "privacy": "none",
+           "round": 1,
+           "signature": "fa8c6e78604e4006930220f24b635311aa559f33485863804e784057f62953c1b509eff7c154a6ff2f08e708ffd456d55d79b4dafac5540f84ee46711fcb750e",
+           "submitterMSP": "Clinic2MSP",
+           "timestamp": "2026-01-01T00:00:09.000Z",
+           "txId": "tx0009"
+          },
+          {
+           "baseModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+           "clinicId": "clinic_3",
+           "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 90,
+           "privacy": "none",
+           "round": 1,
+           "signature": "80217c399ada0b3ba9ba6028191226594de44ab6af3f22cbe09ab12bedf287f43471e063015a125c2df7ea7d45a7cf42144977db1a5f82734b238dbec257ab0c",
+           "submitterMSP": "Clinic3MSP",
+           "timestamp": "2026-01-01T00:00:10.000Z",
+           "txId": "tx0010"
+          }
+         ],
+         "round": {
+          "accepted": [
+           "clinic_1",
+           "clinic_2",
+           "clinic_3"
+          ],
+          "contributions": [
+           {
+            "clinicId": "clinic_1",
+            "contributionHash": "4444444444444444444444444444444444444444444444444444444444444444"
+           },
+           {
+            "clinicId": "clinic_2",
+            "contributionHash": "5555555555555555555555555555555555555555555555555555555555555555"
+           },
+           {
+            "clinicId": "clinic_3",
+            "contributionHash": "6666666666666666666666666666666666666666666666666666666666666666"
+           }
+          ],
+          "docType": "round",
+          "federationId": "fedtrace-ra",
+          "metrics": {
+           "accuracy": 0.9,
+           "logLoss": 0.3
+          },
+          "modelHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parentModelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parentRound": 0,
+          "recordHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "rejected": [],
+          "round": 1,
+          "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+          "strategy": "robust",
+          "submitterMSP": "AggregatorMSP",
+          "timestamp": "2026-01-01T00:00:11.000Z",
+          "txId": "tx0011"
+         }
+        },
+        {
+         "contributions": [
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_1",
+           "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 100,
+           "privacy": "none",
+           "round": 0,
+           "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+           "submitterMSP": "Clinic1MSP",
+           "timestamp": "2026-01-01T00:00:04.000Z",
+           "txId": "tx0004"
+          },
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_2",
+           "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 120,
+           "privacy": "none",
+           "round": 0,
+           "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+           "submitterMSP": "Clinic2MSP",
+           "timestamp": "2026-01-01T00:00:05.000Z",
+           "txId": "tx0005"
+          },
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_3",
+           "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 90,
+           "privacy": "none",
+           "round": 0,
+           "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+           "submitterMSP": "Clinic3MSP",
+           "timestamp": "2026-01-01T00:00:06.000Z",
+           "txId": "tx0006"
+          }
+         ],
+         "round": {
+          "accepted": [
+           "clinic_1",
+           "clinic_2",
+           "clinic_3"
+          ],
+          "contributions": [
+           {
+            "clinicId": "clinic_1",
+            "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+            "nSamples": 100
+           },
+           {
+            "clinicId": "clinic_2",
+            "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+            "nSamples": 120
+           },
+           {
+            "clinicId": "clinic_3",
+            "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+            "nSamples": 90
+           }
+          ],
+          "docType": "round",
+          "federationId": "fedtrace-ra",
+          "metrics": {
+           "accuracy": 0.9,
+           "logLoss": 0.3
+          },
+          "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parentModelHash": null,
+          "parentRound": null,
+          "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "rejected": [],
+          "round": 0,
+          "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+          "strategy": "init_zero",
+          "submitterMSP": "AggregatorMSP",
+          "timestamp": "2026-01-01T00:00:07.000Z",
+          "txId": "tx0007"
+         }
+        }
+       ],
+       "clinicKeys": {
+        "clinic_1": {
+         "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+         "txId": "tx0001"
+        },
+        "clinic_2": {
+         "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+         "txId": "tx0002"
+        },
+        "clinic_3": {
+         "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+         "txId": "tx0003"
+        }
+       },
+       "complete": true,
+       "federationId": "fedtrace-ra",
+       "model": {
+        "docType": "model",
+        "federationId": "fedtrace-ra",
+        "modelHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "revokedAt": null,
+        "revokedReason": null,
+        "revokedTx": null,
+        "round": 2,
+        "status": "certified",
+        "timestamp": "2026-01-01T00:00:15.000Z",
+        "txId": "tx0015"
+       },
+       "problems": []
+      }
+     },
+     "fn": "GetModelProvenance",
+     "note": "arbre complet jusqu'au round 0",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "chain": [
+        {
+         "contributions": [
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_1",
+           "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 100,
+           "privacy": "none",
+           "round": 0,
+           "signature": "d5ea8347c2b0c57a07a3eb7a821bf3b9d6ced011a13b4d4d35a9951f873ec0b948d92e7722b34c3092205162eb1542670947fffab8ecb81797401b05f1ac2d0a",
+           "submitterMSP": "Clinic1MSP",
+           "timestamp": "2026-01-01T00:00:04.000Z",
+           "txId": "tx0004"
+          },
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_2",
+           "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 120,
+           "privacy": "none",
+           "round": 0,
+           "signature": "ea8180e35e3662b3cd9c99312c282317a7294a61f0350bea91621a11047fc78a676b2bcd0ba9882f03d58dbd5561aa13e2e01577b08b84c5349b9c1157854005",
+           "submitterMSP": "Clinic2MSP",
+           "timestamp": "2026-01-01T00:00:05.000Z",
+           "txId": "tx0005"
+          },
+          {
+           "baseModelHash": "",
+           "clinicId": "clinic_3",
+           "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+           "docType": "contribution",
+           "federationId": "fedtrace-ra",
+           "nSamples": 90,
+           "privacy": "none",
+           "round": 0,
+           "signature": "febf827445e0d3fc87c22956a9073add4bb2183b156fb9c13afe897e557c1cc635b99ff5839e01c4ff5d79be7c47c3abdbd372d11c5171512ddfee5c049bbf08",
+           "submitterMSP": "Clinic3MSP",
+           "timestamp": "2026-01-01T00:00:06.000Z",
+           "txId": "tx0006"
+          }
+         ],
+         "round": {
+          "accepted": [
+           "clinic_1",
+           "clinic_2",
+           "clinic_3"
+          ],
+          "contributions": [
+           {
+            "clinicId": "clinic_1",
+            "contributionHash": "1111111111111111111111111111111111111111111111111111111111111111",
+            "nSamples": 100
+           },
+           {
+            "clinicId": "clinic_2",
+            "contributionHash": "2222222222222222222222222222222222222222222222222222222222222222",
+            "nSamples": 120
+           },
+           {
+            "clinicId": "clinic_3",
+            "contributionHash": "3333333333333333333333333333333333333333333333333333333333333333",
+            "nSamples": 90
+           }
+          ],
+          "docType": "round",
+          "federationId": "fedtrace-ra",
+          "metrics": {
+           "accuracy": 0.9,
+           "logLoss": 0.3
+          },
+          "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parentModelHash": null,
+          "parentRound": null,
+          "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "rejected": [],
+          "round": 0,
+          "scalerHash": "5555555555555555555555555555555555555555555555555555555555555555",
+          "strategy": "init_zero",
+          "submitterMSP": "AggregatorMSP",
+          "timestamp": "2026-01-01T00:00:07.000Z",
+          "txId": "tx0007"
+         }
+        }
+       ],
+       "clinicKeys": {
+        "clinic_1": {
+         "publicKey": "302a300506032b65700321008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+         "txId": "tx0001"
+        },
+        "clinic_2": {
+         "publicKey": "302a300506032b65700321008139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+         "txId": "tx0002"
+        },
+        "clinic_3": {
+         "publicKey": "302a300506032b6570032100ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+         "txId": "tx0003"
+        }
+       },
+       "complete": true,
+       "federationId": "fedtrace-ra",
+       "model": {
+        "docType": "model",
+        "federationId": "fedtrace-ra",
+        "modelHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revokedAt": null,
+        "revokedReason": null,
+        "revokedTx": null,
+        "round": 0,
+        "status": "certified",
+        "timestamp": "2026-01-01T00:00:07.000Z",
+        "txId": "tx0007"
+       },
+       "problems": []
+      }
+     },
+     "fn": "GetModelProvenance",
+     "note": "le round 0 est la racine",
+     "want": "ok"
+    },
+    {
+     "args": [
+      "fedtrace-ra",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "code": "E_MODEL_UNKNOWN",
+      "ok": false
+     },
+     "fn": "GetModelProvenance",
+     "note": "",
+     "want": "E_MODEL_UNKNOWN"
+    },
+    {
+     "args": [
+      "fedtrace-ra"
+     ],
+     "caller": "Clinic1MSP",
+     "expect": {
+      "ok": true,
+      "result": {
+       "contributions": 9,
+       "decisions": 0,
+       "federationId": "fedtrace-ra",
+       "latestRound": 2,
+       "models": 3,
+       "revokedModels": 0,
+       "rounds": 3
+      }
+     },
+     "fn": "GetSummary",
+     "note": "",
+     "want": "ok"
+    }
+   ]
+  }
+ ],
+ "version": 2
+}

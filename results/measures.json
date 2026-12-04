@@ -1,0 +1,692 @@
+{
+  "generatedAt": "2026-11-29 23:46",
+  "machine": "Linux x86_64, Python 3.13.18, 2 CPU, numpy 2.5.3",
+  "ledger": "local ; Fabric 2.5 (4 organisations, Raft)",
+  "params": {
+    "rounds": 6,
+    "repeats": 5,
+    "trials": 20,
+    "depth": 12,
+    "quick": false
+  },
+  "overhead": [
+    {
+      "config": "A",
+      "label": "A : fédération seule (aucun registre)",
+      "roundMs": 22.17,
+      "anchoringMs": 0.0,
+      "txsPerRound": 0,
+      "wireBytesPerRound": 0,
+      "overheadPct": null
+    },
+    {
+      "config": "B",
+      "label": "B : modèles et rounds ancrés (porte = fichiers locaux)",
+      "roundMs": 30.85,
+      "anchoringMs": 2.43,
+      "txsPerRound": 1,
+      "wireBytesPerRound": 572.5,
+      "overheadPct": 39.2
+    },
+    {
+      "config": "C",
+      "label": "C : contributions signées + rounds + décisions (porte = registre)",
+      "roundMs": 54.53,
+      "anchoringMs": 11.14,
+      "txsPerRound": 4,
+      "wireBytesPerRound": 1825.5,
+      "overheadPct": 146.0
+    }
+  ],
+  "overheadNote": "Registre local à un seul nœud (fichier chaîné, fsync à chaque bloc) : 0.95 ms par transaction (médiane), 4 transactions et 1826 octets par round. Sur Fabric, chaque transaction attend la validation par la majorité des organisations (≈ 2 s) : voir la section Fabric ; la file d'attente permet de ne pas faire attendre l'apprentissage.",
+  "txLatency": {
+    "n": 155,
+    "medianMs": 0.95,
+    "p95Ms": 1.32,
+    "maxMs": 10.22
+  },
+  "bytesVsModelSize": [
+    {
+      "nParams": 21,
+      "modelBytes": 84,
+      "anchoredBytesPerRound": 1825.5,
+      "roundPayloadBytes": 925,
+      "fingerprintMs": 0.07
+    },
+    {
+      "nParams": 1000,
+      "modelBytes": 4000,
+      "anchoredBytesPerRound": 1825.5,
+      "roundPayloadBytes": 925,
+      "fingerprintMs": 0.05
+    },
+    {
+      "nParams": 100000,
+      "modelBytes": 400000,
+      "anchoredBytesPerRound": 1825.5,
+      "roundPayloadBytes": 925,
+      "fingerprintMs": 0.49
+    },
+    {
+      "nParams": 1000000,
+      "modelBytes": 4000000,
+      "anchoredBytesPerRound": 1825.5,
+      "roundPayloadBytes": 925,
+      "fingerprintMs": 7.52
+    },
+    {
+      "nParams": 10000000,
+      "modelBytes": 40000000,
+      "anchoredBytesPerRound": 1825.5,
+      "roundPayloadBytes": 925,
+      "fingerprintMs": 67.21
+    }
+  ],
+  "anchoredBytesConstant": true,
+  "provenanceVsDepth": [
+    {
+      "depth": 2,
+      "ms": 4.08,
+      "msWarm": 2.08,
+      "checks": 20,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 3,
+      "ms": 4.94,
+      "msWarm": 2.75,
+      "checks": 28,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 4,
+      "ms": 5.64,
+      "msWarm": 3.52,
+      "checks": 36,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 5,
+      "ms": 6.41,
+      "msWarm": 4.59,
+      "checks": 44,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 7,
+      "ms": 8.18,
+      "msWarm": 6.14,
+      "checks": 60,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 9,
+      "ms": 10.17,
+      "msWarm": 7.96,
+      "checks": 76,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 11,
+      "ms": 12.39,
+      "msWarm": 9.79,
+      "checks": 92,
+      "verdict": "VERIFIED"
+    },
+    {
+      "depth": 13,
+      "ms": 13.52,
+      "msWarm": 11.24,
+      "checks": 108,
+      "verdict": "VERIFIED"
+    }
+  ],
+  "falsification": {
+    "cases": [
+      {
+        "id": "explanation",
+        "label": "Explication modifiée après sa remise (fichier hors chaîne)",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "explanation_intact"
+        ],
+        "missed": []
+      },
+      {
+        "id": "decision",
+        "label": "Fichier de décision modifié (probabilité, classe, clinique, modèle, pseudonyme)",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "decision_file"
+        ],
+        "missed": []
+      },
+      {
+        "id": "model_file",
+        "label": "Poids d'un modèle modifiés d'un seul chiffre (+1e-9)",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "model_file"
+        ],
+        "missed": []
+      },
+      {
+        "id": "round_record",
+        "label": "Compte rendu d'un round modifié (métriques, retenues, écartées)",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "round_record"
+        ],
+        "missed": []
+      },
+      {
+        "id": "contribution_file",
+        "label": "Mise à jour d'une clinique modifiée après son ancrage",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "contribution_file"
+        ],
+        "missed": []
+      },
+      {
+        "id": "stats_file",
+        "label": "Agrégats statistiques du round 0 modifiés",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "contribution_file"
+        ],
+        "missed": []
+      },
+      {
+        "id": "scaler_file",
+        "label": "Normalisation fédérée (scaler) modifiée",
+        "layer": "hors chaîne",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "scaler_file"
+        ],
+        "missed": []
+      },
+      {
+        "id": "ledger_content",
+        "label": "Bloc du registre modifié (empreinte non recalculée)",
+        "layer": "registre",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "chain"
+        ],
+        "missed": []
+      },
+      {
+        "id": "ledger_rehash",
+        "label": "Bloc réécrit, empreintes de la chaîne recalculées (identifiants conservés)",
+        "layer": "registre",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "chain"
+        ],
+        "missed": []
+      },
+      {
+        "id": "ledger_full_rewrite",
+        "label": "Réécriture COMPLÈTE : contenu, empreintes et identifiants recalculés",
+        "layer": "registre",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "receipts",
+          "signature"
+        ],
+        "missed": []
+      },
+      {
+        "id": "ledger_truncate",
+        "label": "Derniers blocs supprimés (chaîne tronquée sans casser le chaînage)",
+        "layer": "registre",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "receipts"
+        ],
+        "missed": []
+      },
+      {
+        "id": "ledger_delete_block",
+        "label": "Bloc supprimé au milieu de la chaîne",
+        "layer": "registre",
+        "trials": 20,
+        "detected": 20,
+        "expected": [
+          "chain"
+        ],
+        "missed": []
+      },
+      {
+        "id": "write_wrong_key",
+        "label": "Contribution signée avec la clé d'une AUTRE clinique",
+        "layer": "écriture",
+        "trials": 6,
+        "detected": 6,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_unsigned",
+        "label": "Contribution sans signature",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_forged_hash",
+        "label": "Empreinte changée après la signature",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_closed_round",
+        "label": "Contribution à un round déjà agrégé (trop tard)",
+        "layer": "écriture",
+        "trials": 6,
+        "detected": 6,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_overwrite",
+        "label": "Écrasement d'une contribution déjà ancrée par une autre valeur",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_clinic_anchors_round",
+        "label": "Une clinique tente d'ancrer un round (réservé à l'agrégateur)",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_clinic_revokes",
+        "label": "Une clinique tente de révoquer un modèle (réservé à l'agrégateur)",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_auditor_writes",
+        "label": "L'auditeur (lecture seule) tente d'écrire",
+        "layer": "écriture",
+        "trials": 2,
+        "detected": 2,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_unknown_identity",
+        "label": "Identité inconnue du consortium",
+        "layer": "écriture",
+        "trials": 1,
+        "detected": 1,
+        "expected": [],
+        "missed": []
+      },
+      {
+        "id": "write_unchanged",
+        "label": "Aucune tentative refusée n'a laissé de trace (hauteur du registre inchangée)",
+        "layer": "écriture",
+        "trials": 1,
+        "detected": 1,
+        "expected": [],
+        "missed": [],
+        "idempotentReplay": true
+      },
+      {
+        "id": "write_idempotent",
+        "label": "Rejeu à l'identique d'une écriture valide : accepté sans nouveau bloc",
+        "layer": "écriture",
+        "trials": 3,
+        "detected": 3,
+        "expected": [],
+        "missed": []
+      }
+    ],
+    "trials": 274,
+    "detected": 274,
+    "rate": 1.0,
+    "byLayer": {
+      "hors chaîne": {
+        "trials": 140,
+        "detected": 140
+      },
+      "registre": {
+        "trials": 100,
+        "detected": 100
+      },
+      "écriture": {
+        "trials": 34,
+        "detected": 34
+      }
+    },
+    "controls": 31,
+    "falseAlarms": 0
+  },
+  "gate": {
+    "certifiedTrials": 105,
+    "falseRefusals": 0,
+    "uncertifiedTrials": 330,
+    "falseAccepts": 0,
+    "uncertifiedKinds": {
+      "modèles aléatoires": 100,
+      "certifié + 1e-9 sur un poids": 7,
+      "certifiés par une AUTRE fédération": 3
+    },
+    "revokedTrials": 3,
+    "revokedRefused": 3,
+    "otherModelsStillCertified": true,
+    "outageTrials": 18,
+    "outageRefusals": 18,
+    "recoveredAfterOutage": true,
+    "endToEnd": {
+      "certifiedAllowed": 6,
+      "certifiedTrials": 6,
+      "rogueRefused": 6,
+      "rogueTrials": 6
+    }
+  },
+  "ledgerGrowth": [
+    {
+      "round": 0,
+      "blocks": 7,
+      "bytes": 8858
+    },
+    {
+      "round": 1,
+      "blocks": 11,
+      "bytes": 15860
+    },
+    {
+      "round": 2,
+      "blocks": 15,
+      "bytes": 22867
+    },
+    {
+      "round": 3,
+      "blocks": 19,
+      "bytes": 29872
+    },
+    {
+      "round": 4,
+      "blocks": 23,
+      "bytes": 36879
+    },
+    {
+      "round": 5,
+      "blocks": 27,
+      "bytes": 43884
+    },
+    {
+      "round": 6,
+      "blocks": 31,
+      "bytes": 50891
+    }
+  ],
+  "ledgerGrowthPerRound": 7006.2,
+  "ledgerBlocksPerRound": 4.0,
+  "utility": {
+    "rows": [
+      {
+        "group": "iid",
+        "label": "Fédéré (robust, 6 rounds)",
+        "kind": "federated",
+        "accuracy": 0.919298,
+        "f1Macro": 0.791935,
+        "logLoss": 0.222783,
+        "note": "aucune donnée ne quitte les cliniques"
+      },
+      {
+        "group": "iid",
+        "label": "Local seul : clinic_1 (886 patients)",
+        "kind": "local",
+        "accuracy": 0.915789,
+        "f1Macro": 0.781053,
+        "logLoss": 0.218445,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "iid",
+        "label": "Local seul : clinic_2 (886 patients)",
+        "kind": "local",
+        "accuracy": 0.919298,
+        "f1Macro": 0.791935,
+        "logLoss": 0.227007,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "iid",
+        "label": "Local seul : clinic_3 (886 patients)",
+        "kind": "local",
+        "accuracy": 0.922807,
+        "f1Macro": 0.802665,
+        "logLoss": 0.225035,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "iid",
+        "label": "Centralisé, même budget (non confidentiel)",
+        "kind": "centralized",
+        "accuracy": 0.919298,
+        "f1Macro": 0.791935,
+        "logLoss": 0.222744,
+        "note": "30 époques sur toutes les données réunies"
+      },
+      {
+        "group": "iid",
+        "label": "Centralisé, convergé (non confidentiel)",
+        "kind": "centralized",
+        "accuracy": 0.929825,
+        "f1Macro": 0.823423,
+        "logLoss": 0.152626,
+        "note": "2000 époques : référence haute"
+      },
+      {
+        "group": "attack",
+        "label": "Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : fedavg",
+        "kind": "attack-fedavg",
+        "accuracy": 0.0,
+        "f1Macro": 0.0,
+        "logLoss": 25.252923,
+        "note": "aucune protection : la moyenne suit la valeur extrême"
+      },
+      {
+        "group": "attack",
+        "label": "Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : robust",
+        "kind": "attack-robust",
+        "accuracy": 0.919298,
+        "f1Macro": 0.790546,
+        "logLoss": 0.222088,
+        "note": "clinique écartée, rejet ancré"
+      },
+      {
+        "group": "noniid",
+        "label": "Fédéré (robust, 6 rounds)",
+        "kind": "federated",
+        "accuracy": 0.914035,
+        "f1Macro": 0.77868,
+        "logLoss": 0.227946,
+        "note": "aucune donnée ne quitte les cliniques"
+      },
+      {
+        "group": "noniid",
+        "label": "Local seul : clinic_1 (511 patients)",
+        "kind": "local",
+        "accuracy": 0.873684,
+        "f1Macro": 0.594469,
+        "logLoss": 0.368817,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "noniid",
+        "label": "Local seul : clinic_2 (1636 patients)",
+        "kind": "local",
+        "accuracy": 0.885965,
+        "f1Macro": 0.68051,
+        "logLoss": 0.257519,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "noniid",
+        "label": "Local seul : clinic_3 (511 patients)",
+        "kind": "local",
+        "accuracy": 0.87193,
+        "f1Macro": 0.582792,
+        "logLoss": 0.368831,
+        "note": "30 époques sur ses seules données"
+      },
+      {
+        "group": "noniid",
+        "label": "Centralisé, même budget (non confidentiel)",
+        "kind": "centralized",
+        "accuracy": 0.919298,
+        "f1Macro": 0.791935,
+        "logLoss": 0.222744,
+        "note": "30 époques sur toutes les données réunies"
+      },
+      {
+        "group": "noniid",
+        "label": "Centralisé, convergé (non confidentiel)",
+        "kind": "centralized",
+        "accuracy": 0.929825,
+        "f1Macro": 0.823423,
+        "logLoss": 0.152626,
+        "note": "2000 époques : référence haute"
+      },
+      {
+        "group": "noniid",
+        "label": "Fédéré (fedavg, 6 rounds)",
+        "kind": "federated",
+        "accuracy": 0.914035,
+        "f1Macro": 0.77868,
+        "logLoss": 0.227946,
+        "note": "sans filtrage robuste"
+      }
+    ],
+    "testSize": 570,
+    "rounds": 6,
+    "rejected": {
+      "fedavg": {},
+      "robust": {
+        "3": [
+          "clinic_3"
+        ],
+        "4": [
+          "clinic_3"
+        ],
+        "5": [
+          "clinic_3"
+        ],
+        "6": [
+          "clinic_3"
+        ]
+      }
+    },
+    "attackTrajectory": {
+      "attackFrom": 3,
+      "metric": "précision sur le jeu de validation de l'agrégateur",
+      "fedavg": [
+        0.1316,
+        0.9158,
+        0.9263,
+        0.8684,
+        0.0281,
+        0.0035,
+        0.0
+      ],
+      "robust": [
+        0.1316,
+        0.9158,
+        0.9263,
+        0.9281,
+        0.9263,
+        0.9281,
+        0.9263
+      ]
+    },
+    "nonIidClassCounts": {
+      "clinic_1": [
+        280,
+        196,
+        35
+      ],
+      "clinic_2": [
+        35,
+        1566,
+        35
+      ],
+      "clinic_3": [
+        35,
+        196,
+        280
+      ]
+    },
+    "nonIidRobustRejected": {}
+  },
+  "signatures": {
+    "n": 300,
+    "signMicroseconds": 37.3,
+    "verifyMicroseconds": 121.8
+  },
+  "fabric": {
+    "available": true,
+    "gateway": "http://127.0.0.1:8088",
+    "rounds": 4,
+    "blocking": {
+      "totalSeconds": 41.5,
+      "roundSeconds": 8.23,
+      "txPerRound": 4,
+      "txMedianMs": 2039.0,
+      "txP95Ms": 2070.0,
+      "transactions": 23
+    },
+    "deferred": {
+      "learningSeconds": 0.3,
+      "roundSeconds": 0.06,
+      "queuedAtEnd": 23,
+      "flushSeconds": 41.2,
+      "flushedPending": 0,
+      "flushedRejected": 0,
+      "ledgerSummary": {
+        "rounds": 5,
+        "contributions": 15
+      }
+    },
+    "note": "Mode bloquant : chaque transaction attend sa validation par la majorité (≈ 2 s : BatchTimeout de l'orderer). Mode différé : l'apprentissage ne dépend plus du registre ; les ancrages sont rejoués ensuite depuis la file, sans perte."
+  },
+  "seconds": 95.1
+}

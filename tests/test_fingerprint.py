@@ -1,48 +1,52 @@
-import subprocess, sys
+"""Les empreintes sont la brique dont dépend toute la vérification : elles doivent être déterministes."""
+import math
+
 import numpy as np
 import pytest
-from fingerprint.fingerprint import model_fingerprint, explanation_bytes, bytes_fingerprint
-from fingerprint.pseudonym import case_pseudonym
 
-P = {"w": np.arange(6, dtype=np.float32) / 7, "b": np.array([0.25], np.float32)}
+from common.fingerprint import bytes_fingerprint, canonical_json, fingerprint, sha256_hex, tensor_fingerprint
 
-def test_deterministic_100_times():
-    assert len({model_fingerprint(P) for _ in range(100)}) == 1
 
-def test_key_order_and_dtype_independent():
-    other = {"b": np.array([0.25], np.float64), "w": (np.arange(6) / 7).astype(np.float64)}
-    assert model_fingerprint(P) == model_fingerprint(other)
+def test_same_content_same_fingerprint_whatever_the_key_order():
+    assert fingerprint({"a": 1, "b": [1, 2]}) == fingerprint({"b": [1, 2], "a": 1})
 
-def test_other_process():
-    code = ("import numpy as np;from fingerprint.fingerprint import model_fingerprint as f;"
-            "print(f({'w':np.arange(6,dtype=np.float32)/7,'b':np.array([0.25],np.float32)}))")
-    out = subprocess.check_output([sys.executable, "-c", code], text=True).strip()
-    assert out == model_fingerprint(P)
 
-def test_one_bit_changes_fingerprint():
-    q = {k: v.copy() for k, v in P.items()}
-    q["w"].view(np.uint32)[0] ^= 1
-    assert model_fingerprint(q) != model_fingerprint(P)
+def test_canonical_form_is_compact_sorted_utf8():
+    assert canonical_json({"b": 1, "a": "é"}) == '{"a":"é","b":1}'.encode("utf-8")
 
-def test_negative_zero_normalised():
-    a = {"w": np.array([0.0, 1.0], np.float32)}
-    b = {"w": np.array([-0.0, 1.0], np.float32)}
-    assert model_fingerprint(a) == model_fingerprint(b)
 
-def test_nan_inf_rejected():
-    for bad in (np.nan, np.inf):
-        with pytest.raises(ValueError):
-            model_fingerprint({"w": np.array([bad], np.float32)})
+def test_known_vector():
+    # SHA-256 de la forme canonique d'un objet simple : verrouille le format (le chaincode JS doit donner la même)
+    assert fingerprint({"a": 1}) == sha256_hex(b'{"a":1}')
+    assert bytes_fingerprint(b"abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
-def test_shape_is_part_of_fingerprint():
-    assert model_fingerprint({"w": np.zeros((2, 3), np.float32)}) != model_fingerprint({"w": np.zeros((3, 2), np.float32)})
 
-def test_explanation_one_comma_detected():
-    raw = explanation_bytes({"f0": 0.1234567, "f1": -0.5})
-    assert bytes_fingerprint(raw) != bytes_fingerprint(raw.replace(b"0.123457", b"0.123458"))
+def test_negative_zero_is_normalised():
+    assert fingerprint({"x": -0.0}) == fingerprint({"x": 0.0})
+    assert fingerprint([[-0.0, 1.5]]) == fingerprint([[0.0, 1.5]])
 
-def test_pseudonym():
-    k = b"k"
-    assert case_pseudonym(k, "patient-42") == case_pseudonym(k, "patient-42")
-    assert case_pseudonym(k, "patient-42") != case_pseudonym(b"k2", "patient-42")
-    assert "patient" not in case_pseudonym(k, "patient-42")
+
+@pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf])
+def test_non_finite_numbers_are_refused(bad):
+    with pytest.raises(ValueError):
+        fingerprint({"x": bad})
+
+
+def test_a_one_digit_change_changes_the_fingerprint():
+    assert fingerprint({"w": [0.1234567]}) != fingerprint({"w": [0.1234568]})
+
+
+def test_tensor_fingerprint_is_stable_and_sensitive():
+    a = {"w": np.arange(12, dtype=np.float64).reshape(3, 4), "b": np.zeros(3)}
+    assert tensor_fingerprint(a) == tensor_fingerprint({"b": np.zeros(3), "w": np.arange(12.0).reshape(3, 4)})
+    changed = {"w": a["w"].copy(), "b": np.zeros(3)}
+    changed["w"][0, 0] += 1e-3
+    assert tensor_fingerprint(a) != tensor_fingerprint(changed)
+    # la forme compte : même octets, autre forme -> autre empreinte
+    assert tensor_fingerprint({"w": np.arange(12.0).reshape(4, 3)}) != tensor_fingerprint({"w": np.arange(12.0).reshape(3, 4)})
+
+
+def test_tensor_fingerprint_normalises_negative_zero_and_refuses_nan():
+    assert tensor_fingerprint({"w": np.array([-0.0, 1.0])}) == tensor_fingerprint({"w": np.array([0.0, 1.0])})
+    with pytest.raises(ValueError):
+        tensor_fingerprint({"w": np.array([np.nan])})

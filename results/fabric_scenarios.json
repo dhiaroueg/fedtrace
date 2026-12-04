@@ -1,0 +1,192 @@
+[
+  {
+    "id": "nominal",
+    "title": "Scénario nominal : fédération, diagnostic certifié, empreintes ancrées",
+    "passed": true,
+    "steps": [
+      {
+        "label": "fédération de 3 cliniques sur 5 rounds",
+        "ok": true,
+        "detail": "6 rounds, 18 contributions, 6 modèles ancrés"
+      },
+      {
+        "label": "aucun ancrage en attente",
+        "ok": true,
+        "detail": "files d'attente vides"
+      },
+      {
+        "label": "modèle final certifié et provenance complète",
+        "ok": true,
+        "detail": "modèle 0d7eb83a81bc52cb... (round 5), 6 rounds remontés"
+      },
+      {
+        "label": "porte de certification : diagnostic autorisé",
+        "ok": true,
+        "detail": "modèle certifié par la fédération au round 5 (stratégie robust)"
+      },
+      {
+        "label": "décision ancrée avec l'empreinte du modèle et celle de l'explication",
+        "ok": true,
+        "detail": "décision DEC-7a5d48ff610f1121, tx 982aa58267149ce6..."
+      },
+      {
+        "label": "audit : décision vérifiée de bout en bout",
+        "ok": true,
+        "detail": "58 contrôles, 57.4 ms"
+      }
+    ]
+  },
+  {
+    "id": "falsified_explanation",
+    "title": "Explication falsifiée après sa remise",
+    "passed": true,
+    "steps": [
+      {
+        "label": "avant falsification : décision vérifiée",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "label": "explication retouchée (facteur « RF » retiré) : falsification détectée",
+        "ok": true,
+        "detail": "FALSIFIÉE : recalculée d6aefc444938835e... <> ancrée 67a12b855e8d6115..."
+      },
+      {
+        "label": "le falsificateur corrige aussi decision.json : toujours détecté (la référence est le registre)",
+        "ok": true,
+        "detail": "empreinte ancrée inchangée dans le registre"
+      }
+    ]
+  },
+  {
+    "id": "uncertified_model",
+    "title": "Modèle remplacé par un modèle entraîné hors fédération",
+    "passed": true,
+    "steps": [
+      {
+        "label": "modèle de la fédération : diagnostic autorisé",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "label": "modèle substitué : la porte ne trouve aucun round correspondant et REFUSE",
+        "ok": true,
+        "detail": "aucun round certifié ne correspond à cette empreinte : modèle non certifié"
+      },
+      {
+        "label": "aucune décision n'a été produite ni ancrée",
+        "ok": true,
+        "detail": "1 décision au registre (celle d'avant la substitution)"
+      },
+      {
+        "label": "contraste : la porte par fichiers locaux (A/B) est trompée si l'on retouche aussi le compte rendu",
+        "ok": true,
+        "detail": "c'est précisément ce que le registre empêche"
+      },
+      {
+        "label": "la porte du registre (C) refuse toujours",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "label": "modèle révoqué (révocation tracée) : la porte refuse",
+        "ok": true,
+        "detail": "modèle du round 4 RÉVOQUÉ : defaut detecte apres audit (demonstration)"
+      }
+    ]
+  },
+  {
+    "id": "malicious_clinic",
+    "title": "Clinique malveillante (clinic_3 empoisonne à partir du round 3)",
+    "passed": true,
+    "steps": [
+      {
+        "label": "robust : clinic_3 est écartée dès le round 3",
+        "ok": true,
+        "detail": "distance 3.2301 > 3.0 x mediane 0.0572"
+      },
+      {
+        "label": "robust : le rejet est ancré à CHAQUE round attaqué (3..6)",
+        "ok": true,
+        "detail": "preuve d'exclusion dans le registre"
+      },
+      {
+        "label": "la contribution empoisonnée avait été ancrée AVANT l'agrégation (non-répudiation)",
+        "ok": true,
+        "detail": "tx ed0779cf43b9cb4b..., signature de clinic_3"
+      },
+      {
+        "label": "audit : l'attaque a eu lieu, et on sait d'où elle venait (empreinte, signature valide, rejet)",
+        "ok": true,
+        "detail": "clinic_3 : distance 3.2301 > 3.0 x mediane 0.0572"
+      },
+      {
+        "label": "fedavg : la contribution empoisonnée est INTÉGRÉE au modèle",
+        "ok": true,
+        "detail": "retenues : clinic_1, clinic_2, clinic_3"
+      },
+      {
+        "label": "fedavg : le modèle se dégrade, et cette dégradation est opposable (métriques ancrées)",
+        "ok": true,
+        "detail": "précision finale robust 0.926 contre fedavg 0.000"
+      },
+      {
+        "label": "fedavg : l'audit montre la contribution empoisonnée acceptée, signée et ancrée",
+        "ok": true,
+        "detail": "clinic_3 acceptée au round 3 (empreinte 7212c34ff547c922...)"
+      },
+      {
+        "label": "fichier modifié entre l'ancrage et l'envoi : écarté (« substitution »), et le round reste certifiable",
+        "ok": true,
+        "detail": "empreinte du fichier recu differente de celle ancree par la clinique (substitution)"
+      }
+    ]
+  },
+  {
+    "id": "outage",
+    "title": "Registre arrêté pendant les rounds 3 à 4 : mise en file et rejeu",
+    "passed": true,
+    "steps": [
+      {
+        "label": "registre arrêté : la fédération continue (rounds 3 à 4)",
+        "ok": true,
+        "detail": "l'entraînement n'attend pas le registre"
+      },
+      {
+        "label": "les ancrages sont mis en file d'attente durable",
+        "ok": true,
+        "detail": "8 ancrage(s) en attente"
+      },
+      {
+        "label": "porte de certification « fermée » pendant la panne : diagnostic refusé",
+        "ok": true,
+        "detail": "registre injoignable (passerelle Fabric injoignable (http://127.0.0.1:8088) : <urlopen error [Errno 111] Connection refused>) : aucune preuve de certification, diagnostic refusé"
+      },
+      {
+        "label": "redémarrage du registre : rejeu de la file, sans perte",
+        "ok": true,
+        "detail": "8 ancrage(s) rejoué(s), 0 en attente, 0 refusé(s)"
+      },
+      {
+        "label": "le registre contient TOUS les rounds et TOUTES les contributions",
+        "ok": true,
+        "detail": "7 rounds, 21 contributions"
+      },
+      {
+        "label": "la chaîne du registre est intègre",
+        "ok": true,
+        "detail": "intégrité assurée par l'endossement (3 organisations sur 4) et le consensus Raft"
+      },
+      {
+        "label": "porte rouverte : diagnostic autorisé",
+        "ok": true,
+        "detail": "modèle certifié par la fédération au round 6 (stratégie robust)"
+      },
+      {
+        "label": "audit : depuis ce diagnostic, remontée de l'arbre complet jusqu'au modèle initial",
+        "ok": true,
+        "detail": "rounds 6 -> 0, 66 contrôles, verdict VERIFIED"
+      }
+    ]
+  }
+]

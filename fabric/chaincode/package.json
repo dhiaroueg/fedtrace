@@ -1,0 +1,18 @@
+{
+  "name": "fedtrace",
+  "version": "2.0.0",
+  "description": "FedTrace - chaincode d'ancrage de la provenance d'un apprentissage federe",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "start:server": "fabric-chaincode-node server --chaincode-address=0.0.0.0:9999 --chaincode-id=$CHAINCODE_ID",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "fabric-contract-api": "~2.5.0",
+    "fabric-shim": "~2.5.0"
+  }
+}

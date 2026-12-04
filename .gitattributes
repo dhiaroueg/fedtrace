@@ -1,0 +1,11 @@
+# Les scripts doivent rester en LF (sinon "$'\r': command not found" sous Linux/WSL).
+*.sh   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.docx binary
+*.pptx binary
+*.png  binary

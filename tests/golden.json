@@ -1,0 +1,76 @@
+{
+ "scaler_hash": "12d9a998b8a4f6075cbd5cfd76453b6f5a96a04fc659f6306a702e7026d5b2a2",
+ "stats_hash": {
+  "clinic_1": "d274ecdc2669d44f9e2eb6b02a68b29f6fedf3dfe796d8a4c89c25ed238960ef",
+  "clinic_2": "c7a630d4e033aa6d89a15b3af3e45d1adc080d8a63890f492f2279dc56516ab9",
+  "clinic_3": "bf39607d8c4dd2d4725dee8db953d3b79b701422403e907210f8b2a57cb38f92"
+ },
+ "rounds": {
+  "0": {
+   "model_hash": "0cb7561195603e36d3429102391c7949314e1cfc1b2ae3630c9729d2103bb775",
+   "accuracy": 0.131579,
+   "log_loss": 1.098612,
+   "f1": 0.077519
+  },
+  "1": {
+   "model_hash": "3ad7d8144526c1e1b0b6689ad292a5aae555860eb2eeaf6486be76f47b5a8919",
+   "accuracy": 0.915789,
+   "log_loss": 0.37019,
+   "f1": 0.771246
+  },
+  "2": {
+   "model_hash": "f3a45c87eed5e758f71772c15f4f26560cfbea736f7a64ceee56a6cdad396134",
+   "accuracy": 0.926316,
+   "log_loss": 0.284122,
+   "f1": 0.808701
+  },
+  "3": {
+   "model_hash": "4d65d144cd240a116217ced5fd20060b2beb5af67ed0e494f847e0b9a236578b",
+   "accuracy": 0.92807,
+   "log_loss": 0.248842,
+   "f1": 0.815837
+  },
+  "4": {
+   "model_hash": "5b60d61f224fd86543da0a6d6ee7635a3153cf2ba9bd621eb9326753999fe104",
+   "accuracy": 0.924561,
+   "log_loss": 0.229079,
+   "f1": 0.808338
+  },
+  "5": {
+   "model_hash": "0d7eb83a81bc52cb66d9e4c0969f418f832eec516c3837f7d8a07e28d188257e",
+   "accuracy": 0.92807,
+   "log_loss": 0.216286,
+   "f1": 0.817038
+  },
+  "6": {
+   "model_hash": "dd8f80bd9ea9dc311b1b1e6ec271320e6e93d11043b8ba54d883e612aa6c9446",
+   "accuracy": 0.924561,
+   "log_loss": 0.207263,
+   "f1": 0.808611
+  },
+  "7": {
+   "model_hash": "d91373c1eaeca2efa34e0fc56446719cb9e23e7a0cf8f410457ad93c72acf4e2",
+   "accuracy": 0.924561,
+   "log_loss": 0.20052,
+   "f1": 0.808611
+  },
+  "8": {
+   "model_hash": "4f3c0aedb6b0ff324868dd1059e27376986933e526660240f402dd9d2dd5e135",
+   "accuracy": 0.924561,
+   "log_loss": 0.195265,
+   "f1": 0.808611
+  },
+  "9": {
+   "model_hash": "ad662aacffdf0c9e934ec48d191ca808aa38bf527d0516bf10d3ba8d90d89c07",
+   "accuracy": 0.924561,
+   "log_loss": 0.191038,
+   "f1": 0.808611
+  },
+  "10": {
+   "model_hash": "13a165b2b4b27324adb1cca5c5de838466d6a654e0155f75f2b262655a21d8b2",
+   "accuracy": 0.924561,
+   "log_loss": 0.18755,
+   "f1": 0.808611
+  }
+ }
+}

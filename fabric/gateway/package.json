@@ -1,0 +1,17 @@
+{
+  "name": "fedtrace-gateway",
+  "version": "2.0.0",
+  "description": "FedTrace - passerelle HTTP entre les acteurs Python et le reseau Hyperledger Fabric (Fabric Gateway)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.0",
+    "@hyperledger/fabric-gateway": "^1.7.0"
+  }
+}

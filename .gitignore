@@ -1,8 +1,37 @@
-__pycache__/
-.pytest_cache/
-.env
-*.db
-*.db-wal
-*.db-shm
+# --- environnement Python (chacun le recree chez lui) ---
 .venv/
-docs/Letter_*
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- resultats d'une execution : chacun les regenere ; on GARDE les preuves chiffrees du projet ---
+outbox/
+results/*
+!results/measures.json
+!results/measures.csv
+!results/measures.md
+!results/fabric_e2e.json
+!results/fabric_scenarios.json
+
+# --- SECRETS : ne jamais publier ---
+.env
+*.pem
+*.key
+data/*/secret.key
+data/*/signing_key.pem
+fabric/network/organizations/
+fabric/native/run/
+
+# --- fichiers generes par le reseau Fabric (network.sh / fabric_native.sh) ---
+fabric/network/channel-artifacts/
+fabric/network/config/
+
+# --- dependances JavaScript (npm install les recree) ---
+node_modules/
+
+# --- fichiers systeme / editeur ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

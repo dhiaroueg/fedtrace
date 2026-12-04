@@ -1,0 +1,67 @@
+# FedTrace - organisations du consortium
+# cryptogen lit ce fichier et genere les certificats (MSP) de chaque organisation.
+#
+#   Orderer        : organisation neutre qui ordonne les transactions
+#   Aggregator     : le serveur d'agregation (ancre les modeles globaux)
+#   Clinic1/2/3    : les cliniques (ancrent contributions et diagnostics)
+#
+# EnableNodeOUs : chaque certificat indique le role de son porteur
+#                 (admin, peer, client, orderer) -> utilise par les regles d'acces.
+#
+# Nom d'un noeud = Hostname + "." + Domain
+#   orderer + fedtrace.com            -> orderer.fedtrace.com
+#   peer0   + aggregator.fedtrace.com -> peer0.aggregator.fedtrace.com
+#
+# SANS: localhost -> le certificat TLS est aussi valable pour "localhost",
+#                    ce qui permet de joindre les noeuds depuis la machine hote
+#                    (outils peer/osnadmin, passerelle Node.js).
+
+OrdererOrgs:
+  - Name: Orderer
+    Domain: fedtrace.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer     # -> orderer.fedtrace.com
+        SANS:
+          - localhost
+
+PeerOrgs:
+  - Name: Aggregator
+    Domain: aggregator.fedtrace.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1        # un peer : peer0.aggregator.fedtrace.com
+      SANS:
+        - localhost
+    Users:
+      Count: 1        # un utilisateur : User1 (en plus de Admin)
+
+  - Name: Clinic1
+    Domain: clinic1.fedtrace.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1        # peer0.clinic1.fedtrace.com
+      SANS:
+        - localhost
+    Users:
+      Count: 1
+
+  - Name: Clinic2
+    Domain: clinic2.fedtrace.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1        # peer0.clinic2.fedtrace.com
+      SANS:
+        - localhost
+    Users:
+      Count: 1
+
+  - Name: Clinic3
+    Domain: clinic3.fedtrace.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1        # peer0.clinic3.fedtrace.com
+      SANS:
+        - localhost
+    Users:
+      Count: 1

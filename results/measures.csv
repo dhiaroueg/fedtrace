@@ -1,0 +1,148 @@
+﻿section;élément;mesure;valeur;unité
+surcoût par round;A : fédération seule (aucun registre);durée médiane;22.17;ms
+surcoût par round;A : fédération seule (aucun registre);dont registre;0.0;ms
+surcoût par round;A : fédération seule (aucun registre);transactions;0;tx/round
+surcoût par round;A : fédération seule (aucun registre);octets envoyés;0;octets/round
+surcoût par round;B : modèles et rounds ancrés (porte = fichiers locaux);durée médiane;30.85;ms
+surcoût par round;B : modèles et rounds ancrés (porte = fichiers locaux);dont registre;2.43;ms
+surcoût par round;B : modèles et rounds ancrés (porte = fichiers locaux);transactions;1;tx/round
+surcoût par round;B : modèles et rounds ancrés (porte = fichiers locaux);octets envoyés;572.5;octets/round
+surcoût par round;B : modèles et rounds ancrés (porte = fichiers locaux);surcoût vs A;39.2;%
+surcoût par round;C : contributions signées + rounds + décisions (porte = registre);durée médiane;54.53;ms
+surcoût par round;C : contributions signées + rounds + décisions (porte = registre);dont registre;11.14;ms
+surcoût par round;C : contributions signées + rounds + décisions (porte = registre);transactions;4;tx/round
+surcoût par round;C : contributions signées + rounds + décisions (porte = registre);octets envoyés;1825.5;octets/round
+surcoût par round;C : contributions signées + rounds + décisions (porte = registre);surcoût vs A;146.0;%
+octets selon la taille du modèle;21 paramètres;poids du modèle;84;octets
+octets selon la taille du modèle;21 paramètres;octets ancrés par round;1825.5;octets
+octets selon la taille du modèle;21 paramètres;calcul de l'empreinte;0.07;ms
+octets selon la taille du modèle;1000 paramètres;poids du modèle;4000;octets
+octets selon la taille du modèle;1000 paramètres;octets ancrés par round;1825.5;octets
+octets selon la taille du modèle;1000 paramètres;calcul de l'empreinte;0.05;ms
+octets selon la taille du modèle;100000 paramètres;poids du modèle;400000;octets
+octets selon la taille du modèle;100000 paramètres;octets ancrés par round;1825.5;octets
+octets selon la taille du modèle;100000 paramètres;calcul de l'empreinte;0.49;ms
+octets selon la taille du modèle;1000000 paramètres;poids du modèle;4000000;octets
+octets selon la taille du modèle;1000000 paramètres;octets ancrés par round;1825.5;octets
+octets selon la taille du modèle;1000000 paramètres;calcul de l'empreinte;7.52;ms
+octets selon la taille du modèle;10000000 paramètres;poids du modèle;40000000;octets
+octets selon la taille du modèle;10000000 paramètres;octets ancrés par round;1825.5;octets
+octets selon la taille du modèle;10000000 paramètres;calcul de l'empreinte;67.21;ms
+provenance selon la profondeur;2 rounds;audit à froid;4.08;ms
+provenance selon la profondeur;2 rounds;contrôles;20;
+provenance selon la profondeur;3 rounds;audit à froid;4.94;ms
+provenance selon la profondeur;3 rounds;contrôles;28;
+provenance selon la profondeur;4 rounds;audit à froid;5.64;ms
+provenance selon la profondeur;4 rounds;contrôles;36;
+provenance selon la profondeur;5 rounds;audit à froid;6.41;ms
+provenance selon la profondeur;5 rounds;contrôles;44;
+provenance selon la profondeur;7 rounds;audit à froid;8.18;ms
+provenance selon la profondeur;7 rounds;contrôles;60;
+provenance selon la profondeur;9 rounds;audit à froid;10.17;ms
+provenance selon la profondeur;9 rounds;contrôles;76;
+provenance selon la profondeur;11 rounds;audit à froid;12.39;ms
+provenance selon la profondeur;11 rounds;contrôles;92;
+provenance selon la profondeur;13 rounds;audit à froid;13.52;ms
+provenance selon la profondeur;13 rounds;contrôles;108;
+falsifications;Explication modifiée après sa remise (fichier hors chaîne);détectées / essais;20/20;
+falsifications;Fichier de décision modifié (probabilité, classe, clinique, modèle, pseudonyme);détectées / essais;20/20;
+falsifications;Poids d'un modèle modifiés d'un seul chiffre (+1e-9);détectées / essais;20/20;
+falsifications;Compte rendu d'un round modifié (métriques, retenues, écartées);détectées / essais;20/20;
+falsifications;Mise à jour d'une clinique modifiée après son ancrage;détectées / essais;20/20;
+falsifications;Agrégats statistiques du round 0 modifiés;détectées / essais;20/20;
+falsifications;Normalisation fédérée (scaler) modifiée;détectées / essais;20/20;
+falsifications;Bloc du registre modifié (empreinte non recalculée);détectées / essais;20/20;
+falsifications;Bloc réécrit, empreintes de la chaîne recalculées (identifiants conservés);détectées / essais;20/20;
+falsifications;Réécriture COMPLÈTE : contenu, empreintes et identifiants recalculés;détectées / essais;20/20;
+falsifications;Derniers blocs supprimés (chaîne tronquée sans casser le chaînage);détectées / essais;20/20;
+falsifications;Bloc supprimé au milieu de la chaîne;détectées / essais;20/20;
+falsifications;Contribution signée avec la clé d'une AUTRE clinique;détectées / essais;6/6;
+falsifications;Contribution sans signature;détectées / essais;3/3;
+falsifications;Empreinte changée après la signature;détectées / essais;3/3;
+falsifications;Contribution à un round déjà agrégé (trop tard);détectées / essais;6/6;
+falsifications;Écrasement d'une contribution déjà ancrée par une autre valeur;détectées / essais;3/3;
+falsifications;Une clinique tente d'ancrer un round (réservé à l'agrégateur);détectées / essais;3/3;
+falsifications;Une clinique tente de révoquer un modèle (réservé à l'agrégateur);détectées / essais;3/3;
+falsifications;L'auditeur (lecture seule) tente d'écrire;détectées / essais;2/2;
+falsifications;Identité inconnue du consortium;détectées / essais;1/1;
+falsifications;Aucune tentative refusée n'a laissé de trace (hauteur du registre inchangée);détectées / essais;1/1;
+falsifications;Rejeu à l'identique d'une écriture valide : accepté sans nouveau bloc;détectées / essais;3/3;
+falsifications;TOTAL;taux de détection;100.0;%
+falsifications;TOTAL;fausses alertes;0/31;
+porte;modèles certifiés;faux refus;0/105;
+porte;modèles non certifiés;faux accords;0/330;
+porte;modèle révoqué;refus;3/3;
+porte;registre arrêté;refus (porte fermée);18/18;
+croissance du registre;round 0;blocs;7;
+croissance du registre;round 0;taille;8858;octets
+croissance du registre;round 1;blocs;11;
+croissance du registre;round 1;taille;15860;octets
+croissance du registre;round 2;blocs;15;
+croissance du registre;round 2;taille;22867;octets
+croissance du registre;round 3;blocs;19;
+croissance du registre;round 3;taille;29872;octets
+croissance du registre;round 4;blocs;23;
+croissance du registre;round 4;taille;36879;octets
+croissance du registre;round 5;blocs;27;
+croissance du registre;round 5;taille;43884;octets
+croissance du registre;round 6;blocs;31;
+croissance du registre;round 6;taille;50891;octets
+utilité;Fédéré (robust, 6 rounds);précision (test);0.919298;
+utilité;Fédéré (robust, 6 rounds);F1 macro;0.791935;
+utilité;Fédéré (robust, 6 rounds);log-loss;0.222783;
+utilité;Local seul : clinic_1 (886 patients);précision (test);0.915789;
+utilité;Local seul : clinic_1 (886 patients);F1 macro;0.781053;
+utilité;Local seul : clinic_1 (886 patients);log-loss;0.218445;
+utilité;Local seul : clinic_2 (886 patients);précision (test);0.919298;
+utilité;Local seul : clinic_2 (886 patients);F1 macro;0.791935;
+utilité;Local seul : clinic_2 (886 patients);log-loss;0.227007;
+utilité;Local seul : clinic_3 (886 patients);précision (test);0.922807;
+utilité;Local seul : clinic_3 (886 patients);F1 macro;0.802665;
+utilité;Local seul : clinic_3 (886 patients);log-loss;0.225035;
+utilité;Centralisé, même budget (non confidentiel);précision (test);0.919298;
+utilité;Centralisé, même budget (non confidentiel);F1 macro;0.791935;
+utilité;Centralisé, même budget (non confidentiel);log-loss;0.222744;
+utilité;Centralisé, convergé (non confidentiel);précision (test);0.929825;
+utilité;Centralisé, convergé (non confidentiel);F1 macro;0.823423;
+utilité;Centralisé, convergé (non confidentiel);log-loss;0.152626;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : fedavg;précision (test);0.0;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : fedavg;F1 macro;0.0;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : fedavg;log-loss;25.252923;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : robust;précision (test);0.919298;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : robust;F1 macro;0.790546;
+utilité;Sous attaque (clinic_3 inverse ses poids ×10 dès le round 3) : robust;log-loss;0.222088;
+utilité;Fédéré (robust, 6 rounds);précision (test);0.914035;
+utilité;Fédéré (robust, 6 rounds);F1 macro;0.77868;
+utilité;Fédéré (robust, 6 rounds);log-loss;0.227946;
+utilité;Local seul : clinic_1 (511 patients);précision (test);0.873684;
+utilité;Local seul : clinic_1 (511 patients);F1 macro;0.594469;
+utilité;Local seul : clinic_1 (511 patients);log-loss;0.368817;
+utilité;Local seul : clinic_2 (1636 patients);précision (test);0.885965;
+utilité;Local seul : clinic_2 (1636 patients);F1 macro;0.68051;
+utilité;Local seul : clinic_2 (1636 patients);log-loss;0.257519;
+utilité;Local seul : clinic_3 (511 patients);précision (test);0.87193;
+utilité;Local seul : clinic_3 (511 patients);F1 macro;0.582792;
+utilité;Local seul : clinic_3 (511 patients);log-loss;0.368831;
+utilité;Centralisé, même budget (non confidentiel);précision (test);0.919298;
+utilité;Centralisé, même budget (non confidentiel);F1 macro;0.791935;
+utilité;Centralisé, même budget (non confidentiel);log-loss;0.222744;
+utilité;Centralisé, convergé (non confidentiel);précision (test);0.929825;
+utilité;Centralisé, convergé (non confidentiel);F1 macro;0.823423;
+utilité;Centralisé, convergé (non confidentiel);log-loss;0.152626;
+utilité;Fédéré (fedavg, 6 rounds);précision (test);0.914035;
+utilité;Fédéré (fedavg, 6 rounds);F1 macro;0.77868;
+utilité;Fédéré (fedavg, 6 rounds);log-loss;0.227946;
+signatures Ed25519;signer;durée médiane;37.3;µs
+signatures Ed25519;vérifier;durée médiane;121.8;µs
+Fabric;bloquant;totalSeconds;41.5;
+Fabric;bloquant;roundSeconds;8.23;
+Fabric;bloquant;txPerRound;4;
+Fabric;bloquant;txMedianMs;2039.0;
+Fabric;bloquant;txP95Ms;2070.0;
+Fabric;bloquant;transactions;23;
+Fabric;différé;learningSeconds;0.3;
+Fabric;différé;roundSeconds;0.06;
+Fabric;différé;queuedAtEnd;23;
+Fabric;différé;flushSeconds;41.2;
+Fabric;différé;flushedPending;0;
+Fabric;différé;flushedRejected;0;

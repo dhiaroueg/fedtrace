@@ -10,79 +10,90 @@
 *{box-sizing:border-box}html,body{margin:0}
 body{background:radial-gradient(1200px 600px at 10% -10%,var(--bg2),var(--bg));color:var(--text);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh}
 code,.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:20}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:20}
 .logo{font-weight:800;font-size:18px;letter-spacing:.3px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:12px}
-.spacer{flex:1}
+.sub{color:var(--muted);font-size:12px}.spacer{flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:12px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}.bad .dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}.warn .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted)}
 button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;transition:.15s}
 button:hover{border-color:var(--accent);transform:translateY(-1px)}
 button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;font-weight:600}
 button.danger{border-color:color-mix(in srgb,var(--bad) 60%,var(--line));color:var(--bad)}
+button.small{padding:4px 9px;font-size:12px}
 button:disabled{opacity:.5;cursor:wait;transform:none}
-select,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+select,input[type=number],input[type=text]{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+label.inline{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:13px}
 nav{display:flex;gap:6px;padding:12px 22px 0;overflow-x:auto}
-nav button{border-radius:10px 10px 0 0;border-bottom:0;background:transparent;color:var(--muted)}
+nav button{border-radius:10px 10px 0 0;border-bottom:0;background:transparent;color:var(--muted);white-space:nowrap}
 nav button.active{background:var(--panel);color:var(--text);border-color:var(--line);box-shadow:inset 0 2px 0 var(--accent)}
 main{padding:0 22px 40px}
 .tab{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:20px;box-shadow:var(--shadow);animation:fade .25s}
 .tab.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-h2{margin:0 0 4px;font-size:18px}h3{margin:18px 0 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.lead{color:var(--muted);margin:0 0 16px;max-width:820px}
-.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+h2{margin:0 0 4px;font-size:18px}h3{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}h4{margin:0 0 4px;font-size:14px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:880px}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpi .v{font-size:26px;font-weight:750}.kpi .l{color:var(--muted);font-size:12px}
+.card+.card,.grid+.grid,.grid+.card,.card+.grid{margin-top:14px}.grid>.card{margin-top:0!important}
+.kpi .v{font-size:25px;font-weight:750}.kpi .l{color:var(--muted);font-size:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12px}
-tr.click{cursor:pointer}tr.click:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;margin:1px 3px 1px 0;border:1px solid var(--line)}
-.chip.k{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.chip.r{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,var(--line));font-weight:600}
-.banner{background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));color:var(--warn);padding:6px 12px;border-radius:10px;font-size:12px}
+.wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}tr.sel{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;margin:1px 3px 1px 0;border:1px solid var(--line);white-space:nowrap}
+.chip.k{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.chip.r{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,var(--line));font-weight:600}.chip.w{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.banner{padding:9px 14px;border-radius:10px;font-size:13px;border:1px solid var(--line);margin:0 0 12px}
+.banner.ok{background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:var(--ok)}.banner.bad{background:color-mix(in srgb,var(--bad) 10%,transparent);border-color:var(--bad)}.banner.warn{background:color-mix(in srgb,var(--warn) 12%,transparent);border-color:var(--warn)}
+.banner.ok,.banner.bad,.banner.warn{color:var(--text)}.banner b{font-weight:700}
 .note{color:var(--muted);font-size:12px}
 svg text{fill:var(--muted);font-size:11px}
-.blocks{display:flex;flex-direction:column;gap:0;max-height:520px;overflow:auto;padding-right:6px}
-.blk{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;margin:0;position:relative}
-.blk+.blk{margin-top:14px}.blk+.blk::before{content:"";position:absolute;left:23px;top:-14px;height:14px;width:2px;background:var(--accent)}
+.blocks{display:flex;flex-direction:column;max-height:560px;overflow:auto;padding-right:6px}
+.blk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;position:relative}
+.blk+.blk{margin-top:12px}.blk+.blk::before{content:"";position:absolute;left:23px;top:-12px;height:12px;width:2px;background:var(--accent)}
 .blk.brk{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel2))}.blk.brk::before{background:var(--bad)}
 .blk.sel{outline:2px solid var(--accent)}
 .idx{min-width:34px;height:26px;border-radius:7px;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:12px}
 .op{font-size:11px;padding:1px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
-.op.AnchorContribution{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.op.AnchorDecision{background:color-mix(in srgb,var(--accent2) 20%,transparent);color:var(--accent2)}.op.RevokeModel{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:420px;margin:0;font-size:12px}
-.tree{display:flex;flex-direction:column;align-items:center;gap:0}
-.node{width:min(720px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
-.node:hover,.node.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
-.node.dec{border-color:var(--accent2)}.node h4{margin:0 0 4px;font-size:14px}
-.link{width:2px;height:22px;background:linear-gradient(var(--accent),var(--accent2));position:relative}
-.link::after{content:"▲";position:absolute;left:-5px;top:-3px;font-size:9px;color:var(--accent)}
-.bar{display:flex;align-items:center;gap:8px;margin:3px 0}.bar .n{width:34px;color:var(--muted);font-size:12px}.bar .t{flex:1;height:14px;background:var(--bg);border-radius:7px;position:relative;overflow:hidden}
-.bar .t i{position:absolute;top:0;bottom:0;border-radius:7px}.bar .t u{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}.bar .x{width:62px;text-align:right;font-size:12px}
-.result{border-radius:12px;padding:14px;border:1px solid var(--line);margin-top:12px}
-.result.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}.result.refuse{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
-.gauge{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin:6px 0}.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))}
-.sc{display:flex;flex-direction:column;gap:10px}.sc h4{margin:0}
+.op.AnchorContribution{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.op.AnchorDecision,.op.UpdateDecisionStatus{background:color-mix(in srgb,var(--accent2) 20%,transparent);color:var(--accent2)}.op.RevokeModel{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}.op.RegisterClinicKey{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:420px;margin:0;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.tree{display:flex;flex-direction:column;align-items:center}
+.node{width:min(780px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.node.dec{border-color:var(--accent2)}.node.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel2))}
+.node .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.node .h b{font-size:14px}
+.link{width:2px;height:20px;background:linear-gradient(var(--accent),var(--accent2));position:relative}
+.link::after{content:"▲";position:absolute;left:-5px;top:-4px;font-size:9px;color:var(--accent)}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}.bar .n{width:96px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .t{flex:1;height:14px;background:var(--bg);border-radius:7px;position:relative;overflow:hidden}
+.bar .t i{position:absolute;top:0;bottom:0}.bar .t u{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}.bar .x{width:62px;text-align:right;font-size:12px}
+.bar.pos .t i{border-radius:0 7px 7px 0;background:var(--accent)}.bar.neg .t i{border-radius:7px 0 0 7px;background:var(--warn)}.bar.pr .t i{left:0;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .console{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:12px;max-height:300px;overflow:auto}
-.console div{margin:2px 0}.console .ok::before{content:"✔ ";color:var(--ok)}.console .bad::before{content:"✘ ";color:var(--bad)}.console .info::before{content:"› ";color:var(--muted)}
-.console .ok{color:var(--text)}.console .bad{color:var(--bad)}.console .info{color:var(--muted)}
-.verdict{font-weight:700;margin-top:6px}
-.toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);max-width:360px;z-index:50;animation:fade .2s}
+.console div{margin:2px 0}.console .ok::before{content:"✔ ";color:var(--ok)}.console .bad::before{content:"✘ ";color:var(--bad)}.console .info::before,.console .warn::before{content:"› ";color:var(--muted)}
+.console .ok{color:var(--text)}.console .bad{color:var(--bad)}.console .info{color:var(--muted)}.console .warn{color:var(--warn)}
+.step{display:flex;gap:8px;margin:5px 0}.step .m{width:18px;flex:none;font-weight:700}.step .d{color:var(--muted);font-size:12px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);max-width:420px;z-index:50;animation:fade .2s}
 .toast.err{border-left-color:var(--bad)}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--muted);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.phases{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));counter-reset:ph}
+.phase{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative;counter-increment:ph}
+.phase::before{content:counter(ph);position:absolute;top:-10px;left:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:99px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.phase h4{margin-top:6px}.phase p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}
+.sc h4{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:640px){header{padding:10px 14px}main{padding:0 12px 30px}nav{padding:10px 12px 0}.tab{padding:14px}}
 </style>
 </head>
 <body>
 <header>
-  <div><div class="logo">FedTrace Console</div><div class="sub">Provenance auditable d'un apprentissage fédéré</div></div>
+  <div><div class="logo">FedTrace Console</div><div class="sub">Provenance auditable d'un apprentissage fédéré — jeu de données synthétique</div></div>
   <div class="spacer"></div>
+  <span class="pill" id="pKind"><span class="dot"></span><span>registre</span></span>
   <span class="pill" id="pChain"><span class="dot"></span><span>chaîne</span></span>
-  <span class="pill" id="pLedger"><span class="dot"></span><span>registre</span></span>
+  <span class="pill" id="pLedger"><span class="dot"></span><span>service</span></span>
   <span class="pill" id="pPending"><span class="dot"></span><span>file</span></span>
   <button id="theme" title="Changer de thème">Thème</button>
 </header>
@@ -95,200 +106,292 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding
  <section class="tab" id="t-diag"></section>
  <section class="tab" id="t-sc"></section>
  <section class="tab" id="t-bench"></section>
+ <section class="tab" id="t-help"></section>
 </main>
 <script>
-const TABS=[["dashboard","Tableau de bord"],["fed","Fédération"],["ledger","Registre"],["prov","Provenance"],["diag","Diagnostic"],["sc","Scénarios"],["bench","Mesures"]];
-let S=null,tab="dashboard",selBlock=null,provSel=null,provData=null,provId="",diagState={result:null,verify:null,tampered:false},scLogs={},busy=false,BENCH=null;
+const TABS=[["dashboard","Tableau de bord"],["fed","Fédération"],["ledger","Registre"],["prov","Provenance & audit"],["diag","Diagnostic"],["sc","Scénarios"],["bench","Mesures"],["help","Le processus"]];
+let S=null,tab="dashboard",busy=false;
+const UI={block:null,blockData:null,audit:null,auditKey:"final",diag:null,diagAudit:null,selDecision:null,sc:{},bench:null,showAll:false,form:{config:"C",strategy:"robust",rounds:5,attacker:false,factor:10,attackFrom:3},dform:{clinic:"clinic_1",row:5,model:"certified"}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const sh=(h,n=12)=>h?`<code>${esc(h.slice(0,n))}…</code>`:"—";
-function toast(m,err){const t=document.createElement("div");t.className="toast"+(err?" err":"");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
+const sh=(h,n=12)=>h?`<code>${esc(String(h).slice(0,n))}…</code>`:"—";
+const pct=v=>(v*100).toFixed(1)+" %";
+const fmtB=n=>n==null?"—":n<1024?n+" o":n<1048576?(n/1024).toFixed(1)+" Ko":(n/1048576).toFixed(2)+" Mo";
+function toast(m,err){const t=document.createElement("div");t.className="toast"+(err?" err":"");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),5200)}
 async function api(path,body){
   const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
-async function act(btn,fn){if(busy)return;busy=true;const old=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+btn.textContent}
-  try{await fn()}catch(e){toast(e.message,true)}finally{busy=false;if(btn){btn.disabled=false;btn.innerHTML=old}}}
+  let j;try{j=await r.json()}catch(e){throw new Error("réponse illisible du serveur")}
+  if(!r.ok)throw new Error(j.error||r.statusText);return j}
+async function act(btn,fn){
+  if(busy)return;busy=true;const old=btn&&btn.innerHTML;
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+btn.textContent}
+  try{await fn()}catch(e){toast(e.message,true)}finally{busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old}}}
 async function refresh(){S=await api("/api/state");render()}
+function bind(sel,fn){const e=$(sel);if(e)e.onclick=function(){act(this,fn)}}
 
 /* ---------- navigation ---------- */
 $("#nav").innerHTML=TABS.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join("");
-$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;render()}};
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;try{location.hash=tab}catch(e){}render()}};
 $("#theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.ft_theme=r.dataset.theme}catch(e){}render()};
 try{if(localStorage.ft_theme)document.documentElement.dataset.theme=localStorage.ft_theme}catch(e){}
+try{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h}catch(e){}
 
 function render(){
-  if(!S||!S.ready)return;
+  if(!S)return;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.t===tab));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id==="t-"+tab));
   const set=(id,cls,txt)=>{const e=$(id);e.className="pill "+cls;e.lastElementChild.textContent=txt};
-  set("#pChain",S.chain_ok?"ok":"bad",S.chain_ok?"chaîne valide":`chaîne rompue (bloc ${S.first_bad})`);
-  set("#pLedger",S.available?"ok":"bad",S.available?"registre en ligne":"registre hors ligne");
-  set("#pPending",S.pending?"warn":"ok",`${S.pending} en file`);
-  ({dashboard:rDash,fed:rFed,ledger:rLedger,prov:rProv,diag:rDiag,sc:rSc,bench:rBench})[tab]();
+  if(S.ready){
+    const L=S.ledger;
+    set("#pKind",S.cfg.config==="A"?"warn":"ok",`config ${S.cfg.config} · ${S.kind==="fabric"?"Fabric":"registre local"}`);
+    if(!L){set("#pChain","warn","pas de registre");set("#pLedger","warn","aucun ancrage");set("#pPending","ok","—")}
+    else{
+      set("#pChain",L.chainOk?"ok":"bad",L.kind==="fabric"?"consensus Fabric":L.chainOk?"chaîne intègre":`chaîne rompue (bloc ${L.firstBad})`);
+      set("#pLedger",L.available?"ok":"bad",L.available?"registre en ligne":"registre arrêté");
+      set("#pPending",S.queue.pending?"warn":"ok",`${S.queue.pending} en file`)}
+  }
+  ({dashboard:rDash,fed:rFed,ledger:rLedger,prov:rProv,diag:rDiag,sc:rSc,bench:rBench,help:rHelp})[tab]();
 }
+const needRun=()=>S&&S.ready?false:($("#t-"+tab).innerHTML='<h2>Aucune fédération</h2><p class="lead">Lancez-en une depuis l\'onglet « Fédération ».</p>',true);
 
 /* ---------- graphiques SVG ---------- */
-function lineChart(pts,{w=560,h=230,ymin=0,ymax=1,fmt=v=>v.toFixed(2)}={}){
-  const p={l:42,r:14,t:14,b:28},iw=w-p.l-p.r,ih=h-p.t-p.b,n=pts.length;
-  const X=i=>p.l+(n<2?iw/2:i*iw/(n-1)),Y=v=>p.t+ih-(v-ymin)/(ymax-ymin)*ih;
+function lineChart(series,{w=560,h=220,ymin=0,ymax=1,fmt=v=>v.toFixed(2),xs}={}){
+  const p={l:44,r:14,t:12,b:26},iw=w-p.l-p.r,ih=h-p.t-p.b,n=Math.max(...series.map(s=>s.pts.length));
+  const X=i=>p.l+(n<2?iw/2:i*iw/(n-1)),Y=v=>p.t+ih-(Math.min(Math.max(v,ymin),ymax)-ymin)/((ymax-ymin)||1)*ih;
   let g="";for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,y=Y(v);g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${p.l-6}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`}
-  const d=pts.map((q,i)=>`${i?"L":"M"}${X(i)},${Y(q.y)}`).join(" ");
-  const area=`${d} L${X(n-1)},${Y(ymin)} L${X(0)},${Y(ymin)} Z`;
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${g}
-  <path d="${area}" fill="url(#ga)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-  ${pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.y)}" r="${q.bad?6:4}" fill="${q.bad?"var(--bad)":"var(--accent)"}"><title>${esc(q.t)}</title></circle><text x="${X(i)}" y="${h-8}" text-anchor="middle">${q.x}</text>`).join("")}</svg>`}
-function barChart(items,{w=560,h=220,fmt=v=>v,color="var(--accent)"}={}){
-  const p={l:46,r:10,t:12,b:34},iw=w-p.l-p.r,ih=h-p.t-p.b,max=Math.max(...items.map(i=>i.v),1e-9),bw=iw/items.length*.62;
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%">${[0,.5,1].map(k=>`<line x1="${p.l}" x2="${w-p.r}" y1="${p.t+ih*(1-k)}" y2="${p.t+ih*(1-k)}" stroke="var(--line)"/><text x="${p.l-6}" y="${p.t+ih*(1-k)+4}" text-anchor="end">${fmt(max*k)}</text>`).join("")}
-  ${items.map((it,i)=>{const x=p.l+i*iw/items.length+(iw/items.length-bw)/2,bh=it.v/max*ih;return `<rect x="${x}" y="${p.t+ih-bh}" width="${bw}" height="${bh}" rx="5" fill="${it.c||color}"><title>${esc(it.t||"")}</title></rect><text x="${x+bw/2}" y="${h-18}" text-anchor="middle">${esc(it.l)}</text>${it.l2?`<text x="${x+bw/2}" y="${h-6}" text-anchor="middle">${esc(it.l2)}</text>`:""}`}).join("")}</svg>`}
+  const lab=(xs||series[0].pts.map(q=>q.x)).map((x,i)=>`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${x}</text>`).join("");
+  const body=series.map(s=>{const d=s.pts.map((q,i)=>`${i?"L":"M"}${X(i)},${Y(q.y)}`).join(" ");
+    return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5"/>`+s.pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.y)}" r="${q.bad?6:4}" fill="${q.bad?"var(--bad)":s.color}"><title>${esc(q.t||"")}</title></circle>`).join("")}).join("");
+  const leg=series.length>1?`<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`:"";
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${g}${body}${lab}</svg>${leg}`}
+function hbars(items,{fmt=v=>v}={}){ // items: [{n,v,signed}] -> barres centrées pour les valeurs signées
+  const m=Math.max(1e-9,...items.map(i=>Math.abs(i.v)));
+  return items.map(i=>{const wd=Math.abs(i.v)/m*50;
+    return i.signed?`<div class="bar ${i.v>=0?"pos":"neg"}"><span class="n" title="${esc(i.n)}">${esc(i.n)}</span><span class="t"><u></u><i style="${i.v>=0?`left:50%;width:${wd}%`:`right:50%;width:${wd}%`}"></i></span><span class="x">${fmt(i.v)}</span></div>`
+    :`<div class="bar pr"><span class="n">${esc(i.n)}</span><span class="t"><i style="width:${Math.abs(i.v)*100}%"></i></span><span class="x">${pct(i.v)}</span></div>`}).join("")}
 
 /* ---------- tableau de bord ---------- */
 function rDash(){
-  const H=S.history,last=H[H.length-1],rej=H.reduce((a,h)=>a+h.rejected.length,0);
-  const pts=H.map(h=>({x:h.round,y:h.accuracy,bad:h.rejected.length>0,t:`Round ${h.round} — précision ${h.accuracy.toFixed(3)}${h.rejected.length?" — rejet : "+h.rejected.map(r=>r.clinic).join(", "):""}`}));
-  $("#t-dashboard").innerHTML=`
-  <h2>Tableau de bord</h2><p class="lead">Vue d'ensemble de la fédération en cours : ce qui a été entraîné, ce qui a été inscrit au registre et ce qui a été écarté.</p>
-  <div class="banner" style="margin-bottom:14px">Prototype pédagogique — données synthétiques, registre local simplifié (substitut de Hyperledger Fabric).</div>
-  <div class="grid kpis">
-   ${[["Cliniques",S.cfg.clinics],["Rounds",S.cfg.rounds],["Précision finale",last.accuracy.toFixed(3)],["Blocs inscrits",S.blocks.length],["Octets écrits",S.bytes_written.toLocaleString("fr-FR")],["Contributions écartées",rej],["Décisions",S.decisions.length]].map(([l,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}
-  </div>
-  <div class="grid two" style="margin-top:14px">
-   <div class="card"><h3 style="margin-top:0">Précision du modèle global par round</h3>${lineChart(pts)}<div class="legend"><span><i style="background:var(--accent)"></i>round normal</span><span><i style="background:var(--bad)"></i>round avec contribution écartée</span></div></div>
-   <div class="card"><h3 style="margin-top:0">Configuration</h3><table><tr><td>Stratégie</td><td><b>${esc(S.cfg.strategy)}</b></td></tr><tr><td>Ancrage</td><td><b>${{A:"A — aucun",B:"B — modèles",C:"C — contributions + modèles"}[S.cfg.config]}</b></td></tr><tr><td>Clinique malveillante</td><td><b>${S.cfg.attacker?"oui ("+esc(S.names[S.names.length-1])+")":"non"}</b></td></tr><tr><td>Modèle courant</td><td>${sh(S.latest,20)}</td></tr><tr><td>Modèles révoqués</td><td>${S.revoked.length?S.revoked.map(r=>sh(r)).join(" "):"aucun"}</td></tr></table></div>
-  </div>
-  <h3>Rounds (cliquer pour la provenance)</h3>
-  <div style="overflow:auto"><table><thead><tr><th>Round</th><th>Empreinte du modèle</th><th>Précision</th><th>Cliniques retenues</th><th>Écartées</th></tr></thead><tbody>
-  ${H.slice().reverse().map(h=>`<tr class="click" data-fp="${h.fingerprint}"><td><b>${h.round}</b></td><td>${sh(h.fingerprint,16)}</td><td>${h.accuracy.toFixed(3)}</td><td>${h.kept.map(k=>`<span class="chip k">${esc(k)}</span>`).join("")||'<span class="note">—</span>'}</td><td>${h.rejected.map(r=>`<span class="chip r" title="${esc(r.reason)} — score ${r.score.toExponential(2)}">${esc(r.clinic)}</span>`).join("")||'<span class="note">—</span>'}</td></tr>`).join("")}
-  </tbody></table></div>`;
-  document.querySelectorAll("#t-dashboard tr.click").forEach(tr=>tr.onclick=()=>openModelProv(tr.dataset.fp));
+  if(needRun())return;
+  const L=S.ledger,sm=L&&L.summary,last=S.rounds[S.rounds.length-1],kp=(v,l)=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const rej=S.rounds.filter(r=>r.rejected.length);
+  const acc=[{name:"précision (jeu de validation)",color:"var(--accent)",pts:S.rounds.map(r=>({x:r.round,y:r.metrics.accuracy,bad:r.rejected.length>0,t:`round ${r.round} : ${pct(r.metrics.accuracy)}`+(r.rejected.length?` — écartée : ${r.rejected.map(x=>x.clinic_id).join(", ")}`:"")}))}];
+  const maxLoss=Math.max(1.2,...S.rounds.map(r=>r.metrics.log_loss));
+  const loss=[{name:"log-loss",color:"var(--accent2)",pts:S.rounds.map(r=>({x:r.round,y:r.metrics.log_loss,t:`round ${r.round} : ${r.metrics.log_loss.toFixed(3)}`}))}];
+  $("#t-dashboard").innerHTML=`<h2>Tableau de bord</h2>
+  <p class="lead">Une fédération de ${S.clinics.length} cliniques apprend un modèle de diagnostic (3 classes) sans jamais partager de dossier patient. Le registre n'enregistre que des <b>empreintes</b> et des signatures : jamais de poids, jamais de données de santé.</p>
+  <div class="grid kpis">${kp(S.rounds.length-1,"rounds d'apprentissage")}${kp(S.clinics.length,"cliniques")}${kp(sm?sm.contributions:"—","contributions ancrées")}${kp(sm?sm.models:"—","modèles ancrés")}${kp(sm?sm.decisions:"—","décisions ancrées")}${kp(L&&L.height!=null?L.height:"—","blocs")}${kp(L?fmtB(L.bytes):"—","taille du registre")}${kp(pct(last.metrics.accuracy),"précision finale")}</div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>Précision du modèle global par round</h3>${lineChart(acc,{})}<div class="note">Points rouges : rounds où une contribution a été écartée.</div></div>
+  <div class="card"><h3>Perte (log-loss)</h3>${lineChart(loss,{ymax:Math.ceil(maxLoss*10)/10,fmt:v=>v.toFixed(1)})}</div></div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>Ce qu'a retenu le registre</h3>${L?(sm?`<table><tr><th>Rounds ancrés</th><td>${sm.rounds}</td></tr><tr><th>Contributions signées</th><td>${sm.contributions}</td></tr><tr><th>Modèles</th><td>${sm.models} (${sm.revokedModels} révoqué(s))</td></tr><tr><th>Décisions</th><td>${sm.decisions}</td></tr></table>`:`<div class="banner bad"><b>Registre illisible</b> : ${esc(L.summaryError||"")}</div>`):`<div class="banner warn">Configuration A : la fédération tourne seule, <b>rien n'est ancré</b>. Aucune preuve n'est possible a posteriori.</div>`}
+  ${rej.length?`<div class="banner warn" style="margin-top:10px"><b>${rej.length} round(s) avec une contribution écartée</b> : ${esc(rej[0].rejected[0].clinic_id)} — ${esc(rej[0].rejected[0].reason)}</div>`:""}</div>
+  <div class="card"><h3>Journal de la session</h3><div class="console">${S.events.slice().reverse().map(e=>`<div class="${e.kind}"><span class="muted">${e.t}</span> ${esc(e.msg)}</div>`).join("")||'<div class="info">rien pour l\'instant</div>'}</div></div></div>`;
 }
-async function openModelProv(fp){try{provId="";provData=await api("/api/provenance?model="+fp);provSel=null;tab="prov";render()}catch(e){toast(e.message,true)}}
 
 /* ---------- fédération ---------- */
 function rFed(){
-  const c=S.cfg;
-  $("#t-fed").innerHTML=`<h2>Lancer une fédération</h2><p class="lead">Configurez et relancez l'expérience. Choisissez la stratégie d'agrégation, ajoutez une clinique malveillante, ou désactivez l'ancrage pour comparer les trois configurations du sujet.</p>
+  const F=UI.form;
+  const opts=(items,cur)=>items.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${esc(l)}</option>`).join("");
+  const cfgs=Object.entries(S.configs||(S.ready?{A:"A - federation seule",B:"B - ancrage des modeles (journal)",C:"C - ancrage des contributions + porte de certification"}:{}));
+  let table="";
+  if(S.ready){
+    const T=Object.fromEntries(S.timings.map(t=>[t.round,t]));
+    table=`<div class="wrap"><table><tr><th>round</th><th>retenues</th><th>écartées</th><th class="num">précision</th><th class="num">log-loss</th><th class="num">F1</th><th>modèle</th><th class="num">durée</th><th class="num">ancrage</th><th class="num">octets</th><th class="num">tx</th></tr>
+    ${S.rounds.map(r=>{const t=T[r.round]||{};return `<tr><td><b>${r.round}</b></td><td>${r.accepted.map(c=>`<span class="chip k">${esc(c)}</span>`).join("")||'<span class="muted">(scaler + modèle initial)</span>'}</td><td>${r.rejected.map(x=>`<span class="chip r" title="${esc(x.reason)}">${esc(x.clinic_id)}</span>`).join("")||"—"}</td><td class="num">${pct(r.metrics.accuracy)}</td><td class="num">${r.metrics.log_loss.toFixed(3)}</td><td class="num">${r.metrics.f1_macro.toFixed(3)}</td><td>${sh(r.modelHash)}</td><td class="num">${t.totalMs!=null?t.totalMs.toFixed(0)+" ms":"—"}</td><td class="num">${t.anchoringMs!=null?t.anchoringMs.toFixed(0)+" ms":"—"}</td><td class="num">${t.wireBytes!=null?fmtB(t.wireBytes):"—"}</td><td class="num">${t.txs??"—"}</td></tr>`}).join("")}</table></div>
+    <div class="note">« ancrage » : temps passé à dialoguer avec le registre pendant le round ; « octets » et « tx » : ce qui lui a été envoyé (surcoût mesuré, sujet §10).</div>`}
+  $("#t-fed").innerHTML=`<h2>Fédération</h2>
+  <p class="lead">Chaque lancement crée une fédération neuve dans un dossier temporaire (rien n'est écrit dans <code>outbox/</code>). Les cliniques entraînent localement sur leurs données, le serveur agrège, et chaque étape est ancrée selon la configuration choisie.</p>
   <div class="card"><div class="row">
-   <label>Cliniques<input id="fN" type="number" min="3" max="7" value="${c.clinics}" style="width:90px"></label>
-   <label>Rounds<input id="fR" type="number" min="1" max="15" value="${c.rounds}" style="width:90px"></label>
-   <label>Agrégation<select id="fS"><option value="fedavg">Moyenne pondérée</option><option value="multikrum">Multi-Krum (robuste)</option></select></label>
-   <label>Ancrage<select id="fC"><option value="C">C — contributions + modèles</option><option value="B">B — modèles seulement</option><option value="A">A — aucun (fédération seule)</option></select></label>
-   <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)"><input id="fA" type="checkbox" ${c.attacker?"checked":""}> Clinique malveillante (dernière)</label>
-   <button class="primary" id="fGo">Lancer</button></div>
-   <p class="note" style="margin:12px 0 0">Multi-Krum exige n ≥ 2f+3 : avec f = 1, il faut au moins 5 cliniques pour tolérer une clinique malveillante. En configuration A, rien n'est inscrit : la porte de certification refusera tout diagnostic.</p></div>`;
-  $("#fS").value=c.strategy;$("#fC").value=c.config;
-  $("#fGo").onclick=e=>act(e.currentTarget,async()=>{S=await api("/api/run",{clinics:+$("#fN").value,rounds:+$("#fR").value,strategy:$("#fS").value,config:$("#fC").value,attacker:$("#fA").checked});diagState={result:null,verify:null,tampered:false};provData=null;provSel=null;selBlock=null;tab="dashboard";render();toast("Fédération terminée.")});
+   <label>Configuration<select id="fCfg">${cfgs.map(([k,l])=>`<option value="${k}"${k===F.config?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+   <label>Agrégation<select id="fStr">${opts([["robust","robust (médiane + rejet)"],["fedavg","fedavg (moyenne pondérée)"]],F.strategy)}</select></label>
+   <label>Rounds<input type="number" id="fRounds" min="0" max="12" value="${F.rounds}" style="width:80px"></label>
+   <label class="inline" style="padding-bottom:8px"><input type="checkbox" id="fAtk"${F.attacker?" checked":""}> clinic_3 malveillante</label>
+   <label>Facteur<input type="number" id="fFac" min="1" max="1000" value="${F.factor}" style="width:80px"></label>
+   <label>dès le round<input type="number" id="fFrom" min="1" max="12" value="${F.attackFrom}" style="width:80px"></label>
+   <button class="primary" id="bRun">Lancer une nouvelle fédération</button>
+   <button id="bRound"${S.ready?"":" disabled"}>+ 1 round</button></div>
+   <div class="note" style="margin-top:8px">Astuce : mettez 0 round, puis avancez round par round (« + 1 round ») en arrêtant le registre dans l'onglet « Registre » pour voir la mise en file d'attente.</div></div>
+  <div class="card">${S.ready?`<h3>Configuration ${esc(S.cfg.config)} · ${esc(S.cfg.strategy)}</h3>`+table:'<div class="note">Pas encore de fédération.</div>'}</div>`;
+  const read=()=>{UI.form={config:$("#fCfg").value,strategy:$("#fStr").value,rounds:+$("#fRounds").value,attacker:$("#fAtk").checked,factor:+$("#fFac").value,attackFrom:+$("#fFrom").value};return UI.form};
+  bind("#bRun",async()=>{const f=read();S=await api("/api/run",f);UI.audit=null;UI.diag=null;UI.diagAudit=null;UI.selDecision=null;toast("Fédération terminée");render()});
+  bind("#bRound",async()=>{const f=read();S=await api("/api/round",{attacker:f.attacker,factor:f.factor});render()});
 }
 
 /* ---------- registre ---------- */
 function rLedger(){
-  const B=S.blocks;
-  $("#t-ledger").innerHTML=`<h2>Registre</h2><p class="lead">Chaque bloc contient l'empreinte du précédent : modifier un ancien bloc casse toute la suite. Altérez un bloc pour voir la rupture, ou coupez le registre pour observer la file de reprise.</p>
-  <div class="row" style="margin-bottom:12px">
-   <button id="lVer">Vérifier la chaîne</button><button class="danger" id="lTam">Altérer un bloc</button><button id="lRes">Restaurer</button>
-   <span style="width:12px"></span>
-   <button class="${S.available?"danger":""}" id="lOut">${S.available?"Couper le registre":"Rallumer le registre"}</button><button id="lFlush">Rejouer la file (${S.pending})</button>
-   <button class="danger" id="lRev" title="Révoque le modèle courant">Révoquer le modèle courant</button></div>
-  <div class="grid two"><div><div class="blocks" id="bl">${B.map(b=>{const brk=S.first_bad!==null&&b.index>=S.first_bad;return `<div class="blk ${brk?"brk":""} ${selBlock===b.index?"sel":""}" data-i="${b.index}"><div class="idx">${b.index}</div><div style="flex:1;min-width:0"><span class="op ${b.op}">${b.op}</span> <span class="note">par ${esc(b.identity)}</span><div class="mono" style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.keys.join(", "))}</div></div><code title="hachage">${b.hash.slice(0,8)}</code></div>`}).join("")}</div></div>
-  <div><h3 style="margin-top:0">Détail du bloc</h3><pre id="bd">Sélectionnez un bloc.</pre><p class="note" id="bn"></p></div></div>`;
-  $("#bl").onclick=async e=>{const b=e.target.closest(".blk");if(!b)return;selBlock=+b.dataset.i;try{const j=await api("/api/block?i="+selBlock);$("#bd").textContent=JSON.stringify(j,null,2);$("#bn").textContent=S.first_bad!==null&&selBlock>=S.first_bad?"Ce bloc ne correspond plus à son hachage ou à celui de son prédécesseur.":""}catch(er){toast(er.message,true)}document.querySelectorAll(".blk").forEach(x=>x.classList.toggle("sel",+x.dataset.i===selBlock))};
-  const post=(id,path,body,msg)=>{$(id).onclick=e=>act(e.currentTarget,async()=>{S=await api(path,body??{});render();if(msg)toast(typeof msg==="function"?msg():msg)})};
-  $("#lVer").onclick=()=>toast(S.chain_ok?"Chaîne valide : tous les hachages concordent.":`Chaîne ROMPUE à partir du bloc ${S.first_bad}.`,!S.chain_ok);
-  post("#lTam","/api/ledger/tamper",{},"Bloc altéré : voyez la rupture.");post("#lRes","/api/ledger/restore",{},"Chaîne restaurée.");
-  $("#lOut").onclick=e=>act(e.currentTarget,async()=>{S=await api("/api/outage",{down:S.available});render()});
-  post("#lFlush","/api/flush",{},()=>S.pending?"Registre injoignable : écritures toujours en file.":"File rejouée sans perte ni doublon.");
-  $("#lRev").onclick=e=>act(e.currentTarget,async()=>{S=await api("/api/revoke",{});render();toast("Modèle révoqué : la porte refusera désormais les diagnostics.")});
+  if(needRun())return;
+  const L=S.ledger;
+  if(!L){$("#t-ledger").innerHTML=`<h2>Registre</h2><div class="banner warn"><b>Configuration A</b> : aucun registre. Relancez une fédération en configuration B ou C pour ancrer.</div>`;return}
+  const q=S.queue;
+  const banner=!L.chainOk?`<div class="banner bad"><b>CHAÎNE ALTÉRÉE</b> — ${esc(L.errors.join(" ; "))}. La porte de certification échoue « fermée » : plus aucun diagnostic n'est autorisé tant que le registre n'est pas réparé.</div>`
+    :L.down?`<div class="banner bad"><b>Registre ARRÊTÉ</b> (${S.kind==="fabric"?"passerelle arrêtée":"panne simulée"}). La fédération continue ; les ancrages sont mis en file d'attente durable ; la porte refuse tout diagnostic.</div>`
+    :`<div class="banner ok"><b>${L.kind==="fabric"?"Réseau Fabric en ligne":"Chaîne intègre"}</b>${L.height!=null?` — ${L.height} blocs, tête <code>${esc((L.head||"").slice(0,16))}…</code>`:""}${L.receipts&&L.receipts.checked?` — recoupement : ${L.receipts.checked} accusé(s) de réception des acteurs retrouvés dans le registre`:""}</div>`;
+  const blocks=L.blocks.map(b=>`<div class="blk${L.firstBad!=null&&b.number>=L.firstBad?" brk":""}${UI.block===b.number?" sel":""}" data-i="${b.number}"><span class="idx">#${b.number}</span><span class="op ${esc(b.function)}">${esc(b.function)}</span><span class="note">${esc(b.caller)}</span><span class="note mono">${esc(b.keys[0]||"")}</span><span class="spacer"></span><code>${esc(b.hash.slice(0,10))}…</code></div>`).join("");
+  $("#t-ledger").innerHTML=`<h2>Registre</h2>
+  <p class="lead">${S.kind==="fabric"?"Réseau Hyperledger Fabric réel : 4 organisations, un orderer Raft, endossement par la majorité (3 sur 4). Le client ne peut ni modifier ni supprimer un bloc.":"Registre local : un fichier de blocs chaînés par empreintes, avec les MÊMES règles de contrat que Fabric (149 vecteurs de test communs). Une modification d'un seul octet rompt la chaîne."}</p>
+  ${banner}
+  <div class="card"><div class="row">
+   <button id="bDown" class="danger"${L.down?" disabled":""}>Arrêter le registre</button><button id="bUp"${L.down?"":" disabled"}>Redémarrer</button>
+   <button id="bFlush"${q.pending?"":" disabled"}>Rejouer la file (${q.pending})</button>
+   <button id="bTamper" class="danger"${S.kind==="local"?"":" disabled"} title="${S.kind==="local"?"":"Impossible sur Fabric : c'est son but"}">Falsifier un bloc</button><button id="bRestore"${L.chainOk?" disabled":""}>Restaurer le registre</button>
+   <button id="bRevoke" class="danger">Révoquer le modèle final</button></div></div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>Files d'ancrage (agent de chaque acteur)</h3><table><tr><th>acteur</th><th class="num">en attente</th><th class="num">ancrés</th><th class="num">refusés</th><th class="num">bloqués</th></tr>${q.rows.map(r=>`<tr><td>${esc(r.actor)}</td><td class="num ${r.pending?"warn":""}">${r.pending}</td><td class="num">${r.done}</td><td class="num ${r.rejected?"bad":""}">${r.rejected}</td><td class="num ${r.stuck?"bad":""}">${r.stuck}</td></tr>`).join("")}</table>
+   <div class="note">Une file est durable (SQLite) : un processus qui plante ne perd aucun ancrage. « refusé » : le contrat a dit non (règle violée) ; « bloqué » : trop de tentatives.</div></div>
+   <div class="card"><h3>Contenu (lu par l'auditeur)</h3>${L.summary?`<table>${Object.entries(L.summary).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(typeof v==="object"?JSON.stringify(v):v)}</td></tr>`).join("")}</table>`:`<div class="banner bad">${esc(L.summaryError||"illisible")}</div>`}</div></div>
+  ${S.kind==="local"?`<div class="grid two" style="margin-top:14px"><div class="card"><h3>Chaîne de blocs (cliquer pour détailler)</h3><div class="blocks" id="blocks">${blocks}</div></div>
+   <div class="card"><h3>Bloc ${UI.block!=null?"#"+UI.block:""}</h3>${UI.blockData?`<pre>${esc(JSON.stringify(UI.blockData,null,2))}</pre>`:'<div class="note">Sélectionnez un bloc : on y voit l\'appelant (identité), la fonction du contrat, les arguments, les écritures et le chaînage (previousHash).</div>'}</div></div>`
+   :`<div class="card" style="margin-top:14px"><h3>Blocs</h3><div class="note">Sur Fabric, les blocs sont conservés par les pairs : voir <code>docs/FABRIC.md</code> (commandes <code>peer channel getinfo</code>, ou <code>./cc.sh aggregator query GetSummary …</code>).</div></div>`}`;
+  bind("#bDown",async()=>{S=await api("/api/outage",{down:true});render()});
+  bind("#bUp",async()=>{S=await api("/api/outage",{down:false});render()});
+  bind("#bFlush",async()=>{S=await api("/api/flush",{});render()});
+  bind("#bTamper",async()=>{const r=await api("/api/tamper",{target:"ledger"});S=r.state;toast(r.message,true);render()});
+  bind("#bRestore",async()=>{const r=await api("/api/restore",{target:"ledger"});S=r.state;toast("Registre restauré");render()});
+  bind("#bRevoke",async()=>{S=await api("/api/revoke",{});render()});
+  const bl=$("#blocks");if(bl)bl.onclick=async e=>{const b=e.target.closest(".blk");if(!b)return;try{UI.block=+b.dataset.i;UI.blockData=await api("/api/block?i="+UI.block);render()}catch(x){toast(x.message,true)}};
 }
 
-/* ---------- provenance ---------- */
-async function loadProv(id){try{provId=id;provData=await api("/api/provenance?decision="+id);provSel=null;render()}catch(e){toast(e.message,true)}}
+/* ---------- provenance & audit ---------- */
+function nodeOk(rep,id){const cs=rep.checks.filter(c=>c.node===id);return{ok:cs.every(c=>c.ok),bad:cs.filter(c=>!c.ok)}}
+function nodeBox(cls,head,body,st){return `<div class="node ${cls||""}${st&&!st.ok?" bad":""}"><div class="h">${head}</div>${body||""}${st&&!st.ok?`<div class="bad" style="margin-top:6px">${st.bad.map(c=>"✘ "+esc(c.label)+" — "+esc(c.detail)).join("<br>")}</div>`:""}</div>`}
+function treeHtml(rep){
+  const t=rep.tree,parts=[];
+  if(t.decision){const d=t.decision,st=nodeOk(rep,"decision");
+    parts.push(nodeBox("dec",`<span class="${st.ok?"ok":"bad"}">${st.ok?"✔":"✘"}</span><b>Décision ${esc(d.id)}</b><span class="chip">${esc(d.clinicId)}</span><span class="chip">${esc(S.classes[d.predictedClass]||d.predictedClass)} ${pct(d.probability)}</span><span class="chip ${d.status==="validated"?"k":d.status==="rejected"?"r":"w"}">${esc(d.status)}</span>`,
+      `<div class="note">pseudonyme <code>${esc(d.casePseudonym)}</code> · tx <code>${esc(d.txId.slice(0,16))}…</code> · empreinte de l'explication <code>${esc(d.explanationHash.slice(0,16))}…</code></div>`,st))}
+  if(t.model){const m=t.model,st=nodeOk(rep,"model");
+    parts.push(nodeBox("",`<span class="${st.ok?"ok":"bad"}">${st.ok?"✔":"✘"}</span><b>Modèle ${sh(m.hash,16)}</b><span class="chip ${m.status==="certified"?"k":"r"}">${esc(m.status)}</span>${m.round!=null?`<span class="chip">round ${m.round}</span>`:""}`,m.revokedReason?`<div class="bad">révoqué : ${esc(m.revokedReason)}</div>`:"",st))}
+  (t.rounds||[]).forEach(r=>{const st=nodeOk(rep,"round:"+r.round);
+    const cs=r.contributions.map(c=>{const cst=nodeOk(rep,`contribution:${r.round}:${c.clinicId}`);
+      const cls=c.status==="rejected"?"r":(cst.ok?"k":"r");
+      return `<span class="chip ${cls}" title="${esc(c.reason||"")}">${cst.ok&&c.anchored!==false?"✔":c.anchored===false?"·":"✘"} ${esc(c.clinicId)}${c.status==="rejected"?" écartée":""}${c.nSamples?` · n=${c.nSamples}`:""}${c.signatureOk?" · signée":""}</span>`}).join("");
+    parts.push(nodeBox("",`<span class="${st.ok?"ok":"bad"}">${st.ok?"✔":"✘"}</span><b>Round ${r.round}</b><span class="chip">${esc(r.strategy||"")}</span><span class="chip">précision ${pct(r.metrics.accuracy)}</span><span class="note">modèle ${sh(r.modelHash)}</span>`,
+      `<div style="margin-top:6px">${cs}</div>${r.rejected.length?`<div class="note bad">${r.rejected.map(x=>esc(x.clinicId)+" : "+esc(x.reason)).join("<br>")}</div>`:""}`,st))});
+  return `<div class="tree">${parts.join('<div class="link"></div>')}</div>`}
+function auditHtml(rep){
+  const bad=rep.checks.filter(c=>!c.ok),ok=rep.verdict==="VERIFIED";
+  return `<div class="banner ${ok?"ok":"bad"}"><b>${ok?"VÉRIFIÉ":"ANOMALIE"}</b> — ${rep.checks.length} contrôles en ${rep.elapsedMs} ms, sans réentraîner quoi que ce soit.${bad.length?`<ul style="margin:6px 0 0 18px">${bad.map(c=>`<li><b>${esc(c.label)}</b> (${esc(c.node)}) — ${esc(c.detail)}</li>`).join("")}</ul>`:""}</div>
+  ${treeHtml(rep)}
+  <details><summary>Les ${rep.checks.length} contrôles</summary><div class="wrap"><table><tr><th></th><th>nœud</th><th>contrôle</th><th>détail</th></tr>${rep.checks.map(c=>`<tr><td class="${c.ok?"ok":"bad"}">${c.ok?"✔":"✘"}</td><td><code>${esc(c.node)}</code></td><td>${esc(c.label)}</td><td class="note">${esc(c.detail)}</td></tr>`).join("")}</table></div></details>`}
 function rProv(){
-  const opts=S.decisions.map(d=>`<option>${d}</option>`).join("");
-  let body='<p class="note">Aucune provenance chargée : produisez un diagnostic (onglet Diagnostic) ou cliquez sur un round du tableau de bord.</p>';
-  if(provData){
-    const nodes=[];let n=provData.model,i=0;
-    const dec=provData.decision;
-    let html='<div class="tree">';
-    if(dec){html+=`<div class="node dec" data-k="d"><h4>Décision <code>${esc(dec.decision_id)}</code> — ${esc(dec.clinic)}</h4><div class="note">cas ${esc(dec.case)} · probabilité ${dec.probability} · tx ${sh(provData.txid,10)}</div></div><div class="link"></div>`}
-    while(n){const k="m"+i;nodes.push([k,n]);
-      html+=`<div class="node ${provSel===k?"sel":""}" data-k="${k}"><h4>Round ${n.round} — modèle ${sh(n.fingerprint,14)}</h4><div class="note">${esc(n.strategy)} · précision ${(n.metrics.accuracy??0).toFixed(3)} · tx ${sh(n.txid,10)}</div><div style="margin-top:6px">${n.contributions.map(c=>`<span class="chip ${c.status==="kept"?"k":"r"}" title="${c.status==="kept"?"retenue":"écartée : "+esc(c.reason)+" (score "+(+c.score).toExponential(2)+")"}">${esc(c.clinic)} ${c.status==="kept"?"✔":"✘ écartée"}</span>`).join("")||'<span class="note">modèle initial (genèse)</span>'}</div></div>`;
-      n=n.parent;i++;if(n)html+='<div class="link"></div>'}
-    html+="</div>";
-    const detail=provSel==="d"?dec:(nodes.find(x=>x[0]===provSel)||[])[1];
-    body=`<div class="grid two"><div>${html}</div><div><h3 style="margin-top:0">Détail</h3><pre>${detail?esc(JSON.stringify(detail,(k,v)=>k==="parent"?undefined:v,2)):"Cliquez sur un nœud."}</pre><p class="note">Lecture : du diagnostic vers le haut, chaque flèche pointe vers le modèle parent. Les cliniques en rouge ont été écartées de l'agrégation et ce rejet est lui-même ancré.</p></div></div>`;
-    window._nodes=nodes;
-  }
-  $("#t-prov").innerHTML=`<h2>Arbre de provenance</h2><p class="lead">Du diagnostic jusqu'au modèle initial, avec les cliniques contributrices de chaque round.</p>
-  <div class="row" style="margin-bottom:14px"><label>Décision<select id="pD"><option value="">—</option>${opts}</select></label></div>${body}`;
-  $("#pD").value=provId;$("#pD").onchange=e=>e.target.value&&loadProv(e.target.value);
-  document.querySelectorAll("#t-prov .node").forEach(el=>el.onclick=()=>{provSel=el.dataset.k;render()});
+  if(needRun())return;
+  if(!S.ledger){$("#t-prov").innerHTML=`<h2>Provenance & audit</h2><div class="banner warn"><b>Configuration A</b> : pas de registre, donc rien à vérifier. C'est précisément la limite que la configuration B/C lève.</div>`;return}
+  const opts=[...S.decisions.map(d=>[`d:${d.id}`,`Décision ${d.id} (${d.clinic}, ${d.label})`]),["final","Modèle final de la fédération"],...S.rounds.map(r=>[`m:${r.modelHash}`,`Modèle du round ${r.round}`])];
+  $("#t-prov").innerHTML=`<h2>Provenance & audit</h2>
+  <p class="lead">À partir d'une décision (ou d'un modèle), l'auditeur remonte l'arbre <b>décision → modèle → rounds → contributions des cliniques</b> et vérifie, à chaque nœud, que le fichier conservé hors chaîne a bien l'empreinte ancrée, et que chaque contribution porte une signature valide.</p>
+  <div class="card"><div class="row"><label>Sujet de l'audit<select id="aSel">${opts.map(([v,l])=>`<option value="${esc(v)}"${v===UI.auditKey?" selected":""}>${esc(l)}</option>`).join("")}</select></label><button class="primary" id="bAudit">Auditer</button></div>
+  <div class="note" style="margin-top:6px">Pour voir l'audit détecter une falsification : onglet « Diagnostic », produire une décision, l'altérer, puis revenir ici.</div></div>
+  <div style="margin-top:14px">${UI.audit?auditHtml(UI.audit):'<div class="note">Choisissez un sujet et lancez l\'audit.</div>'}</div>`;
+  $("#aSel").onchange=e=>{UI.auditKey=e.target.value};
+  bind("#bAudit",async()=>{const k=$("#aSel").value;UI.auditKey=k;
+    const url=k.startsWith("d:")?"/api/audit?decision="+encodeURIComponent(k.slice(2)):k.startsWith("m:")?"/api/audit?model="+k.slice(2):"/api/audit";
+    UI.audit=await api(url);render()});
 }
 
 /* ---------- diagnostic ---------- */
 function rDiag(){
-  const R=diagState.result;
-  let out="";
-  if(R){
-    if(R.refused){out=`<div class="result refuse"><h3 style="margin:0 0 6px;color:var(--bad)">✘ Diagnostic refusé par la porte de certification</h3><div>${esc(R.reason)}</div><p class="note">Rien n'a été ancré. Le modèle chargé n'a aucun round correspondant dans le registre.</p></div>`}
-    else{const d=R.decision,ex=R.explanation,cs=Object.entries(ex.contributions),m=Math.max(...cs.map(([,v])=>Math.abs(v)),1e-9);
-      out=`<div class="result good"><h3 style="margin:0 0 6px;color:var(--ok)">✔ Modèle certifié — diagnostic produit</h3>
-      <div class="grid two"><div><div class="note">Probabilité</div><div style="font-size:26px;font-weight:750">${(d.probability*100).toFixed(1)} %</div><div class="gauge"><i style="width:${d.probability*100}%"></i></div>
-      <table><tr><td>Cas (pseudonyme)</td><td><code>${esc(d.case)}</code></td></tr><tr><td>Modèle</td><td>${sh(d.model_fp,16)}</td></tr><tr><td>Explication</td><td>${sh(d.explanation_fp,16)}</td></tr><tr><td>Transaction</td><td>${R.txid?sh(R.txid,16):'<span class="warn">en file (registre indisponible)</span>'}</td></tr></table></div>
-      <div><div class="note">Contribution de chaque caractéristique à la décision</div>${cs.map(([k,v])=>`<div class="bar"><span class="n">${k}</span><span class="t"><u></u><i style="${v>=0?`left:50%;width:${Math.abs(v)/m*50}%;background:var(--ok)`:`right:50%;width:${Math.abs(v)/m*50}%;background:var(--bad)`}"></i></span><span class="x">${v.toFixed(3)}</span></div>`).join("")}</div></div>
-      <div class="row" style="margin-top:12px"><button id="dVer">Vérifier l'intégrité de l'explication</button><button class="danger" id="dTam">Falsifier l'explication stockée</button><button id="dRes">Restaurer l'original</button><button id="dProv">Voir la provenance →</button></div>
-      ${diagState.verify?`<div class="result ${diagState.verify.ok?"good":"refuse"}" style="margin-top:12px"><b>${diagState.verify.ok?"✔ Explication intègre":"✘ FALSIFICATION DÉTECTÉE : "+esc(diagState.verify.reason)}</b><div class="mono" style="margin-top:6px">ancrée : ${esc(diagState.verify.anchored)}<br>actuelle : ${esc(diagState.verify.actual)}</div></div>`:""}</div>`}
-  }
-  $("#t-diag").innerHTML=`<h2>Diagnostic</h2><p class="lead">Avant tout diagnostic, la porte recalcule l'empreinte du modèle chargé et interroge le registre. Essayez avec un modèle entraîné hors fédération, après avoir coupé le registre ou révoqué le modèle.</p>
-  <div class="card"><div class="row">
-   <label>Clinique<select id="gC">${S.names.map(n=>`<option>${n}</option>`).join("")}</select></label>
-   <label>Patient<input id="gP" value="patient-42" style="width:140px"></label>
-   <label>Cas n°<input id="gS" type="number" value="0" min="0" max="999" style="width:80px"></label>
-   <label>Modèle chargé<select id="gM"><option value="certified">Modèle de la fédération</option><option value="outsider">Modèle entraîné hors fédération</option></select></label>
-   <button class="primary" id="gGo">Diagnostiquer</button></div>
-   <p class="note" style="margin:10px 0 0">Les identifiants patients ne quittent jamais la clinique : seul un pseudonyme (HMAC) est inscrit.</p></div>${out}`;
-  $("#gGo").onclick=e=>act(e.currentTarget,async()=>{const j=await api("/api/diagnose",{clinic:$("#gC").value,patient:$("#gP").value,sample:+$("#gS").value,model:$("#gM").value});S=j.state;diagState={result:j,verify:null};render()});
-  const id=R&&!R.refused?R.decision_id:null;
-  if(id){
-    $("#dVer").onclick=e=>act(e.currentTarget,async()=>{diagState.verify=await api("/api/explanation/verify",{id});render()});
-    $("#dTam").onclick=e=>act(e.currentTarget,async()=>{S=await api("/api/explanation/tamper",{id});diagState.verify=await api("/api/explanation/verify",{id});render()});
-    $("#dRes").onclick=e=>act(e.currentTarget,async()=>{S=await api("/api/explanation/restore",{id});diagState.verify=await api("/api/explanation/verify",{id});render()});
-    $("#dProv").onclick=()=>{tab="prov";loadProv(id)};
-  }
+  if(needRun())return;
+  const D=UI.dform,r=UI.diag,sel=S.decisions.find(d=>d.id===UI.selDecision)||S.decisions[S.decisions.length-1];
+  const gate=r?`<div class="banner ${r.refused?"bad":"ok"}"><b>Porte de certification (${esc(r.gate.mode==="ledger"?"interroge le registre":"fichiers locaux, sans preuve")}) : ${r.refused?"REFUS":"AUTORISÉ"}</b><br>${esc(r.gate.reason)}<br><span class="note">modèle ${sh(r.modelHash,16)}${r.usedModel==="rogue"?" — modèle entraîné HORS fédération":""}</span></div>`:"";
+  let res="";
+  if(r&&!r.refused){const d=r.decision,e=r.explanation;
+    res=`<div class="grid two"><div class="card"><h3>Prédiction</h3><h4>${esc(e.predicted_label)} — ${pct(d.probability)}</h4>${hbars(r.classes.map((c,i)=>({n:c,v:r.proba[i]})))}<div class="note">Réalité (jeu de test simulé) : <b>${esc(r.truth)}</b> · patient ${esc(r.row)} · pseudonyme <code>${esc(d.case_pseudonym)}</code></div></div>
+    <div class="card"><h3>Explication (contribution de chaque variable)</h3>${hbars(e.contributions.map(c=>({n:`${c.feature} = ${c.value.toFixed(2)}`,v:c.contribution,signed:true})),{fmt:v=>(v>0?"+":"")+v.toFixed(2)})}<div class="note">Stockée hors chaîne ; son <b>empreinte</b> est ancrée avec la décision.</div></div></div>
+    <div class="card"><h3>Décision ${esc(d.decision_id)}</h3><div class="note">modèle round ${d.model_round} · empreinte de l'explication <code>${esc(d.explanation_hash.slice(0,20))}…</code> · ancrage : <b>${r.job?esc(r.job.status):"non ancré (config A/B)"}</b>${r.job&&r.job.txId?` · tx <code>${esc(r.job.txId.slice(0,16))}…</code>`:""}</div></div>`}
+  const list=S.decisions.map(d=>`<tr class="click${sel&&sel.id===d.id?" sel":""}" data-id="${esc(d.id)}"><td><code>${esc(d.id)}</code></td><td>${esc(d.clinic)}</td><td>${esc(d.label)} ${pct(d.probability)}</td><td><span class="chip ${d.validation==="validated"?"k":d.validation==="rejected"?"r":"w"}">${esc(d.validation)}</span></td><td>${d.tampered.map(t=>`<span class="chip r">${esc(t)} modifiée</span>`).join("")}</td></tr>`).join("");
+  const actions=sel?`<div class="card"><h3>Actions sur la décision ${esc(sel.id)}</h3><div class="row">
+    <button class="danger" data-act="t-explanation">Altérer l'explication</button><button class="danger" data-act="t-decision">Altérer le fichier de décision</button><button data-act="restore">Restaurer</button>
+    <button class="primary" data-act="verify">Vérifier (audit)</button>
+    <button data-act="v-ok">Valider (clinique émettrice)</button><button data-act="v-other">Valider depuis une autre clinique</button></div>
+    ${UI.diagAudit&&UI.diagAudit.id===sel.id?`<div style="margin-top:12px">${auditHtml(UI.diagAudit.rep)}</div>`:""}</div>`:"";
+  $("#t-diag").innerHTML=`<h2>Diagnostic d'un patient</h2>
+  <p class="lead">Avant tout diagnostic, la clinique soumet l'empreinte de son modèle au registre : <b>certifié → autorisé ; inconnu, révoqué ou registre injoignable → refusé</b> (la porte « échoue fermée »). Le « nouveau patient » est une ligne du jeu de test synthétique, jamais vue à l'entraînement.</p>
+  <div class="card"><div class="row"><label>Clinique<select id="dClinic">${S.clinics.map(c=>`<option${c===D.clinic?" selected":""}>${c}</option>`).join("")}</select></label>
+   <label>Patient (1 à ${S.nTest})<input type="number" id="dRow" min="1" max="${S.nTest}" value="${D.row}" style="width:100px"></label>
+   <label>Modèle chargé<select id="dModel"><option value="certified"${D.model==="certified"?" selected":""}>modèle de la fédération</option><option value="rogue"${D.model==="rogue"?" selected":""}>modèle externe (entraîné hors fédération)</option></select></label>
+   <button class="primary" id="bDiag">Diagnostiquer</button></div></div>
+  <div style="margin-top:14px">${gate}${res}</div>
+  ${S.decisions.length?`<div class="card" style="margin-top:14px"><h3>Décisions de la session</h3><div class="wrap"><table><tr><th>identifiant</th><th>clinique</th><th>diagnostic</th><th>validation</th><th>état des fichiers</th></tr>${list}</table></div></div><div style="margin-top:14px">${actions}</div>`:""}`;
+  const rd=()=>{UI.dform={clinic:$("#dClinic").value,row:+$("#dRow").value,model:$("#dModel").value};return UI.dform};
+  bind("#bDiag",async()=>{const f=rd();const out=await api("/api/diagnose",f);S=out.state;UI.diag=out;if(!out.refused)UI.selDecision=out.decision.decision_id;UI.diagAudit=null;render()});
+  document.querySelectorAll("#t-diag tr.click").forEach(tr=>tr.onclick=()=>{UI.selDecision=tr.dataset.id;render()});
+  document.querySelectorAll("#t-diag [data-act]").forEach(b=>b.onclick=function(){act(this,async()=>{
+    const id=sel.id,a=this.dataset.act;
+    if(a==="t-explanation"||a==="t-decision"){const o=await api("/api/tamper",{target:a.slice(2),id});S=o.state;toast(o.message,true)}
+    else if(a==="restore"){for(const t of sel.tampered){S=(await api("/api/restore",{target:t,id})).state}}
+    else if(a==="verify"){if(!S.ledger)throw new Error("Pas de registre dans cette configuration");UI.diagAudit={id,rep:await api("/api/audit?decision="+encodeURIComponent(id))}}
+    else if(a==="v-ok"){const o=await api("/api/validate",{id,status:"validated"});S=o.state;toast(o.job&&o.job.status==="done"?"Statut « validé » ancré":"Refusé : "+(o.job&&o.job.error),o.job&&o.job.status!=="done")}
+    else if(a==="v-other"){const other=S.clinics.find(c=>c!==sel.clinic);const o=await api("/api/validate",{id,status:"rejected",by:other});S=o.state;toast(o.job&&o.job.status==="done"?"Ancré (inattendu)":`${other} : refusé par le contrat — ${o.job&&o.job.error}`,true)}
+    render()})});
 }
 
 /* ---------- scénarios ---------- */
-const SC=[[1,"Nominal","3 cliniques, 5 rounds, un diagnostic ancré avec modèle et explication, provenance complète."],[2,"Explication falsifiée","Le texte de l'explication est modifié après coup : l'empreinte recalculée trahit la retouche."],[3,"Modèle non certifié","Un modèle entraîné hors fédération remplace le modèle déployé : la porte le refuse."],[4,"Clinique malveillante","5 cliniques, 1 empoisonne ses mises à jour : écartée et rejet ancré ; comparée à la moyenne simple."],[5,"Indisponibilité et audit","Le registre s'arrête pendant un round : file de reprise sans perte, puis audit complet."]];
+const SCN=[["nominal","1. Nominal","Fédération, diagnostic certifié, empreintes ancrées, audit vérifié."],["falsified_explanation","2. Explication falsifiée","L'explication est retouchée après sa remise : la vérification le signale, même si le falsificateur corrige aussi le fichier de décision."],["uncertified_model","3. Modèle non certifié","Un modèle entraîné hors fédération remplace le modèle déployé : la porte refuse. Puis révocation d'un vrai modèle."],["malicious_clinic","4. Clinique malveillante","clinic_3 empoisonne ses mises à jour : robust l'écarte (rejet ancré), fedavg l'intègre ; fichier substitué en transit."],["outage","5. Panne du registre","Le registre s'arrête pendant deux rounds : mise en file, rejeu, aucune perte, audit complet."]];
 function rSc(){
-  $("#t-sc").innerHTML=`<h2>Scénarios de démonstration</h2><p class="lead">Les cinq scénarios du sujet, exécutés pour de vrai sur le prototype. Après un scénario, explorez l'état résultant dans les autres onglets.</p>
-  <div class="grid two">${SC.map(([n,t,d])=>{const r=scLogs[n];return `<div class="card sc"><h4>${n}. ${t}</h4><div class="note">${d}</div><div><button class="primary" data-n="${n}">Exécuter</button></div><div class="console" id="c${n}">${r?r.log.map(l=>`<div class="${l.t}">${esc(l.msg)}</div>`).join(""):'<div class="info">En attente d\'exécution…</div>'}</div>${r?`<div class="verdict ${r.pass?"ok":"bad"}">${r.pass?"✔ Scénario validé":"✘ Écart constaté"}</div>`:""}</div>`}).join("")}</div>
-  <div style="margin-top:14px"><button id="scAll">Tout exécuter</button></div>`;
-  document.querySelectorAll("#t-sc button[data-n]").forEach(b=>b.onclick=()=>runSc(+b.dataset.n,b));
-  $("#scAll").onclick=async e=>{const b=e.currentTarget;for(const [n] of SC){await runSc(n,null)}toast("Les 5 scénarios ont été exécutés.")};
-}
-async function runSc(n,btn){
-  await act(btn,async()=>{const c=$("#c"+n);c.innerHTML='<div class="info">Exécution…</div>';
-    const j=await api("/api/scenario",{n});S=j.state;scLogs[n]=j;
-    diagState={result:null,verify:null};provData=null;selBlock=null;
-    c.innerHTML="";for(const l of j.log){const d=document.createElement("div");d.className=l.t;d.textContent=l.msg;c.appendChild(d);c.scrollTop=1e9;await new Promise(r=>setTimeout(r,110))}
-    render()});
+  $("#t-sc").innerHTML=`<h2>Les cinq scénarios du sujet</h2><p class="lead">Chaque scénario s'exécute dans un espace isolé, avec le vrai pipeline, et vérifie ses propres conclusions (✔ / ✘). ${S&&S.kind==="fabric"?"Sur Fabric, comptez 1 à 3 minutes par scénario (chaque bloc est validé en ≈ 2 s).":""}</p>
+  <div class="grid two">${SCN.map(([id,t,d])=>{const r=UI.sc[id];return `<div class="card sc"><h4>${esc(t)} ${r?`<span class="chip ${r.passed?"k":"r"}">${r.passed?"RÉUSSI":"ÉCHEC"} · ${r.seconds} s</span>`:""}</h4><div class="note">${esc(d)}</div>
+   <div style="margin:8px 0"><button class="primary small" data-sc="${id}">Exécuter</button></div>
+   ${r?r.steps.map(s=>`<div class="step"><span class="m ${s.ok?"ok":"bad"}">${s.ok?"✔":"✘"}</span><div>${esc(s.label)}${s.detail?`<div class="d">${esc(s.detail)}</div>`:""}</div></div>`).join(""):""}
+   ${r&&r.curve?lineChart(Object.entries(r.curve).map(([k,v],i)=>({name:k,color:i?"var(--bad)":"var(--ok)",pts:v.map((y,x)=>({x,y,t:`${k} round ${x} : ${pct(y)}`}))})),{h:180}):""}</div>`}).join("")}</div>`;
+  document.querySelectorAll("#t-sc [data-sc]").forEach(b=>b.onclick=function(){act(this,async()=>{const id=this.dataset.sc;const o=await api("/api/scenario",{id});S=o.state;UI.sc[id]=o;render()})});
 }
 
 /* ---------- mesures ---------- */
 async function rBench(){
-  if(!BENCH)try{BENCH=await api("/api/bench")}catch(e){BENCH=[]}
-  const B=BENCH;
-  if(!B.length){$("#t-bench").innerHTML='<h2>Mesures</h2><p class="lead">Aucun résultat : lancez <code>python -m measures.benchmark 5</code>.</p>';return}
-  const sizes=[...new Set(B.map(r=>r.params))],colors={A:"var(--muted)",B:"var(--accent)",C:"var(--accent2)"};
-  const byte=B.filter(r=>r.config==="C").map(r=>({l:r.params+" param.",v:+r.bytes_per_round_median,t:r.bytes_per_round_median+" octets"}));
-  const time=sizes.flatMap(s=>["A","B","C"].map(c=>{const r=B.find(x=>x.params===s&&x.config===c);return {l:c,l2:s+" p.",v:+r.round_s_median*1000,c:colors[c],t:`config ${c} : ${(+r.round_s_median*1000).toFixed(2)} ms/round`}}));
-  const prov=B.filter(r=>r.config==="C").map(r=>({l:r.params+" param.",v:+r.provenance_s_median*1e6,t:(+r.provenance_s_median*1e6).toFixed(0)+" µs"}));
-  $("#t-bench").innerHTML=`<h2>Mesures</h2><p class="lead">Issues de <code>measures/results.csv</code> (médiane sur 5 répétitions, 10 rounds, registre local).</p>
-  <div class="grid two"><div class="card"><h3 style="margin-top:0">Octets écrits par round (config C)</h3>${barChart(byte,{fmt:v=>Math.round(v)})}<p class="note">Presque constant quand le modèle passe de 9 à 8 193 paramètres : on n'écrit que des empreintes.</p></div>
-  <div class="card"><h3 style="margin-top:0">Durée d'un round (ms)</h3>${barChart(time,{fmt:v=>v.toFixed(1)})}<div class="legend"><span><i style="background:var(--muted)"></i>A fédération seule</span><span><i style="background:var(--accent)"></i>B modèles</span><span><i style="background:var(--accent2)"></i>C contributions + porte</span></div><p class="note">Le surcoût ici inclut des écritures fichier et SQLite : il ne préjuge pas des performances de Fabric.</p></div>
-  <div class="card"><h3 style="margin-top:0">Temps de reconstitution d'une provenance (µs)</h3>${barChart(prov,{fmt:v=>Math.round(v)})}</div></div>`;
+  const el=$("#t-bench");
+  if(!UI.bench){el.innerHTML='<h2>Mesures</h2><div class="note">Chargement…</div>';try{UI.bench=await api("/api/bench")}catch(e){UI.bench={available:false}}}
+  const B=UI.bench;
+  if(!B.available){el.innerHTML=`<h2>Mesures</h2><div class="banner warn">Aucune mesure disponible. Lancez : <code>python -m measures.run_measures</code> (≈ 2 minutes) puis rechargez cette page.</div>`;return}
+  const tbl=(rows,cols)=>`<div class="wrap"><table><tr>${cols.map(c=>`<th class="${c[2]?"num":""}">${esc(c[0])}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]?"num":""}">${c[1](r)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  const f=(v,d=1)=>v==null?"—":Number(v).toFixed(d);
+  const sec=[];
+  if(B.overhead)sec.push(`<div class="card"><h3>Surcoût par round (configurations A / B / C)</h3>${tbl(B.overhead,[["configuration",r=>esc(r.label)],["durée / round (médiane)",r=>f(r.roundMs)+" ms",1],["dont registre",r=>f(r.anchoringMs)+" ms",1],["tx / round",r=>f(r.txsPerRound,1),1],["octets / round",r=>fmtB(Math.round(r.wireBytesPerRound)),1],["surcoût vs A",r=>r.overheadPct==null?"—":(r.overheadPct>=0?"+":"")+f(r.overheadPct)+" %",1]])}<div class="note">${esc(B.overheadNote||"")}</div>${B.signatures?`<div class="note">Signature Ed25519 : ${f(B.signatures.signMicroseconds,0)} µs · vérification : ${f(B.signatures.verifyMicroseconds,0)} µs (médiane de ${B.signatures.n}).</div>`:""}</div>`);
+  if(B.bytesVsModelSize)sec.push(`<div class="card"><h3>Octets envoyés au registre par round selon la taille du modèle</h3>${tbl(B.bytesVsModelSize,[["paramètres",r=>r.nParams.toLocaleString("fr"),1],["poids du modèle (float32)",r=>fmtB(r.modelBytes),1],["octets ancrés / round",r=>fmtB(Math.round(r.anchoredBytesPerRound)),1],["rapport",r=>(r.anchoredBytesPerRound/r.modelBytes*100).toFixed(r.modelBytes>1e5?4:1)+" %",1]])}<div class="note">Constant : on ancre des empreintes de 32 octets, jamais les poids. Avec 21 paramètres l'ancrage pèse plus que le modèle lui-même (84 octets) ; dès quelques milliers de paramètres il devient négligeable.</div></div>`);
+  if(B.provenanceVsDepth)sec.push(`<div class="card"><h3>Temps de reconstruction de la provenance selon la profondeur</h3>${lineChart([{name:"audit complet (ms)",color:"var(--accent)",pts:B.provenanceVsDepth.map(r=>({x:r.depth,y:r.ms,t:`${r.depth} rounds : ${f(r.ms,1)} ms, ${r.checks} contrôles`}))}],{ymax:Math.ceil(Math.max(...B.provenanceVsDepth.map(r=>r.ms))*1.2/5)*5||5,fmt:v=>v.toFixed(0),h:200})}<div class="note">Abscisse : nombre de rounds remontés. Sans réentraînement : on relit et on recalcule des empreintes.</div></div>`);
+  const row=[];
+  if(B.falsification)row.push(`<div class="card"><h3>Détection des falsifications</h3>${tbl(B.falsification.cases,[["couche",r=>esc(r.layer||"")],["falsification",r=>esc(r.label)],["essais",r=>r.trials,1],["détectées",r=>r.detected,1]])}<div class="banner ${B.falsification.rate===1?"ok":"bad"}" style="margin-top:10px"><b>Taux de détection : ${(B.falsification.rate*100).toFixed(1)} %</b> (${B.falsification.detected}/${B.falsification.trials}) · fausses alertes : ${B.falsification.falseAlarms||0}/${B.falsification.controls||0} audits de contrôle</div></div>`);
+  if(B.gate)row.push(`<div class="card"><h3>Porte de certification</h3><table><tr><th>modèles certifiés testés</th><td>${B.gate.certifiedTrials}</td></tr><tr><th>faux refus (certifié refusé à tort)</th><td>${B.gate.falseRefusals}</td></tr><tr><th>faux accords (non certifié autorisé)</th><td>${B.gate.falseAccepts} / ${B.gate.uncertifiedTrials}</td></tr><tr><th>modèle révoqué : refusé</th><td>${B.gate.revokedRefused||0} / ${B.gate.revokedTrials||0}</td></tr><tr><th>refus pendant une panne (par conception)</th><td>${B.gate.outageRefusals} / ${B.gate.outageTrials}</td></tr><tr><th>reprise normale après la panne</th><td>${B.gate.recoveredAfterOutage?"oui":"non"}</td></tr></table><div class="note">Un refus pendant une panne est le coût assumé du mode « fermé » : disponibilité contre preuve.</div></div>`);
+  if(row.length)sec.push(`<div class="grid two">${row.join("")}</div>`);
+  if(B.ledgerGrowth)sec.push(`<div class="card"><h3>Croissance du registre</h3>${lineChart([{name:"octets",color:"var(--accent2)",pts:B.ledgerGrowth.map(r=>({x:r.round,y:r.bytes,t:`round ${r.round} : ${r.blocks} blocs, ${fmtB(r.bytes)}`}))}],{ymax:Math.max(...B.ledgerGrowth.map(r=>r.bytes)),fmt:v=>fmtB(Math.round(v)),h:200})}<div class="note">≈ ${fmtB(Math.round(B.ledgerGrowthPerRound||0))} par round (3 contributions signées + 1 round) : croissance linéaire.</div></div>`);
+  const utilNote=U=>{const g=(k,q)=>U.rows.filter(r=>r.group===k&&r.kind===q);const il=g("iid","local").map(r=>r.accuracy),fi=g("iid","federated")[0],nl=g("noniid","local").map(r=>r.f1Macro),nf=g("noniid","federated")[0];
+    if(!il.length||!fi||!nl.length||!nf)return "";return `Équilibré : un modèle local suffit presque (précision ${f(Math.min(...il)*100)}–${f(Math.max(...il)*100)} % contre ${f(fi.accuracy*100)} % pour le fédéré) ; la fédération apporte la confidentialité à précision égale au centralisé. Déséquilibré : le F1 macro des modèles locaux tombe à ${f(Math.min(...nl),2)}–${f(Math.max(...nl),2)} contre ${f(nf.f1Macro,2)} pour le fédéré. Sous attaque : fedavg s'effondre, robust écarte la clinique (rejet ancré).`};
+  if(B.utility){
+    const titles={iid:"Patients répartis de façon équilibrée (données fournies)",attack:"Une clinique malveillante (inverse ses poids ×10)",noniid:"Patients répartis de façon déséquilibrée : chaque clinique voit surtout une classe (80 / 10 / 10 %)"};
+    const groups=["iid","attack","noniid"].map(g=>{const rows=B.utility.rows.filter(r=>r.group===g);return rows.length?`<p style="margin:14px 0 6px"><b>${titles[g]}</b></p>${tbl(rows,[["modèle",r=>esc(r.label)],["précision",r=>f(r.accuracy*100)+" %",1],["F1 macro",r=>f(r.f1Macro,3),1],["log-loss",r=>f(r.logLoss,3),1]])}`:""}).join("");
+    sec.push(`<div class="card"><h3>Utilité du modèle (jeu de test : ${B.utility.testSize} patients)</h3>${groups}<div class="note">${utilNote(B.utility)}</div></div>`);
+  }
+  if(B.fabric){
+    if(!B.fabric.available)sec.push(`<div class="card"><h3>Réseau Fabric réel</h3><div class="note">Non mesuré : ${esc(B.fabric.reason||"")}. Lancez <code>python -m measures.run_measures --fabric</code> avec la passerelle démarrée.</div></div>`);
+    else{const b=B.fabric.blocking,d=B.fabric.deferred;sec.push(`<div class="card"><h3>Réseau Fabric réel (4 organisations, validation par la majorité)</h3><div class="wrap"><table><tr><th>mode</th><th class="num">durée d'un round</th><th>détail</th></tr><tr><td>bloquant : chaque transaction attend sa validation</td><td class="num">${f(b.roundSeconds,1)} s</td><td>${f(b.txMedianMs,0)} ms par transaction (médiane), p95 ${f(b.txP95Ms,0)} ms, ${b.transactions} transactions</td></tr><tr><td>différé : file d'attente durable</td><td class="num">${f(d.roundSeconds,2)} s</td><td>${d.queuedAtEnd} ancrages en file, rejoués en ${f(d.flushSeconds,1)} s, ${d.flushedPending} restant</td></tr></table></div><div class="note">${esc(B.fabric.note||"")}</div></div>`);}
+  }
+  el.innerHTML=`<h2>Mesures (sujet §10)</h2><p class="lead">Produites par <code>python -m measures.run_measures</code> sur cette machine (${esc(B.machine||"")}) — registre ${esc(B.ledger||"local")}, ${B.params&&B.params.rounds} rounds, ${B.params&&B.params.repeats} répétitions. Généré le ${esc(B.generatedAt||"")}.</p>${sec.join('<div style="height:14px"></div>')}`;
 }
 
-refresh().catch(e=>toast("Serveur injoignable : "+e.message,true));
+/* ---------- le processus ---------- */
+function rHelp(){
+  $("#t-help").innerHTML=`<h2>Le processus, étape par étape</h2>
+  <p class="lead">Ce que fait FedTrace, dans l'ordre, et ce que prouve chaque bouton de cette console.</p>
+  <div class="phases">
+   <div class="phase"><h4>Round 0 · préparer</h4><p>Chaque clinique calcule des agrégats (n, somme, somme des carrés) de ses variables — jamais de lignes patients. Le serveur en tire un <b>scaler fédéré</b> et un modèle initial. Les agrégats sont signés et ancrés.</p></div>
+   <div class="phase"><h4>Round r · apprendre</h4><p>Chaque clinique part du modèle global, s'entraîne sur ses données locales (5 époques) et envoie une <b>mise à jour</b>. Elle la signe (Ed25519) et en ancre l'empreinte <b>avant</b> l'agrégation.</p></div>
+   <div class="phase"><h4>Agréger</h4><p>Le serveur combine les mises à jour : <b>fedavg</b> (moyenne pondérée) ou <b>robust</b> (médiane, rejet de ce qui s'écarte trop). Il ancre le bilan du round : modèle, retenues, écartées (avec la raison), métriques.</p></div>
+   <div class="phase"><h4>Le contrat vérifie</h4><p>Le registre n'est pas un cahier : il <b>refuse</b> un round qui cite une contribution jamais ancrée, en omet une, écrase un ancrage, ou vient d'une mauvaise identité. Mêmes règles en Python (local) et en JavaScript (Fabric).</p></div>
+   <div class="phase"><h4>Diagnostiquer</h4><p>Avant de prédire, la clinique demande au registre : « ce modèle est-il certifié ? ». <b>Non → refus.</b> Sinon : prédiction, explication, et ancrage de la décision (empreintes du modèle et de l'explication).</p></div>
+   <div class="phase"><h4>Auditer</h4><p>Depuis une décision, l'auditeur remonte jusqu'au round 0 et recalcule chaque empreinte. <b>Une seule différence = anomalie</b>, localisée au nœud concerné. Aucun réentraînement.</p></div>
+  </div>
+  <div class="grid two" style="margin-top:16px"><div class="card"><h3>Dans le registre / hors du registre</h3><table><tr><th>Dans le registre (public pour la fédération)</th><th>Hors du registre (reste dans l'établissement)</th></tr><tr><td>empreintes SHA-256 · signatures · bilans de rounds · statut des décisions · pseudonymes</td><td>données patients · poids des modèles · explications complètes · clés privées</td></tr></table><div class="note">Le registre prouve que « ce fichier était bien celui-là » sans le contenir.</div></div>
+  <div class="card"><h3>Les trois configurations comparées</h3><table><tr><th>A</th><td>fédération seule — aucun ancrage</td></tr><tr><th>B</th><td>modèles ancrés — le registre est un <b>journal</b></td></tr><tr><th>C</th><td>contributions signées + décisions + porte — le registre est une <b>porte</b></td></tr></table><div class="note">Onglet « Mesures » : ce que coûte chaque niveau.</div></div></div>
+  <div class="card" style="margin-top:14px"><h3>Que prouve chaque bouton ?</h3><table>
+   <tr><td><b>Falsifier un bloc</b></td><td>Le registre local se vérifie bloc par bloc : un octet changé → « chaîne altérée », et la porte refuse tout diagnostic.</td></tr>
+   <tr><td><b>Altérer l'explication</b></td><td>L'empreinte recalculée ne correspond plus à celle ancrée → l'audit signale une <b>explication falsifiée</b>. Même si le falsificateur corrige aussi le fichier de décision.</td></tr>
+   <tr><td><b>Modèle externe</b></td><td>Un modèle entraîné hors fédération n'a aucun round correspondant → la porte <b>refuse</b>.</td></tr>
+   <tr><td><b>Arrêter le registre</b></td><td>La fédération continue, les ancrages attendent dans une file durable, la porte refuse (mode fermé). Au redémarrage : rejeu sans perte ni doublon.</td></tr>
+   <tr><td><b>Valider depuis une autre clinique</b></td><td>Le contrat lit l'identité dans le certificat : seule la clinique émettrice change le statut de sa décision.</td></tr></table></div>
+  <div class="banner warn" style="margin-top:14px"><b>Données synthétiques.</b> Le jeu de données (3 cliniques, 3 classes, 6 variables) est un jeu synthétique réaliste : aucune donnée de patient réel n'est utilisée, conformément au sujet.</div>`;
+}
+
+/* ---------- démarrage ---------- */
+refresh().catch(e=>toast(e.message,true));
 </script>
 </body>
 </html>
