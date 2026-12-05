@@ -127,6 +127,10 @@ Détail des commandes, des ports, des pannes simulées et du dépannage : `docs/
 | `PermissionError` ou fichier verrouillé dans `outbox\` | un antivirus, l'indexation ou **OneDrive** scanne le dossier | exclure le dossier du projet de l'antivirus / ne pas le placer dans OneDrive, Dropbox ou Google Drive |
 | `Passerelle injoignable` | le réseau Fabric ou la passerelle ne tourne pas (après un redémarrage de la machine par exemple) | dans WSL : `./fabric_native.sh start` |
 | `$'\r': command not found` | un script `.sh` a des fins de ligne Windows | `sed -i 's/\r$//' fabric/native/fabric_native.sh` (le `.gitattributes` du dépôt évite le problème) |
+| `ModuleNotFoundError: No module named 'yaml'` pendant `./fabric_native.sh up` | `fabric_native.sh` utilise PyYAML pour préparer `core.yaml` | `pip install pyyaml` (inclus dans `requirements-dev.txt`), dans l'environnement virtuel activé |
+| `peer0.aggregator ne repond pas sur le port 7051` ; journal : `mkdir /var/hyperledger: permission denied` | le pair écrivait ses « snapshots » dans `/var/hyperledger` (dossier système) quand on n'est pas administrateur | corrigé dans `fabric_native.sh` (`CORE_LEDGER_SNAPSHOTS_ROOTDIR`) ; faire `./fabric_native.sh down` puis `up` |
+| `npm warn EBADENGINE ... fabric-gateway requires node >=22.12.0` | Node 20 actif dans WSL | `nvm install 22 && nvm alias default 22`, puis `rm -rf fabric/*/node_modules` et `npm install` dans `fabric/chaincode` et `fabric/gateway` |
+| `diagnose` répond « modèle non certifié » après une fédération `--ledger fabric` | la porte interroge le registre **local** par défaut | ajouter `--ledger fabric` (ou `export FEDTRACE_LEDGER=fabric`) à `diagnose`, `verify` et `validate` |
 | `E_KEY_CONFLICT` | une clé de signature a été recréée alors que l'ancienne est enregistrée dans le registre Fabric | restaurer `data/<clinique>/signing_key.pem` d'origine, ou `./fabric_native.sh down` puis `up` |
 
 > **Ne placez jamais le projet dans un dossier synchronisé** (OneDrive, Dropbox, Drive) : les **clés privées** des cliniques (`data/<clinique>/signing_key.pem`, `secret.key`) seraient copiées dans le nuage.

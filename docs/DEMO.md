@@ -1,7 +1,7 @@
 # Script de démonstration (≈ 12 minutes)
 
 Toutes les commandes ci-dessous ont été **exécutées** pour écrire ce script ; les sorties citées sont des extraits réels.
-Les empreintes de **modèles** sont reproductibles (mêmes données ⇒ mêmes empreintes) ; les pseudonymes `CASE-…`, les identifiants `DEC-…` et les `tx` changent d'une
+Les empreintes de **modèles** sont reproductibles **sur une même plateforme** (mêmes données ⇒ mêmes empreintes ; celles de ce dépôt sont celles de Linux, sous Windows elles diffèrent avec les mêmes métriques) ; les pseudonymes `CASE-…`, les identifiants `DEC-…` et les `tx` changent d'une
 installation à l'autre, car les clés des cliniques sont tirées au hasard à la première utilisation : **copiez l'identifiant affiché**, ne tapez pas celui de ce document.
 
 > Les données sont **synthétiques**. Dites-le dès le début : c'est ce que le sujet exige, et c'est ce qui rend la démonstration publiable.

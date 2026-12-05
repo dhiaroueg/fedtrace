@@ -10,10 +10,10 @@ Quand une comparaison n'a **pas** été mesurée dans ce projet, le texte le dit
 | Registre partagé | **Hyperledger Fabric 2.5** (réseau autorisé) | Ethereum public / Hardhat, Besu, Quorum | membres connus (hôpitaux), identités réelles, pas de frais, finalité immédiate, politique « 3 organisations sur 4 » | 4 pairs + orderer à gérer ; ≈ 2 s par transaction |
 | Développement et mesures | **registre local chaîné** (fichier JSON Lines) | tout faire directement sur Fabric | tests en secondes, aucune installation, même contrat | un seul nœud : réécriture possible par qui contrôle le fichier |
 | Logique d'ancrage | **un contrat, écrit deux fois** (Python + JavaScript), 149 appels de conformité communs | un seul langage + traduction à la main | on valide vite en Python, on porte sur Fabric sans dérive | maintenir deux copies (le test de conformité l'impose) |
-| Apprentissage | **Python + NumPy**, régression logistique à 21 paramètres | PyTorch, TensorFlow, Flower, NVIDIA FLARE | résultats **reproductibles au bit près** (empreintes), code lisible, installation minimale | pas de modèle profond ; pas de GPU |
+| Apprentissage | **Python + NumPy**, régression logistique à 21 paramètres | PyTorch, TensorFlow, Flower, NVIDIA FLARE | résultats **reproductibles au bit près sur une même plateforme** (empreintes), code lisible, installation minimale | pas de modèle profond ; pas de GPU |
 | Agrégation | **FedAvg** + filtre **robust** (médiane des mises à jour) | Krum / Multi-Krum, moyenne tronquée, écrêtage de normes | rejet **explicite et ancré** (qui, pourquoi, distance) | suppose une majorité honnête |
 | Signature des cliniques | **Ed25519** (bibliothèque `cryptography`) | RSA, ECDSA | signer 37 µs, vérifier 122 µs ; clés courtes ; signatures déterministes | — |
-| Empreintes | **SHA-256 sur JSON canonique** ; `float32` petit-boutiste pour les tenseurs | hachage du fichier brut | deux exécutions identiques ⇒ mêmes empreintes, quelle que soit la machine | règles de canonisation à respecter strictement |
+| Empreintes | **SHA-256 sur JSON canonique**  (poids en `float64`) ; `float32` petit-boutiste seulement pour mesurer le hachage de gros tenseurs | hachage du fichier brut | deux exécutions sur la même plateforme ⇒ mêmes empreintes ; d'une plateforme à l'autre, le dernier bit des décimaux peut changer l'empreinte du modèle (poids égaux à 1e-15 près) | règles de canonisation à respecter strictement |
 | Pseudonymes | **HMAC-SHA256** avec une clé par clinique | hachage simple, chiffrement | impossible à inverser ou à deviner sans la clé ; détruire la clé coupe le lien | clé à protéger et sauvegarder |
 | File d'ancrage | **SQLite** (motif « outbox ») | Kafka, RabbitMQ, fichiers texte | durable, transactionnelle, sans serveur | un seul processus écrit à la fois |
 | Console | **`http.server` + HTML/JS** (bibliothèque standard) | Flask, FastAPI, React | zéro dépendance, zéro étape de compilation, `127.0.0.1` seulement | interface faite pour un poste, pas pour Internet |
@@ -58,7 +58,7 @@ ne peut passer, même par erreur ou par malveillance.
 
 Le sujet est la **traçabilité**, pas la performance diagnostique. Un modèle à 21 paramètres a trois avantages décisifs :
 
-1. **reproductibilité** : mêmes données et même procédure ⇒ mêmes 21 nombres ⇒ même empreinte (testé : deux fédérations indépendantes donnent les mêmes empreintes). Les grandes bibliothèques d'apprentissage
+1. **reproductibilité** : mêmes données et même procédure ⇒ mêmes 21 nombres ⇒ même empreinte (testé : deux fédérations indépendantes sur une même plateforme donnent les mêmes empreintes ; d'une plateforme à l'autre l'empreinte peut différer à cause de l'arrondi flottant, voir §17 du README). Les grandes bibliothèques d'apprentissage
    n'offrent pas cette garantie d'une version ou d'un matériel à l'autre ;
 2. **lisibilité** : l'explication d'une décision est exacte (poids × valeur nettoyée de chaque variable), pas une approximation ;
 3. **installation minimale** : `numpy` et `cryptography` seulement (voir `requirements.txt`).

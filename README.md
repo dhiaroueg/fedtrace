@@ -241,7 +241,7 @@ ni l'écriture des valeurs ni les valeurs manquantes ne trahiraient la classe. L
 2. **Modèle.** Régression logistique multinomiale : `W` (3 × 6) et 3 biais, **21 paramètres**. L'empreinte du modèle inclut celle du scaler.
 3. **Round n.** Entraînement local (descente de gradient *full-batch*, pas de hasard, `lr = 0.5`, 5 passes) → empreinte → **signature puis ancrage** → envoi → agrégation → **ancrage du round** → publication du modèle.
 4. **Agrégation.** `fedavg` : moyenne pondérée par l'effectif. `robust` (défaut) : médiane des mises à jour, distance de chaque clinique à cette médiane, **rejet si distance > 3 × distance médiane**, moyenne des retenues ; le rejet (qui, pourquoi, distance) est **ancré**.
-5. **Déterminisme.** Deux fédérations avec les mêmes données et la même procédure produisent **exactement les mêmes empreintes de modèles** (testé).
+5. **Déterminisme.** Deux fédérations avec les mêmes données et la même procédure produisent **exactement les mêmes empreintes de modèles sur une même plateforme** (testé). D'une plateforme à l'autre (Linux, Windows, autre processeur), le dernier bit des nombres décimaux peut changer : les poids sont égaux à 1e-15 près et les métriques sont identiques, mais l'empreinte du modèle (SHA-256 de ses poids en JSON) n'est plus la même. Les tests le tolèrent (`tests/golden_check.py` : empreinte identique, ou poids égaux à 1e-9 près avec un avertissement). Un modèle **échangé sous forme de fichier** garde la même empreinte partout, car les nombres sont relus exactement.
 
 | | `fedavg` | `robust` (défaut) |
 |---|---|---|
@@ -341,6 +341,7 @@ Le `.gitattributes` force des fins de ligne **LF** pour les scripts (sinon `$'\r
 **Données et modèle**
 - Les données sont **synthétiques**, avec des indices du diagnostic : `Anti_CCP` ne manque que chez la classe 1, les classes sont très séparables. La précision d'environ **92 % est flatteuse** ; elle ne dit rien de la performance clinique.
 - **Fédération simulée** : les cliniques sont des processus distincts sur une même machine, et leurs données viennent d'une même cohorte découpée artificiellement (IID).
+- **Les empreintes de modèles affichées dans ce dépôt sont celles de Linux** (par exemple `f3a45c87eed5` au round 2). Sous Windows ou sur un autre processeur, vous verrez d'autres empreintes avec les mêmes métriques : refaire le calcul ailleurs ne redonne pas forcément la même empreinte, il faut comparer les poids à une tolérance.
 - Modèle minuscule (21 paramètres) : l'ancrage est indépendant de la taille du modèle (mesuré pour l'empreinte), mais **l'entraînement de gros modèles n'a pas été testé**.
 - **Pas de confidentialité différentielle** (`privacy: none`, déclaré à chaque contribution) : ancrer le paramètre le rend vérifiable, pas protecteur. Les agrégats du scaler révèlent des statistiques de groupe par clinique (une agrégation sécurisée serait une extension).
 

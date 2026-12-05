@@ -221,9 +221,9 @@ pour mentir ; l'inférence à partir des mises à jour (pas de confidentialité 
 Toute la vérification repose sur des empreintes reproductibles :
 
 - `fingerprint(obj)` : JSON canonique (clés triées, sans espace, UTF-8, `NaN`/infini **refusés**, zéro négatif ramené à zéro) puis SHA-256 ;
-- `tensor_fingerprint` : tenseurs en `float32` petit-boutiste ;
+- `tensor_fingerprint` : tenseurs en `float32` petit-boutiste (utilisée pour mesurer le hachage de gros tenseurs ; l'empreinte d'un modèle est celle de son JSON canonique, poids en `float64`) ;
 - aucun horodatage dans les objets dont on calcule l'empreinte ;
-- **deux fédérations avec les mêmes données et la même procédure produisent exactement les mêmes empreintes de modèles** (testé) ;
+- **deux fédérations avec les mêmes données et la même procédure produisent exactement les mêmes empreintes de modèles sur une même plateforme** (testé) ; d'une plateforme à l'autre, le dernier bit des décimaux peut changer l'empreinte (poids égaux à 1e-15 près, métriques identiques), d'où la tolérance de `tests/golden_check.py` ;
 - l'identifiant de décision est `DEC-` + 16 premiers caractères de l'empreinte du contenu ; le pseudonyme est `CASE-` + 16 caractères de HMAC-SHA256.
 
 ## 12. La console web (`python -m ui.server`)

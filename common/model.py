@@ -41,7 +41,8 @@ N_PARAMS = N_CLASSES * N_FEATURES + N_CLASSES  # 21
 
 def init_params() -> dict:
     """Modele initial (round 0) : tous les poids a zero.
-    Totalement reproductible : meme modele, meme empreinte, sur toute machine.
+    Deterministe : meme modele et meme empreinte (zeros exacts). Attention : apres entrainement, l'empreinte n'est identique
+    qu'a plateforme egale (le dernier bit des flottants peut changer d'une machine a l'autre).
     (La regression logistique est convexe : partir de zero ne pose aucun probleme.)"""
     return {
         "W": np.zeros((N_CLASSES, N_FEATURES), dtype=np.float64),
