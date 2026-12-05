@@ -138,7 +138,26 @@ def test_run_attack_cli(space):
     assert "FEDAVG : precision" in p.stdout
 
 
+def _git_listing(*args):
+    """Liste de fichiers donnee par git, ou None si ce dossier n'est pas un depot Git (archive decompressee, par exemple)."""
+    try:
+        p = subprocess.run(["git", "ls-files", *args, "--", "data"], cwd=ROOT, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return p.stdout.split("\n") if p.returncode == 0 else None
+
+
 def test_no_secret_material_in_the_repository_data_folder():
-    """Les données du dépôt ne contiennent que des CSV : les clés sont créées à l'exécution, hors versionnement."""
-    leftovers = [p.name for p in (ROOT / "data").rglob("*") if p.is_file() and p.suffix != ".csv" and p.name != "DATA.md"]
+    """Les donnees versionnees ne contiennent que des CSV : les cles sont creees a l'execution et ignorees par Git.
+
+    Dans un depot Git, on regarde ce qui serait publie (fichiers suivis + fichiers non ignores) : des cles creees par une
+    execution locale (data/<clinique>/signing_key.pem, secret.key) ne comptent pas, car .gitignore les exclut.
+    Hors depot Git (archive), le dossier doit etre propre : seulement des CSV."""
+    tracked, untracked = _git_listing(), _git_listing("--others", "--exclude-standard")
+    if tracked is not None and untracked is not None:
+        names = [Path(f).name for f in tracked + untracked if f]
+    else:
+        names = [p.name for p in (ROOT / "data").rglob("*") if p.is_file()]
+    leftovers = [n for n in names if not n.endswith(".csv") and n != "DATA.md"]
     assert leftovers == []
