@@ -35,3 +35,8 @@ node_modules/
 .idea/
 .DS_Store
 Thumbs.db
+
+# mesures refaites sous WSL 2 avec Fabric (preuve)
+!results/measures_wsl_fabric.json
+!results/measures_wsl_fabric.csv
+!results/measures_wsl_fabric.md

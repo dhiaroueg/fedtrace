@@ -178,7 +178,7 @@ start_peer() {
     export CORE_PEER_CHAINCODELISTENADDRESS="127.0.0.1:$((port + 1))"
     export CORE_PEER_GOSSIP_BOOTSTRAP="localhost:$port" CORE_PEER_GOSSIP_EXTERNALENDPOINT="localhost:$port"
     export CORE_PEER_TLS_ENABLED=true CORE_PEER_TLS_CERT_FILE="$base/tls/server.crt" CORE_PEER_TLS_KEY_FILE="$base/tls/server.key"
-    export CORE_PEER_TLS_ROOTCERT_FILE="$base/tls/ca.crt" CORE_PEER_FILESYSTEMPATH="$DATA/peer0.$org"
+    export CORE_PEER_TLS_ROOTCERT_FILE="$base/tls/ca.crt" CORE_PEER_FILESYSTEMPATH="$DATA/peer0.$org" CORE_LEDGER_SNAPSHOTS_ROOTDIR="$DATA/peer0.$org/snapshots"
     export CORE_OPERATIONS_LISTENADDRESS="127.0.0.1:${OPS_PORT[$org]}" CORE_METRICS_PROVIDER=disabled
     start_bg "peer-$org" "$RUN" peer node start
   )
