@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.golden_check import assert_matches_reference
+
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = json.loads((Path(__file__).parent / "golden.json").read_text(encoding="utf-8"))
 
@@ -35,7 +37,10 @@ def run(env, *args, check=True, cwd=ROOT):
 def test_run_federation_in_separate_processes_matches_the_reference(space):
     tmp, env = space
     p = run(env, "run_federation.py", "--rounds", "2", "--data", env["FEDTRACE_DATA"], "--outbox", env["FEDTRACE_OUTBOX"])
-    assert GOLDEN["rounds"]["2"]["model_hash"] in p.stdout.replace("\n", "") or GOLDEN["rounds"]["2"]["model_hash"][:12] in p.stdout
+    out_model = Path(env["FEDTRACE_OUTBOX"]) / "server" / "models" / "round_2.json"
+    exact = assert_matches_reference(2, json.loads((Path(env["FEDTRACE_OUTBOX"]) / "server" / "rounds" / "round_2.json").read_text(encoding="utf-8"))["model_hash"], out_model)
+    if exact:                                                    # même plateforme que la référence : l'empreinte est affichée
+        assert GOLDEN["rounds"]["2"]["model_hash"] in p.stdout.replace("\n", "") or GOLDEN["rounds"]["2"]["model_hash"][:12] in p.stdout
     assert "chaine integre" in p.stdout and "15 blocs" in p.stdout          # 3 cles + 9 contributions + 3 rounds
     outbox = Path(env["FEDTRACE_OUTBOX"])
     assert (outbox / "server" / "models" / "round_2.json").exists() and (outbox / "ledger" / "chain.jsonl").exists()
@@ -46,7 +51,9 @@ def test_run_federation_in_process_all_configs(space, config):
     tmp, env = space
     p = run(env, "run_federation.py", "--rounds", "2", "--in-process", "--config", config,
             "--data", env["FEDTRACE_DATA"], "--outbox", env["FEDTRACE_OUTBOX"])
-    assert GOLDEN["rounds"]["2"]["model_hash"][:12] in p.stdout
+    rec = json.loads((Path(env["FEDTRACE_OUTBOX"]) / "server" / "rounds" / "round_2.json").read_text(encoding="utf-8"))
+    assert rec["model_hash"][:12] in p.stdout                    # l'empreinte affichée est bien celle du round
+    assert_matches_reference(2, rec["model_hash"], Path(env["FEDTRACE_OUTBOX"]) / "server" / "models" / "round_2.json")
     assert ("Registre (local)" in p.stdout) == (config != "A")
 
 

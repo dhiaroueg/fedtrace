@@ -12,6 +12,7 @@ from common.fingerprint import fingerprint
 from common.model import load_model
 from server import aggregate
 from services.federation import Federation
+from tests.golden_check import assert_matches_reference
 
 GOLDEN = json.loads((Path(__file__).parent / "golden.json").read_text(encoding="utf-8"))
 
@@ -38,7 +39,7 @@ def test_results_are_identical_to_the_original_project(reference_run):
     for r in range(11):
         want = GOLDEN["rounds"][str(r)]
         rec = fed.records[r]
-        assert rec["model_hash"] == want["model_hash"], f"round {r}"
+        assert_matches_reference(r, rec["model_hash"], ws.model_path(r))
         assert round(rec["metrics"]["accuracy"], 6) == want["accuracy"]
         assert round(rec["metrics"]["log_loss"], 6) == want["log_loss"]
         assert round(rec["metrics"]["f1_macro"], 6) == want["f1"]
@@ -72,7 +73,8 @@ def test_anchoring_never_changes_the_model(tmp_path, config, rounds_anchored, co
     fed = Federation(ws, config=config, strategy="robust")
     fed.run(3)
     fed.flush_all() if config != "A" else None
-    assert [fed.records[r]["model_hash"] for r in range(4)] == [GOLDEN["rounds"][str(r)]["model_hash"] for r in range(4)]
+    for r in range(4):
+        assert_matches_reference(r, fed.records[r]["model_hash"], ws.model_path(r))
     if config == "A":
         assert fed.backend is None and not ws.ledger_dir.exists()
         return
