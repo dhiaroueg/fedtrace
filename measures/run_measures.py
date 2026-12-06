@@ -66,6 +66,9 @@ from services.scenarios import auditor, isolated_workspace  # noqa: E402
 RESULTS_DIR = ROOT / "results"
 SECTIONS = ["overhead", "bytesVsModel", "provenance", "falsification", "gate", "ledgerGrowth", "utility", "signatures", "fabric"]
 
+# Registre utilisé par toutes les mesures : LocalEnv (par défaut) ou FabricEnv (option --ledger fabric)
+ENV = LocalEnv()
+
 CONFIG_LABELS = {
     "A": "A : fédération seule (aucun registre)",
     "B": "B : modèles et rounds ancrés (porte = fichiers locaux)",
@@ -113,7 +116,7 @@ class TimedBackend:
 def make_run(base, label: str, config: str = "C", strategy: str = "robust", env=None, timed: bool = False, sync: bool = True,
              clinics: Optional[list] = None):
     """Espace de travail isolé + fédération (registre local par défaut)."""
-    env = env or LocalEnv()
+    env = env or ENV
     base = Path(base)
     base.mkdir(parents=True, exist_ok=True)
     ws = isolated_workspace(base, env.federation_id(label), env.data_dir(base))
@@ -151,10 +154,14 @@ def measure_overhead(base: Path, rounds: int, repeats: int) -> dict:
     tx = {"n": len(latencies), "medianMs": round(med(latencies), 2), "p95Ms": round(percentile(latencies, 0.95), 2),
           "maxMs": round(max(latencies), 2) if latencies else 0.0}
     c_row = rows[2]
-    note = (f"Registre local à un seul nœud (fichier chaîné, fsync à chaque bloc) : {tx['medianMs']} ms par transaction (médiane), "
-            f"{c_row['txsPerRound']:.0f} transactions et {c_row['wireBytesPerRound']:.0f} octets par round. "
-            "Sur Fabric, chaque transaction attend la validation par la majorité des organisations (≈ 2 s) : voir la section Fabric ; "
-            "la file d'attente permet de ne pas faire attendre l'apprentissage.")
+    if ENV.kind == "fabric":
+        note = (f"Réseau Fabric réel (4 organisations, Raft, endossement 3 sur 4) : {tx['medianMs']} ms par transaction (médiane), "
+                f"{c_row['txsPerRound']:.0f} transactions et {c_row['wireBytesPerRound']:.0f} octets par round, mode bloquant.")
+    else:
+        note = (f"Registre local à un seul nœud (fichier chaîné, fsync à chaque bloc) : {tx['medianMs']} ms par transaction (médiane), "
+                f"{c_row['txsPerRound']:.0f} transactions et {c_row['wireBytesPerRound']:.0f} octets par round. "
+                "Sur Fabric, chaque transaction attend la validation par la majorité des organisations (≈ 2 s) : voir la section Fabric ; "
+                "la file d'attente permet de ne pas faire attendre l'apprentissage.")
     return {"rows": rows, "note": note, "txLatency": tx, "wirePerRound": c_row["wireBytesPerRound"]}
 
 
@@ -194,7 +201,7 @@ def measure_provenance(base: Path, depth: int, repeats: int) -> list:
         cold, warm, report = [], [], None
         for _ in range(max(1, repeats)):
             # nouveau « processus » : le registre est relu et toute la chaîne revérifiée
-            led = Ledger(make_backend("local", ws), ws.federation, "AuditorMSP")
+            led = Ledger(ENV.backend(ws) or make_backend("local", ws), ws.federation, "AuditorMSP")
             t0 = time.perf_counter()
             report = audit_model(ws, led, model_hash)
             cold.append((time.perf_counter() - t0) * 1000)
@@ -331,9 +338,10 @@ def measure_falsification(base: Path, rounds: int, trials: int) -> dict:
             return audit_model(ws, led, final_hash)
         return audit_decision(ws, led, decisions[t % len(decisions)]["id"], backend)
 
-    ledger_path = ws.ledger_path
-    contrib_blocks = [i for i, row in enumerate(ledger_path.read_bytes().splitlines()) if json.loads(row)["function"] == "AnchorContribution"]
-    all_rows = ledger_path.read_bytes().splitlines()
+    on_local = ENV.kind == "local"             # sur Fabric, le registre n'est pas un fichier : on ne peut pas le réécrire
+    ledger_path = ws.ledger_path if on_local else None
+    all_rows = ledger_path.read_bytes().splitlines() if on_local else []
+    contrib_blocks = [i for i, row in enumerate(all_rows) if json.loads(row)["function"] == "AnchorContribution"]
 
     def ledger_case(change_rows: Callable) -> Callable:
         def apply(t):
@@ -377,6 +385,8 @@ def measure_falsification(base: Path, rounds: int, trials: int) -> dict:
              ledger_case(lambda t: [r for i, r in enumerate(all_rows) if i != pick(t)])),
     ]
 
+    if not on_local:
+        cases = [c for c in cases if c.layer != "registre"]
     results, controls, false_alarms = [], 0, 0
     # contrôles préalables : sans falsification, tout doit être « vérifié »
     for t in range(len(decisions)):
@@ -427,7 +437,8 @@ def _write_rules(base: Path, trials: int) -> list:
     signers = {c: signing.ClinicSigner(c, ws.signing_key_path(c)) for c in DEFAULT_CLINICS}
     msp = {c: f"Clinic{c[-1]}MSP" for c in DEFAULT_CLINICS}
     base_model = fed.records[2]["model_hash"]
-    height_before = backend.height()
+    height_of = getattr(backend, "height", None)           # absent sur Fabric (la hauteur y est celle de la chaîne partagée)
+    height_before = height_of() if height_of else None
 
     def sign(clinic: str, by: str, round_no: int, digest: str, n: int = 100) -> str:
         message = signing.contribution_message(round_no=round_no, clinic_id=clinic, contribution_hash=digest, n_samples=n,
@@ -489,9 +500,10 @@ def _write_rules(base: Path, trials: int) -> list:
     add("write_unknown_identity", "Identité inconnue du consortium",
         [lambda: refused(lambda: contribution("clinic_1", 3, "7" * 64, sign("clinic_1", "clinic_1", 3, "7" * 64), identity="Clinic9MSP"),
                          {"E_UNAUTHORIZED", "E_KEY_MISSING"})])
-    cases.append({"id": "write_unchanged", "label": "Aucune tentative refusée n'a laissé de trace (hauteur du registre inchangée)",
-                  "layer": "écriture", "trials": 1, "detected": int(backend.height() == height_before + len(first)),
-                  "expected": [], "missed": [], "idempotentReplay": idempotent})
+    if height_of:
+        cases.append({"id": "write_unchanged", "label": "Aucune tentative refusée n'a laissé de trace (hauteur du registre inchangée)",
+                      "layer": "écriture", "trials": 1, "detected": int(height_of() == height_before + len(first)),
+                      "expected": [], "missed": [], "idempotentReplay": idempotent})
     cases.append({"id": "write_idempotent", "label": "Rejeu à l'identique d'une écriture valide : accepté sans nouveau bloc",
                   "layer": "écriture", "trials": len(replay), "detected": sum(1 for r in replay if r.idempotent and r.block_number is None),
                   "expected": [], "missed": []})
@@ -550,7 +562,7 @@ def measure_gate(base: Path, rounds: int, repeats: int) -> dict:
 
     # panne : le registre ne répond plus -> « porte fermée »
     outage_trials = outage_refusals = 0
-    fed.backend.set_down(True)
+    ENV.set_down(fed, True)
     try:
         for c in DEFAULT_CLINICS:
             for h in certified[:-1]:
@@ -558,7 +570,7 @@ def measure_gate(base: Path, rounds: int, repeats: int) -> dict:
                 outage_trials += 1
                 outage_refusals += (not g.allowed) and g.status == "unreachable"
     finally:
-        fed.backend.set_down(False)
+        ENV.set_down(fed, False)
     recovered = all(gates[c].check(h).allowed for c in DEFAULT_CLINICS for h in certified[:-1])
 
     # de bout en bout : le diagnostic complet (explication, ancrage) avec un modèle certifié, puis un modèle hors fédération
@@ -912,8 +924,10 @@ def to_markdown(m: dict) -> str:
 # ---------------------------------------------------------------------------------------------- orchestration
 def run(args) -> dict:
     only = set(args.only.split(",")) if args.only else set(SECTIONS) - {"fabric"}
-    if args.fabric:
+    if args.fabric or ENV.kind == "fabric":
         only.add("fabric")
+    if ENV.kind == "fabric":
+        only.discard("ledgerGrowth")             # taille d'un fichier de registre : sans objet sur Fabric
     unknown = only - set(SECTIONS)
     if unknown:
         raise SystemExit(f"Section(s) inconnue(s) : {', '.join(sorted(unknown))} (choix : {', '.join(SECTIONS)})")
@@ -926,7 +940,8 @@ def run(args) -> dict:
     started = time.perf_counter()
     m: dict = {"generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
                "machine": f"{platform.system()} {platform.machine()}, Python {platform.python_version()}, {os.cpu_count()} CPU, numpy {np.__version__}",
-               "ledger": "local (un seul nœud, fsync à chaque bloc)" if "fabric" not in only else "local ; Fabric 2.5 (4 organisations, Raft)",
+               "ledger": ("Fabric 2.5 (4 organisations, Raft) : toutes les mesures" if ENV.kind == "fabric" else
+                          ("local (un seul nœud, fsync à chaque bloc)" if "fabric" not in only else "local ; Fabric 2.5 (4 organisations, Raft)")),
                "params": {"rounds": rounds, "repeats": repeats, "trials": trials, "depth": depth, "quick": bool(quick)}}
     try:
         if "overhead" in only:
@@ -1021,6 +1036,8 @@ def main() -> int:
     setup_console()
     parser = argparse.ArgumentParser(description="Mesures FedTrace (sujet §10)")
     parser.add_argument("--quick", action="store_true", help="version rapide (moins de répétitions et d'essais)")
+    parser.add_argument("--ledger", choices=["local", "fabric"], default="local",
+                        help="registre utilisé par TOUTES les mesures (défaut local ; fabric : réseau réel, passerelle démarrée, résultats dans results/fabric/)")
     parser.add_argument("--fabric", action="store_true", help="ajoute les mesures sur le réseau Fabric (passerelle démarrée)")
     parser.add_argument("--only", help=f"sections à mesurer, séparées par des virgules ({', '.join(SECTIONS)})")
     parser.add_argument("--rounds", type=int, help="rounds de fédération (défaut 6, 3 en rapide)")
@@ -1031,7 +1048,16 @@ def main() -> int:
     parser.add_argument("--no-write", action="store_true", help="n'écrit aucun fichier (essai)")
     parser.add_argument("--render", action="store_true", help="régénère measures.csv et measures.md depuis measures.json (sans rien mesurer)")
     args = parser.parse_args()
+    global ENV
     out = Path(args.out)
+    if args.ledger == "fabric":
+        gateway = os.environ.get("FEDTRACE_GATEWAY", "http://127.0.0.1:8088")
+        ENV = FabricEnv(gateway, Workspace.default().data_dir, ROOT / "fabric" / "native" / "fabric_native.sh", os.environ.get("FABRIC_HOME"))
+        if not ENV._backend.health():
+            say(f"Passerelle Fabric injoignable ({gateway}) : démarrez le réseau (fabric/native/fabric_native.sh) puis relancez.")
+            return 2
+        if args.out == str(RESULTS_DIR):
+            out = RESULTS_DIR / "fabric"
     if args.render:
         measures = json.loads((out / "measures.json").read_text(encoding="utf-8"))
         write_reports(out, measures, with_json=False)
